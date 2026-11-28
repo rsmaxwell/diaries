@@ -1,0 +1,9 @@
+Evidence: change-control\in-progress\0054-FEAT - calendar-year ownership of annual fragments\evidence\step-3\local-legacy-mqtt-convergence-20261128T170312Z.txt
+Local broker: diaries-published-smoke-mqtt on host port 1883; responder: diaries-published-smoke-responder
+Legacy topic: diaries/years/1/1828/preamble/1
+Canonical topic: diaries/years/1828/preamble/1
+PASS: canonical annual Fragment 1 retained, legacy topic initially absent
+PASS: deliberately seeded one obsolete local retained annual topic
+PASS: restart 1 healthy; legacy retained topic absent; canonical topic retained; no ERROR/FATAL
+PASS: restart 2 healthy; legacy retained topic absent; canonical topic retained; no ERROR/FATAL
+PASS: local legacy-topic tombstone and second-restart convergence verified

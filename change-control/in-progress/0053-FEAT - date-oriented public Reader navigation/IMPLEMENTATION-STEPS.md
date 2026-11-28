@@ -1,6 +1,6 @@
 # 0053-FEAT — Implementation steps
 
-**Status:** IN PROGRESS — implementation blocked until 0054-FEAT annual year-ownership is accepted. This is a coherent Reader feature; avoid unnecessarily subdividing implementation or staging deployments.
+**Status:** IN PROGRESS — 0054-FEAT formally complete 2026-11-28; implementation unblocked. 0053 Step 1 remains OPEN. This is a coherent Reader feature; avoid unnecessarily subdividing implementation or staging deployments.
 
 ## Step 1 — Confirm source revisions and freeze the read-only Reader contract
 

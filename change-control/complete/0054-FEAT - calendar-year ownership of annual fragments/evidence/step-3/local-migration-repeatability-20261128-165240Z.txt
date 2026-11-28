@@ -1,0 +1,89 @@
+=== Source checkout ===
+6633cc2632be800ca10aeb6a5199add37a60a8ad
+ ea3aed71392a0428d8e770e6ba37048d07e24174 diaries-client (heads/main)
+ 1c9ad84ddeb48857b03664f265fc212450c4090d diaries-responder (heads/main)
+ f4182c2a4837a816ad4deb62629b3749ded92fbb diaries-web (heads/main)
+?? 0054-closure-source-review.zip
+?? "change-control/in-progress/0054-FEAT - calendar-year ownership of annual fragments/evidence/step-3/"
+?? "change-control/in-progress/0054-FEAT - calendar-year ownership of annual fragments/reports/2026-11-28-calendar-year-contract-for-0053.md"
+?? "change-control/in-progress/0054-FEAT - calendar-year ownership of annual fragments/reports/2026-11-28-closure-readiness-reconciliation.md"
+?? "change-control/in-progress/0054-FEAT - calendar-year ownership of annual fragments/reports/2026-11-28-current-test-source-closure-reconciliation.md"
+?? "change-control/in-progress/0054-FEAT - calendar-year ownership of annual fragments/reports/2026-11-28-local-migration-repeatability-test-plan.md"
+?? "change-control/in-progress/0054-FEAT - calendar-year ownership of annual fragments/reports/2026-11-28-production-cutover-acceptance.md"
+?? "change-control/in-progress/0054-FEAT - calendar-year ownership of annual fragments/tests/"
+=== Migration file SHA-256 ===
+8d4e0ea437095f4aa08620ffe6ce671aea887f73e66247b396cb5f4e1ce2cedf *change-control/in-progress/0054-FEAT - calendar-year ownership of annual fragments/tools/0054-migrate-annual-fragments.sql
+7cf30166e612b65fa6213074fd36465b524b58cdcda9f71c0c1fba48cbd83529 *change-control/in-progress/0054-FEAT - calendar-year ownership of annual fragments/tools/0054-audit-annual-fragments.sql
+=== Source: diaries-published-smoke-db; disposable clone: diaries_0054_verify_15184 ===
+=== Create isolated clone ===
+=== Initial clone audit ===
+BEGIN
+  id  | version | year | month | day | diary_id | page_id | placement | type | sequence | image_id | image_link_url | lock_user_id | lock_username | lock_known_as | lock_timestamp | lock_session_id 
+------+---------+------+-------+-----+----------+---------+-----------+------+----------+----------+----------------+--------------+---------------+---------------+----------------+-----------------
+    1 |      18 | 1828 |       |     |          |         | PREAMBLE  | TEXT |   1.0000 |          |                |              |               |               |                | 
+    2 |      21 | 1828 |       |     |          |         | PREAMBLE  | TEXT |   2.0000 |          |                |              |               |               |                | 
+    3 |      27 | 1828 |       |     |          |         | PREAMBLE  | TEXT |   3.0000 |          |                |              |               |               |                | 
+  387 |       0 | 1829 |       |     |          |         | PREAMBLE  | TEXT |   2.0000 |          |                |              |               |               |                | 
+  806 |       2 | 1830 |       |     |          |         | PREAMBLE  | TEXT |   1.0000 |          |                |              |               |               |                | 
+ 1177 |       0 | 1831 |       |     |          |         | PREAMBLE  | TEXT |   2.0000 |          |                |              |               |               |                | 
+ 1563 |       0 | 1832 |       |     |          |         | PREAMBLE  | TEXT |   3.0000 |          |                |              |               |               |                | 
+ 1564 |       0 | 1832 |       |     |          |         | PREAMBLE  | TEXT |   4.0000 |          |                |              |               |               |                | 
+ 1926 |       0 | 1834 |       |     |          |         | PREAMBLE  | TEXT |   2.0000 |          |                |              |               |               |                | 
+(9 rows)
+
+ placement | count 
+-----------+-------
+ DATED     |  2322
+ PREAMBLE  |     9
+(2 rows)
+
+COMMIT
+=== First application of migration on isolated clone ===
+BEGIN
+ pg_advisory_xact_lock 
+-----------------------
+ 
+(1 row)
+
+DO
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+UPDATE 0
+UPDATE 0
+ALTER TABLE
+ALTER TABLE
+COMMIT
+After first migration: 51023a9500152ca8479b63823b31c5e6
+=== Second application of migration on isolated clone ===
+BEGIN
+ pg_advisory_xact_lock 
+-----------------------
+ 
+(1 row)
+
+DO
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+UPDATE 0
+UPDATE 0
+ALTER TABLE
+ALTER TABLE
+COMMIT
+After second migration: 51023a9500152ca8479b63823b31c5e6
+=== Final annual ownership and constraints ===
+ placement | total | null_owner 
+-----------+-------+------------
+ DATED     |  2322 |          0
+ PREAMBLE  |     9 |          9
+(2 rows)
+
+         conname          |                                                                                                                                                                                               pg_get_constraintdef                                                                                                                                                                                               
+--------------------------+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ fragment_owner_check     | CHECK (((((placement)::text = 'DATED'::text) AND (page_id IS NOT NULL) AND (diary_id IS NOT NULL) AND (year IS NOT NULL) AND (month IS NOT NULL) AND (day IS NOT NULL)) OR (((placement)::text = ANY ((ARRAY['PREAMBLE'::character varying, 'EPILOGUE'::character varying])::text[])) AND ((year >= 1) AND (year <= 9999)) AND (page_id IS NULL) AND (diary_id IS NULL) AND (month IS NULL) AND (day IS NULL))))
+ fragment_placement_check | CHECK (((placement)::text = ANY ((ARRAY['DATED'::character varying, 'PREAMBLE'::character varying, 'EPILOGUE'::character varying])::text[])))
+(2 rows)
+
+PASS: 0054 migration repeatable and fragment rows unchanged on second application
+Disposable database preserved for inspection: diaries_0054_verify_15184

@@ -3,11 +3,11 @@
 ## Change control
 
 - **Type:** FEAT
-- **Status:** IN PROGRESS — design reviewed 2026-11-27; implementation deferred until 0054 is accepted
+- **Status:** IN PROGRESS — 0054 prerequisite formally closed 2026-11-28; 0053 implementation unblocked, Step 1 OPEN
 - **Priority:** Normal
 - **Opened:** 2026-11-26
 - **Primary component:** `diaries-web` (read-only Java reader)
-- **Prerequisite:** 0054-FEAT (calendar-year ownership of annual fragments), implemented and accepted **before** 0053 implementation. **Related:** prior 0029 work (historical context; verify status), 0028-FEAT (separate embedded-image work)
+- **Prerequisite:** 0054-FEAT (calendar-year ownership of annual fragments), **COMPLETE and formally accepted 2026-11-28**. Its contract is now the required 0053 baseline. **Related:** prior 0029 work (historical context; verify status), 0028-FEAT (separate embedded-image work)
 - **Review record:** [reports/2026-11-27-source-review.md](reports/2026-11-27-source-review.md)
 
 ## Problem and continuing relevance
@@ -54,6 +54,6 @@ Use canonical retained entity lookups (`diaries`, `pages`, `fragments`, `marquee
 
 ## Status
 
-**OPEN — IN PROGRESS; BLOCKED ON 0054.** Implement 0054 and accept its ownership/migration contract before implementing 0053. Then confirm route and annual-display decisions in Step 1. No application implementation, production deployment or acceptance test has been performed as part of the 2026-11-27 review.
+**OPEN — IN PROGRESS; UNBLOCKED following formal 0054 closure on 2026-11-28.** Confirm the current checked-out Reader baseline, URL/ordering decisions and the accepted year-owned PREAMBLE/EPILOGUE contract in 0053 Step 1 before implementing calendar-first navigation. No application implementation, production deployment or acceptance test has been performed as part of the 2026-11-27 review.
 
 See [IMPLEMENTATION-STEPS.md](IMPLEMENTATION-STEPS.md).

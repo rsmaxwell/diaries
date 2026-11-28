@@ -1,0 +1,50 @@
+=== Date and source checkout ===
+2026-11-28T16:55:56Z
+6633cc2632be800ca10aeb6a5199add37a60a8ad
+ ea3aed71392a0428d8e770e6ba37048d07e24174 diaries-client (heads/main)
+ 1c9ad84ddeb48857b03664f265fc212450c4090d diaries-responder (heads/main)
+ f4182c2a4837a816ad4deb62629b3749ded92fbb diaries-web (heads/main)
+=== Local published-smoke containers ===
+diaries-published-smoke-client | rsmaxwell/diaries-client:0.0.9-build-83 | Up 56 minutes (healthy)
+diaries-published-smoke-web | rsmaxwell/diaries-web:0.0.9-build-12 | Up 57 minutes (healthy)
+diaries-published-smoke-responder | rsmaxwell/diaries-responder:0.0.9-build-88 | Up 57 minutes (healthy)
+diaries-published-smoke-mqtt | eclipse-mosquitto:2 | Up 57 minutes (healthy)
+diaries-published-smoke-db | postgres:18-alpine | Up 57 minutes (healthy)
+PASS: healthy diaries-published-smoke-db
+PASS: healthy diaries-published-smoke-mqtt
+PASS: healthy diaries-published-smoke-responder
+PASS: healthy diaries-published-smoke-client
+PASS: healthy diaries-published-smoke-web
+=== Read-only SQL ownership and annual inventory ===
+BEGIN
+ placement | type  | fragments 
+-----------+-------+-----------
+ DATED     | IMAGE |        51
+ DATED     | TEXT  |      2271
+ PREAMBLE  | TEXT  |         9
+(3 rows)
+
+  id  | year | placement | type | sequence | diary_id | page_id | month | day 
+------+------+-----------+------+----------+----------+---------+-------+-----
+    1 | 1828 | PREAMBLE  | TEXT |   1.0000 |          |         |       |    
+    2 | 1828 | PREAMBLE  | TEXT |   2.0000 |          |         |       |    
+    3 | 1828 | PREAMBLE  | TEXT |   3.0000 |          |         |       |    
+  387 | 1829 | PREAMBLE  | TEXT |   2.0000 |          |         |       |    
+  806 | 1830 | PREAMBLE  | TEXT |   1.0000 |          |         |       |    
+ 1177 | 1831 | PREAMBLE  | TEXT |   2.0000 |          |         |       |    
+ 1563 | 1832 | PREAMBLE  | TEXT |   3.0000 |          |         |       |    
+ 1564 | 1832 | PREAMBLE  | TEXT |   4.0000 |          |         |       |    
+ 1926 | 1834 | PREAMBLE  | TEXT |   2.0000 |          |         |       |    
+(9 rows)
+
+         conname          |                                                                                                                                                                                                    definition                                                                                                                                                                                                    
+--------------------------+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ fragment_owner_check     | CHECK (((((placement)::text = 'DATED'::text) AND (page_id IS NOT NULL) AND (diary_id IS NOT NULL) AND (year IS NOT NULL) AND (month IS NOT NULL) AND (day IS NOT NULL)) OR (((placement)::text = ANY ((ARRAY['PREAMBLE'::character varying, 'EPILOGUE'::character varying])::text[])) AND ((year >= 1) AND (year <= 9999)) AND (page_id IS NULL) AND (diary_id IS NULL) AND (month IS NULL) AND (day IS NULL))))
+ fragment_placement_check | CHECK (((placement)::text = ANY ((ARRAY['DATED'::character varying, 'PREAMBLE'::character varying, 'EPILOGUE'::character varying])::text[])))
+(2 rows)
+
+DO
+psql:<stdin>:32: NOTICE:  PASS: 0054 SQL ownership invariants
+COMMIT
+=== Responder recent ERROR/FATAL lines (informational; no log mutation) ===
+PASS: Local annual contract audit completed

@@ -1,0 +1,28 @@
+=== Restart 1 ===
+diaries-published-smoke-responder
+=== Wait for Responder health ===
+Health: healthy
+=== Annual topic reconciliation ===
+16:59:11.168 [main] INFO  com.rsmaxwell.diaries.responder.sync.Synchronise - Capturing retained MQTT snapshot branch: diaries/years/#
+16:59:11.209 [main] INFO  com.rsmaxwell.diaries.responder.sync.Synchronise - Retained MQTT snapshot branch drained: diaries/years/# (10661 topics captured total)
+=== ERROR/FATAL messages ===
+PASS: Restart 1 healthy, no ERROR/FATAL messages
+=== Restart 2 ===
+diaries-published-smoke-responder
+=== Wait for Responder health ===
+Health: healthy
+=== Annual topic reconciliation ===
+16:59:11.168 [main] INFO  com.rsmaxwell.diaries.responder.sync.Synchronise - Capturing retained MQTT snapshot branch: diaries/years/#
+16:59:11.209 [main] INFO  com.rsmaxwell.diaries.responder.sync.Synchronise - Retained MQTT snapshot branch drained: diaries/years/# (10661 topics captured total)
+16:59:28.610 [main] INFO  com.rsmaxwell.diaries.responder.sync.Synchronise - Capturing retained MQTT snapshot branch: diaries/years/#
+16:59:28.651 [main] INFO  com.rsmaxwell.diaries.responder.sync.Synchronise - Retained MQTT snapshot branch drained: diaries/years/# (10661 topics captured total)
+=== ERROR/FATAL messages ===
+PASS: Restart 2 healthy, no ERROR/FATAL messages
+=== Final local container state ===
+NAMES                               STATUS
+diaries-published-smoke-client      Up About an hour (healthy)
+diaries-published-smoke-web         Up About an hour (healthy)
+diaries-published-smoke-responder   Up 16 seconds (healthy)
+diaries-published-smoke-mqtt        Up About an hour (healthy)
+diaries-published-smoke-db          Up About an hour (healthy)
+PASS: Two local Responder restarts completed
