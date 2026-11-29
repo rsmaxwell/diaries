@@ -6,7 +6,7 @@ Feature
 
 ## Status
 
-In progress (planning; implementation not started)
+In progress — production accepted; formal closure awaiting approval
 
 ## Priority
 
@@ -24,7 +24,7 @@ Public URL migration as part of the coordinated Diaries Editor/Reader naming pro
 
 **Dependency:** existing 0053-FEAT production Reader release baseline; URL namespace must be migrated before other identities.
 
-**Initial state:** In progress — planning only. No application or deployment changes authorised by this package.
+**Implementation state (2026-11-29):** URL migration deployed and verified. Production browser acceptance explicitly confirmed. The feature remains in progress pending review and formal closure approval; 0056–0058 are independent follow-on features.
 
 Programme order: **0055 -> 0056 -> 0057 -> 0058**. Each feature must be independently testable/deployable and closed only after accepted evidence. Shared contract: [NAMING-CONTRACT.md](NAMING-CONTRACT.md).
 
@@ -54,10 +54,10 @@ The November 29 uploaded Diaries and Playbooks source bundles document existing 
 
 ## Acceptance criteria
 
-- [ ] `/diaries/` resolves to the public calendar Reader, not the Editor; `/diaries-editor/` resolves to authenticated Editor.
-- [ ] Reader canonical/legacy routes and editor auth return URLs work from the public host and local execution modes.
-- [ ] No incorrect redirects from ambiguous old Editor `/diaries/` URLs; compatibility policy recorded.
-- [ ] Database, retained topics, images and Responder remain unchanged; production/editor/reader health and rollback documented.
+- [x] `/diaries/` resolves to the public calendar Reader, not the Editor; `/diaries-editor/` resolves to authenticated Editor.
+- [x] Reader canonical/legacy routing, local published-smoke navigation and public Editor sign-in/diary navigation accepted. Authentication return-URL behaviour was covered by application regression rather than a separately logged production sign-in round-trip.
+- [x] No incorrect redirects from ambiguous old Editor `/diaries/` URLs; compatibility policy recorded.
+- [x] URL migration made no intentional database, MQTT-topic, image-catalogue or Responder changes; all five production containers healthy, rollback references captured. This is not a full database/MQTT state diff.
 
 ## Validation and evidence
 
@@ -69,4 +69,4 @@ Record affected parent, submodule(s), pipeline repo and Playbooks revisions at i
 
 ## Completion
 
-Not completed. No implementation or production acceptance evidence yet.
+Production implementation and browser acceptance completed 2026-11-29. Formal feature closure **not yet approved**. See `reports/2026-11-29-production-acceptance-and-closure-readiness.md` and `evidence/step-03/production-acceptance-2026-11-29.md`.

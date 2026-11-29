@@ -1,6 +1,6 @@
 # Diaries Editor / Reader renaming programme — naming contract
 
-**Opened:** 2026-11-29. **Status:** Proposed implementation contract; not deployed.
+**Opened:** 2026-11-29. **Status:** 0055 URL component deployed and production accepted 2026-11-29; remaining identity renames belong to 0056–0058. The table describes the overall programme target, not work completed by 0055.
 
 | Identity | Existing | Target |
 |---|---|---|
