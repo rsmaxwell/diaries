@@ -1,0 +1,67 @@
+0053-FEAT Step 3 - Windows source state
+Repo: C:\Users\Richard\git\github.com\rsmaxwell\diaries-application\diaries
+Local date/time: 29/11/2026 11:34:09.53
+
+=== Parent branch and revision ===
+main
+94c5930a1faeb0f315b4e8ec5fdebdace40e45de
+
+=== Parent status ===
+ M "change-control/in-progress/0053-FEAT - date-oriented public Reader navigation/IMPLEMENTATION-STEPS.md"
+ M "change-control/in-progress/0053-FEAT - date-oriented public Reader navigation/README.md"
+ m diaries-web
+?? 0053-CHANGED-FILES.sha256
+?? 0053-PACKAGE-README.txt
+?? "change-control/in-progress/0053-FEAT - date-oriented public Reader navigation/reports/2026-11-28-step-1-contract-and-baseline.md"
+?? "change-control/in-progress/0053-FEAT - date-oriented public Reader navigation/reports/2026-11-28-step-1-source-hashes.sha256"
+?? "change-control/in-progress/0053-FEAT - date-oriented public Reader navigation/reports/2026-11-29-calendar-only-reader-design.md"
+?? "change-control/in-progress/0053-FEAT - date-oriented public Reader navigation/reports/2026-11-29-step-2-http-regression-correction.md"
+?? "change-control/in-progress/0053-FEAT - date-oriented public Reader navigation/reports/2026-11-29-step-2-implementation-status.md"
+?? "change-control/in-progress/0053-FEAT - date-oriented public Reader navigation/reports/2026-11-29-step-2-test-compilation-fix.md"
+?? "change-control/in-progress/0053-FEAT - date-oriented public Reader navigation/reports/2026-11-29-step-3-dimmed-background-cutout-marquees.md"
+?? "change-control/in-progress/0053-FEAT - date-oriented public Reader navigation/reports/2026-11-29-step-3-equal-background-opacity.md"
+?? "change-control/in-progress/0053-FEAT - date-oriented public Reader navigation/reports/2026-11-29-step-3-final-acceptance-handoff.md"
+?? "change-control/in-progress/0053-FEAT - date-oriented public Reader navigation/reports/2026-11-29-step-3-final-git-capture-fix.md"
+?? "change-control/in-progress/0053-FEAT - date-oriented public Reader navigation/reports/2026-11-29-step-3-marquee-display-toggle.md"
+?? "change-control/in-progress/0053-FEAT - date-oriented public Reader navigation/reports/2026-11-29-step-3-month-return-synthetic-marquees.md"
+?? "change-control/in-progress/0053-FEAT - date-oriented public Reader navigation/reports/2026-11-29-step-3-month-selection-vs-individual-entry.md"
+?? "change-control/in-progress/0053-FEAT - date-oriented public Reader navigation/reports/2026-11-29-step-3-physical-diary-heading-typography.md"
+?? "change-control/in-progress/0053-FEAT - date-oriented public Reader navigation/reports/2026-11-29-step-3-preserve-marquee-display-mode.md"
+?? "change-control/in-progress/0053-FEAT - date-oriented public Reader navigation/reports/2026-11-29-step-3-reader-regression-launcher.md"
+?? "change-control/in-progress/0053-FEAT - date-oriented public Reader navigation/reports/2026-11-29-step-3-reduce-marquee-fit-margin-to-five-percent.md"
+?? "change-control/in-progress/0053-FEAT - date-oriented public Reader navigation/reports/2026-11-29-step-3-reduce-marquee-fit-margin.md"
+?? "change-control/in-progress/0053-FEAT - date-oriented public Reader navigation/reports/2026-11-29-step-3-scrollable-month-transcript.md"
+?? "change-control/in-progress/0053-FEAT - date-oriented public Reader navigation/reports/2026-11-29-step-3-secondary-marquee-outline-styling.md"
+?? "change-control/in-progress/0053-FEAT - date-oriented public Reader navigation/reports/2026-11-29-step-3-source-heading-simplification.md"
+?? "change-control/in-progress/0053-FEAT - date-oriented public Reader navigation/reports/2026-11-29-step-3-synthetic-second-page-marquees.md"
+?? "change-control/in-progress/0053-FEAT - date-oriented public Reader navigation/reports/2026-11-29-step-3-synthetic-toggle-cache-and-overlays.md"
+?? "change-control/in-progress/0053-FEAT - date-oriented public Reader navigation/tools/"
+
+=== Submodule pointers ===
+ ea3aed71392a0428d8e770e6ba37048d07e24174 diaries-client (heads/main)
+ 1c9ad84ddeb48857b03664f265fc212450c4090d diaries-responder (heads/main)
+ f4182c2a4837a816ad4deb62629b3749ded92fbb diaries-web (heads/main)
+
+=== Reader revision and status ===
+main
+f4182c2a4837a816ad4deb62629b3749ded92fbb
+ M src/main/java/com/rsmaxwell/diaries/web/http/SiteUrls.java
+ M src/main/java/com/rsmaxwell/diaries/web/http/WebServer.java
+ M src/main/java/com/rsmaxwell/diaries/web/projection/ProjectionSnapshot.java
+ M src/main/resources/static/css/diaries.css
+ M src/main/resources/static/js/diaries.js
+ M src/main/resources/templates/layouts/base.peb
+ M src/main/resources/templates/month-reader.peb
+ M src/main/resources/templates/source-page.peb
+ M src/test/java/com/rsmaxwell/diaries/web/SyntheticSiteMain.java
+ M src/test/java/com/rsmaxwell/diaries/web/http/WebServerTest.java
+ M src/test/java/com/rsmaxwell/diaries/web/mqtt/MqttProjectionIntegrationTest.java
+ M src/test/java/com/rsmaxwell/diaries/web/mqtt/Step12MqttHttpIntegrationTest.java
+ M src/test/java/com/rsmaxwell/diaries/web/projection/ProjectionServiceTest.java
+?? scripts/windows/regression-tests.bat
+?? src/main/resources/templates/annual-fragment.peb
+?? src/main/resources/templates/annual-section.peb
+?? src/main/resources/templates/year-index.peb
+?? src/main/resources/templates/year.peb
+
+=== Client and Responder status ===

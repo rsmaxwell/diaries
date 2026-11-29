@@ -1,0 +1,14 @@
+0053-FEAT Reader live calendar smoke
+UTC: 2026-11-29T11:45:00Z
+Base URL: http://127.0.0.1:8080
+Git parent: 50f7dd5
+Git Reader: a2d6859
+
+/health/ready      HTTP 200
+/                  HTTP 200
+/1828              HTTP 200
+/1829              HTTP 200
+/1830/01           HTTP 200
+/1830/02           HTTP 200
+
+PASS: all six HTTP routes returned 200 (page content and navigation still require browser checks)
