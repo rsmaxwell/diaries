@@ -1,0 +1,17 @@
+=== Playbooks revision ===
+e1273b48b1cea2e175ea098a0a82ff8b0b184851
+=== Existing working-tree changes ===
+ M roles/diaries/defaults/main.yaml
+ M roles/diaries/templates/compose.yaml.j2
+ M roles/diaries/templates/config/nginx/shared/diaries.conf.j2
+ M roles/diaries/templates/config/web/diaries-web.json.j2
+ M scripts/backup-collection.sh
+ M scripts/diaries.sh
+?? README-0029-RELEASE-TAGS.txt
+?? change-control/
+?? roles/btrfs-replication/files/__pycache__/
+?? roles/snapshots/files/__pycache__/
+=== Proposed image tags ===
+diaries_client_image_tag: "0.0.9-build-85"
+diaries_responder_image_tag: "0.0.9-build-88"
+diaries_web_image_tag: "0.0.9-build-17"

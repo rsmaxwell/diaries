@@ -1,0 +1,42 @@
+Host: Windows Cygwin
+UTC: 2026-11-29T15:06:03Z
+Root: /cygdrive/c/Users/Richard/git/github.com/rsmaxwell/diaries-application/diaries
+CYGWIN_NT-10.0-26200 3.5.3-1.x86_64 x86_64
+
+=== Git checkout: /cygdrive/c/Users/Richard/git/github.com/rsmaxwell/diaries-application/diaries ===
+C:/Users/Richard/git/github.com/rsmaxwell/diaries-application/diaries
+a53054c5aa41c238cf5f054dc8a671294d47b6bd
+main
+## main...origin/main
+?? change-control/in-progress/
+
+=== Git checkout: /cygdrive/c/Users/Richard/git/github.com/rsmaxwell/diaries-application/diaries/diaries-client ===
+C:/Users/Richard/git/github.com/rsmaxwell/diaries-application/diaries/diaries-client
+ea3aed71392a0428d8e770e6ba37048d07e24174
+main
+## main...origin/main
+
+=== Git checkout: /cygdrive/c/Users/Richard/git/github.com/rsmaxwell/diaries-application/diaries/diaries-web ===
+C:/Users/Richard/git/github.com/rsmaxwell/diaries-application/diaries/diaries-web
+3e40b85a225eb690c4687422fd33e6a934bb84e2
+main
+## main...origin/main
+
+=== Git checkout: /cygdrive/c/Users/Richard/git/github.com/rsmaxwell/diaries-application/diaries/diaries-responder ===
+C:/Users/Richard/git/github.com/rsmaxwell/diaries-application/diaries/diaries-responder
+1c9ad84ddeb48857b03664f265fc212450c4090d
+main
+## main...origin/main
+
+=== Parent .gitmodules ===
+submodule.diaries-responder.path diaries-responder
+submodule.diaries-responder.url ../diaries-responder.git
+submodule.diaries-client.path diaries-client
+submodule.diaries-client.url ../diaries-client.git
+submodule.diaries-web.path diaries-web
+submodule.diaries-web.url ../diaries-web.git
+
+=== Parent pinned submodule status ===
+ ea3aed71392a0428d8e770e6ba37048d07e24174 diaries-client (heads/main)
+ 1c9ad84ddeb48857b03664f265fc212450c4090d diaries-responder (heads/main)
+ 3e40b85a225eb690c4687422fd33e6a934bb84e2 diaries-web (heads/main)

@@ -1,0 +1,148 @@
+Host: mango
+UTC: 2026-11-29T15:06:07Z
+User: richard
+
+=== Candidate checkout: /home/richard/diaries ===
+/home/richard/diaries
+73ee1907b561d4d0923cc654db362bccdfa9f07d
+main
+## main...origin/main
+ M "change-control/in-progress/0028-FEAT - migrate reviewed legacy embedded-image fragments/reports/STEP1-CONTEXT-TRIAGE-PLAN-20261118.md"
+ M "change-control/in-progress/0028-FEAT - migrate reviewed legacy embedded-image fragments/tests/test_step1_triage_context.py"
+ M "change-control/in-progress/0028-FEAT - migrate reviewed legacy embedded-image fragments/tools/STEP1-CONTEXT-TRIAGE-RUNBOOK.md"
+ M "change-control/in-progress/0028-FEAT - migrate reviewed legacy embedded-image fragments/tools/step1_triage_context.py"
+ .../reports/STEP1-CONTEXT-TRIAGE-PLAN-20261118.md                         | 0
+ .../tests/test_step1_triage_context.py                                    | 0
+ .../tools/STEP1-CONTEXT-TRIAGE-RUNBOOK.md                                 | 0
+ .../tools/step1_triage_context.py                                         | 0
+ 4 files changed, 0 insertions(+), 0 deletions(-)
+--- submodules ---
+-e45ae170017fdf4974f642f654d7f709269af711 diaries-client
+-bd65d08435c0f5d240337cd6479cb41befe4d8c1 diaries-responder
+-cc147426e93ee6952558b65147e444d38316b3ce diaries-web
+
+=== Candidate checkout: /home/richard/playbooks ===
+Missing
+
+=== Candidate checkout: /home/richard/ansible-controller ===
+/home/richard/ansible-controller
+29c562f886b84ac183e808886bdc92a85860f6b5
+main
+## main...origin/main
+ M enter.sh
+ m playbooks
+ enter.sh  | 0
+ playbooks | 0
+ 2 files changed, 0 insertions(+), 0 deletions(-)
+--- submodules ---
+ ebcce026723db37b9b53b76ba21903a351d48466 inventory (heads/main)
+ e1273b48b1cea2e175ea098a0a82ff8b0b184851 playbooks (heads/main)
+
+=== Candidate checkout: /home/richard/ansible-controller/playbooks ===
+/home/richard/ansible-controller/playbooks
+e1273b48b1cea2e175ea098a0a82ff8b0b184851
+main
+## main...origin/main
+ M roles/diaries/defaults/main.yaml
+ M scripts/backup-collection.sh
+ M scripts/diaries.sh
+?? README-0029-RELEASE-TAGS.txt
+?? roles/btrfs-replication/files/__pycache__/
+?? roles/snapshots/files/__pycache__/
+ roles/diaries/defaults/main.yaml | 6 +++---
+ scripts/backup-collection.sh     | 0
+ scripts/diaries.sh               | 2 +-
+ 3 files changed, 4 insertions(+), 4 deletions(-)
+
+=== Candidate checkout: /home/richard/ansible-controller/inventory ===
+/home/richard/ansible-controller/inventory
+ebcce026723db37b9b53b76ba21903a351d48466
+main
+## main...origin/main
+
+=== Candidate checkout: /home/richard/inventory ===
+Missing
+
+=== Default Ansible inventory (hostnames only; not var values) ===
+@all:
+  |--@ungrouped:
+  |--@bootstrap:
+  |  |--mars-bootstrap
+  |  |--backup-bootstrap
+  |  |--grape-bootstrap
+  |  |--pluto-bootstrap
+  |  |--acorn-bootstrap
+  |  |--bob-bootstrap
+  |  |--snowy-bootstrap
+  |--@snapshots:
+  |  |--backup
+  |  |--mars
+  |--@development:
+  |  |--acorn
+  |--@builder:
+  |  |--snowy
+  |  |--pluto
+  |--@archiva:
+  |  |--pluto
+  |--@diaries:
+  |  |--acorn
+  |  |--pluto
+  |--@ledger:
+  |  |--bob
+  |  |--pluto
+  |--@infrastructure:
+  |  |--pluto
+  |--@local_backup:
+  |  |--mars
+  |--@remote_backup:
+  |  |--backup
+ansible-inventory rc: 0
+
+=== Default inventory file paths (not contents) ===
+/etc/ansible/ansible.cfg
+/etc/ansible/group_vars/all/btrfs-maintenance-schedule.yaml
+/etc/ansible/group_vars/all/general.yaml
+/etc/ansible/group_vars/archiva.yaml
+/etc/ansible/group_vars/bootstrap.yaml
+/etc/ansible/group_vars/builder.yaml
+/etc/ansible/group_vars/diaries.yaml
+/etc/ansible/group_vars/infrastructure.yaml
+/etc/ansible/group_vars/ledger.yaml
+/etc/ansible/group_vars/local_backup.yaml
+/etc/ansible/group_vars/remote_backup.yaml
+/etc/ansible/hosts
+/etc/ansible/host_vars/acorn-bootstrap.yaml
+/etc/ansible/host_vars/acorn.yaml
+/etc/ansible/host_vars/backup-bootstrap/backup-bootstrap.yaml
+/etc/ansible/host_vars/backup-bootstrap/ssh-access.yaml
+/etc/ansible/host_vars/backup/btrfs.yaml
+/etc/ansible/host_vars/backup/main.yaml
+/etc/ansible/host_vars/backup/remote_backup.yaml
+/etc/ansible/host_vars/backup/ssh-access.yaml
+/etc/ansible/host_vars/backup/stale-qgroups.yaml
+/etc/ansible/host_vars/bob-bootstrap.yaml
+/etc/ansible/host_vars/bob.yaml
+/etc/ansible/host_vars/boris.yaml
+/etc/ansible/host_vars/grape-bootstrap.yaml
+/etc/ansible/host_vars/grape.yaml
+/etc/ansible/host_vars/major.yaml
+/etc/ansible/host_vars/mars-bootstrap/mars-bootstrap.yaml
+/etc/ansible/host_vars/mars-bootstrap/ssh-access.yaml
+/etc/ansible/host_vars/mars/local-backup.yaml
+/etc/ansible/host_vars/mars/mars.yaml
+/etc/ansible/host_vars/mars/ssh-access.yaml
+/etc/ansible/host_vars/pluto/archiva.yaml
+/etc/ansible/host_vars/pluto/backup.yaml
+/etc/ansible/host_vars/pluto-bootstrap/pluto-bootstrap.yaml
+/etc/ansible/host_vars/pluto/builder.yaml
+/etc/ansible/host_vars/pluto/connection.yaml
+/etc/ansible/host_vars/pluto/diaries.yaml
+/etc/ansible/host_vars/pluto/infrastructure.yaml
+/etc/ansible/host_vars/pluto/ledger.yaml
+/etc/ansible/host_vars/pluto/postgres.yaml
+/etc/ansible/host_vars/pluto/vault.yaml
+/etc/ansible/host_vars/snowy-bootstrap.yaml
+/etc/ansible/host_vars/snowy.yaml
+/etc/ansible/host_vars/tintin.yaml
+
+Mango critical errors: 0
