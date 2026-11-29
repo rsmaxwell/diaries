@@ -3,7 +3,7 @@
 ## Change control
 
 - **Type:** FEAT
-- **Status:** IN PROGRESS — Step 1 CLOSED; Step 2 requires revision and implementation verification
+- **Status:** COMPLETE — formally approved 2026-11-29; Steps 1–3 CLOSED.
 - **Priority:** Normal
 - **Opened:** 2026-11-26
 - **Design decision:** 2026-11-29 — calendar-only Reader navigation and canonical URLs, using the **date of the historical entry**
@@ -80,3 +80,7 @@ The paths below are relative to the Reader application's mount/base path (for ex
 **Step 2 OPEN:** implement and build the revised calendar-only Reader workflow. **Step 3 OPEN:** consolidated regression, browser acceptance, explicitly authorised deployment and formal closure.
 
 See [IMPLEMENTATION-STEPS.md](IMPLEMENTATION-STEPS.md).
+
+## Closure outcome — 2026-11-29
+
+**Formal closure approved.** The original implementation-status and unchecked acceptance checklist above describe the historical implementation plan, not the final state. Steps 1–3 are CLOSED. Development regression (152 tests), local published-smoke (5/5 browser checks), production deployment (Reader image 0.0.9-build-13, all five containers healthy) and production browser acceptance (4/4) were completed. See `reports/2026-11-29-formal-closure.md` and the accepted reports and raw evidence in this feature directory.

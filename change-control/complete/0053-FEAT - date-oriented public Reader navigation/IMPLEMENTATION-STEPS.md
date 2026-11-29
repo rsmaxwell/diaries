@@ -1,6 +1,6 @@
 # 0053-FEAT — Implementation steps (calendar-only design revision, 2026-11-29)
 
-**Feature status:** IN PROGRESS. **Step 1 CLOSED. Step 2 OPEN. Step 3 OPEN.**
+**Feature status:** COMPLETE — Steps 1, 2 and 3 CLOSED; formal closure approved 2026-11-29.
 
 The binding requirement is that **the date of the historical entry** drives all Reader navigation and canonical URLs. Source Diary/Page/Marquee IDs exist internally only for provenance and displaying the original manuscript, not as primary public navigation identifiers. See `README.md` and `reports/2026-11-29-calendar-only-reader-design.md`.
 
@@ -33,3 +33,11 @@ The binding requirement is that **the date of the historical entry** drives all 
 - Fix failures, rerun affected tests, record rollback/release evidence within this feature. No production deployment without explicit authorisation. Formal feature closure remains a separate acceptance decision.
 
 **Gate:** Accepted integrated Reader and explicit release/closure evidence.
+
+## Final closure reconciliation — 2026-11-29
+
+- **Step 1 CLOSED** — baseline, historical-date contract and accepted 0054 annual ownership.
+- **Step 2 CLOSED** — integrated calendar-only Reader implementation, supporting regression and browser acceptance.
+- **Step 3 CLOSED** — 152 regression tests; local published-image smoke; production build 13 deployment and all four production browser checks accepted; release/rollback evidence recorded.
+
+The earlier OPEN headings and plan text are retained above as historical implementation records. See `reports/2026-11-29-formal-closure.md` for the approved closure decision. The directory move and Git push remain separate operations to verify from actual command output.
