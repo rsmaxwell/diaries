@@ -1,59 +1,82 @@
-# 0053-FEAT — Date-oriented public Reader navigation
+# 0053-FEAT — Historical-entry-date public Reader navigation
 
 ## Change control
 
 - **Type:** FEAT
-- **Status:** IN PROGRESS — 0054 prerequisite formally closed 2026-11-28; 0053 implementation unblocked, Step 1 OPEN
+- **Status:** IN PROGRESS — Step 1 CLOSED; Step 2 requires revision and implementation verification
 - **Priority:** Normal
 - **Opened:** 2026-11-26
-- **Primary component:** `diaries-web` (read-only Java reader)
-- **Prerequisite:** 0054-FEAT (calendar-year ownership of annual fragments), **COMPLETE and formally accepted 2026-11-28**. Its contract is now the required 0053 baseline. **Related:** prior 0029 work (historical context; verify status), 0028-FEAT (separate embedded-image work)
-- **Review record:** [reports/2026-11-27-source-review.md](reports/2026-11-27-source-review.md)
+- **Design decision:** 2026-11-29 — calendar-only Reader navigation and canonical URLs, using the **date of the historical entry**
+- **Primary component:** `diaries-web` (read-only Java Reader)
+- **Prerequisite:** 0054-FEAT — calendar-year ownership of annual fragments; formally completed and accepted 2026-11-28
+- **Related:** 0028-FEAT (separate embedded-image work); 0029 (historical context)
+- **Evidence:** [2026-11-28 Step 1 closure](reports/2026-11-28-step-1-closure-and-step-2-handoff.md) in the preceding package, referencing accepted 0054 closure evidence; [2026-11-29 calendar-only decision](reports/2026-11-29-calendar-only-reader-design.md)
 
-## Problem and continuing relevance
+## Problem
 
-The public Reader currently indexes by physical Diary and offers months only within that Diary. The physical volume `diary-1828-and-1829-and-jan-1830` contains January 1830, while `diary-1830` contains the later months. A reader should be able to browse one calendar year and move directly from January to February 1830 without choosing another volume.
+The public Reader historically navigates through physical Diaries and scanned Pages. A historical year can cross a physical-Diary boundary: January 1830 occurs in `diary-1828-and-1829-and-jan-1830`, with subsequent months in `diary-1830`. A reader should navigate the **date when an entry was made**, not its storage Diary, Page, scan date, import timestamp or publication date.
 
-Source review of `diaries-sources-20261127-203046.zip` confirms that calendar-first Reader routes and global calendar-month indices are **not yet implemented**. Existing `diaries-web` routes and month navigation remain physical-Diary-specific.
+0054 made annual PREAMBLE and EPILOGUE fragments belong to calendar years rather than physical Diaries. 0053 extends this principle to all Reader navigation.
 
-## Objective
+## Objective and central rule
 
-Make historical **calendar year and month the primary public Reader navigation** while retaining physical Diaries, scanned Pages, Marquees and their existing persistent ownership as archival provenance. Implement this exclusively as a read-only projection over already-submitted canonical retained MQTT entities.
+**The Reader is wholly driven by the historical entry date, including its canonical URL scheme.** Its primary model is year → month → day → entry. Physical Diary, Page and optional Marquee IDs remain available **internally for provenance and original-manuscript viewing**, but are not primary public navigation identifiers.
 
-## Requirements
+This changes *presentation/navigation*, not the authoritative DATED ownership model: DATED fragments retain their Page → Diary relationships. Annual fragments retain year + placement from 0054, with no fabricated day, Page or Diary ownership.
 
-1. The `/` Reader landing page shows available historical years in chronological order; each year page shows available months in calendar order. The physical-volume browser remains accessible at `/diaries`.
-2. All available January–December 1830 material belongs to the single calendar year 1830. Previous/Next published-month navigation crosses physical volume boundaries (notably January → February 1830) and skips genuinely missing months rather than manufacturing them.
-3. A calendar month aggregates **all** resolvable DATED fragments for that calendar month, even if associated Pages belong to different Diaries. Order by date, then a documented deterministic physical-source order (Diary sequence/ID, Page sequence/ID, Fragment sequence/ID); retain distinct entries even when their dates or text match.
-4. Each DATED entry retains its originating physical Diary, Page and optional Marquee, and a working link to the Reader source-page view. Selecting any entry displays the **actual** scanned Page and optional Marquee, including when the previous entry originated in another Diary. Preserve authenticated editor deep links only if separately agreed; no editor controls or privileged data are exposed by this public Reader.
-5. Consume 0054's **calendar-year-owned** PREAMBLE and EPILOGUE fragments. Present all of a year's preambles before its DATED entries and all epilogues afterward, in deterministic annual sequence/ID order. Annual content has no owning Diary/Page/Marquee and does not require a manufactured date heading. Include years containing only annual fragments. Show optional **source** physical-Diary provenance only if 0054 actually records it; never infer ownership from that provenance or silently deduplicate annual fragments.
-6. Preserve existing routes and selected-fragment deep links (`/diaries/{diaryId}/{year}/{month}[?fragment=id]`, day redirects, `/diaries/{diaryId}/pages/{pageId}`, and `/fragments/{fragmentId}`). A recommended new canonical route set is `/years/{year}` and `/years/{year}/{month}`; route decisions must be confirmed in Step 1. Existing physical-month views may continue to serve their original scoped content, rather than redirecting ambiguously to a larger calendar-month result.
-7. Include only entities available in the current valid retained Reader projection. The existing contract has **no separate publication/visibility flag**: avoid claiming that a new filter for draft/private records exists. A missing month is 404/not available; an unready Reader projection continues to return 503. Explicit publication policy changes would require a separately approved contract change.
-8. Support DATED TEXT, IMAGE, legacy MARQUEE compatibility and unavailable media states using existing sanitisation, typed image metadata, image-link safety and source-page rendering. Annual TEXT/IMAGE uses the corresponding annual-specific renderer and must handle unavailable Image metadata safely.
-9. Maintain responsive design, calendar breadcrumbs, keyboard/pointer selection, browser Back/Forward behaviour, GET/HEAD semantics and existing HTTP security/cache behaviour.
+## Canonical URLs
 
-## Boundaries and architecture
+The paths below are relative to the Reader application's mount/base path (for example, when served under `/diaries/`, `/1828/06` appears externally as `/diaries/1828/06`). Do not confuse the mount prefix with a physical Diary ID.
 
-**In scope:** `diaries-web` calendar snapshot/index projection, routes/URL helpers, templates/CSS/JS, read-only provenance views, tests and Reader documentation.
+| Purpose | Reader-relative canonical path | Example with `/diaries` mount |
+|---|---|---|
+| Historical-year index | `/` | `/diaries/` |
+| Historical year, including annual sections | `/{YYYY}` | `/diaries/1828` |
+| Historical month | `/{YYYY}/{MM}` | `/diaries/1828/06` |
+| Historical day | `/{YYYY}/{MM}/{DD}` | `/diaries/1828/06/15` |
+| Particular DATED fragment | `/{YYYY}/{MM}/{DD}/{fragmentId}` | `/diaries/1828/06/15/598` |
+| Year PREAMBLE section | `/{YYYY}/preamble` | `/diaries/1828/preamble` |
+| Year EPILOGUE section | `/{YYYY}/epilogue` | `/diaries/1828/epilogue` |
 
-**Out of scope:** PostgreSQL/JPA and annual-ownership migration (owned by 0054), rewriting MQTT topic families, moving DATED Fragments/Pages/Diaries, re-running accepted migrations, editing or authentication flows, and production deployment without authorisation.
+- Use zero-padded two-digit month/day in generated URLs. Accept or redirect other valid numeric forms consistently; reject invalid dates. No day route is fabricated for annual fragments.
+- A day may have multiple entries, including entries from multiple physical Diaries. Fragment IDs distinguish them; the date is the **historical date attached to each DATED entry**.
+- A year may contain several PREAMBLE or EPILOGUE fragments: the section URL identifies the section, with stable fragment anchors for individual pieces; never invent a date or a single-fragment assumption.
+- The year view integrates preambles before dated material and epilogues after it; section routes are stable deep links to those same year-scoped contents, not duplicates in every month.
+- Year/month/day paths with no readable data return 404; an unready projection returns 503. Do not invent calendar dates from Page location or source order.
 
-Use canonical retained entity lookups (`diaries`, `pages`, `fragments`, `marquees`, `images`) and the existing atomic staged-replay mechanism. The responder retains authority; the Reader must not publish, mutate data or call RPCs.
+## Functional requirements
+
+1. **Historical-date index:** Build year, month, day and fragment navigation solely from each DATED fragment's recorded historical date. A single day aggregates entries regardless of physical Diary. Years with only annual fragments are visible.
+2. **Chronology and order:** Chronological year/month/day traversal crosses physical volumes, including January → February 1830. Within a date, use a deterministic documented order using available source sequence/IDs, preserving all distinct valid fragments and avoiding date inference.
+3. **Annual fragments:** Reuse 0054 `year + placement`. Display all PREAMBLE content before dated entries and all EPILOGUE content after them, stable by annual sequence/ID; no Page, Marquee, Diary or day invented. Provide annual-only years and multiple annual fragments.
+4. **Provenance, not navigation:** Preserve true originating Diary/Page/Marquee IDs in Reader projection and rendering data. Provide a **View original manuscript/page** affordance that shows the actual scan and relevant Marquee when available, without changing the calendar-based canonical navigation URL to a physical ID URL. Source metadata may be shown as explanatory provenance, never as a second primary navigation tree.
+5. **Selected entries:** A canonical dated-fragment URL addresses the precise entry; support browser Back/Forward, copying links and selection changes, with correct switching of displayed source scans across Diary/Page boundaries.
+6. **Legacy links:** Preserve old physical-Diary and Page URLs as backwards-compatible aliases or redirectors, resolving to the canonical historical-date URL whenever a unique mapping exists. If a physical page contains multiple historical dates or has no unambiguous historical-date target, retain a narrowly scoped read-only legacy source-page view or explicit chooser—not an invented date or arbitrary redirect. `/fragments/{fragmentId}` resolves directly to the canonical day/fragment or year/annual anchor. Document redirect status and ambiguity handling; don't make old physical routes part of navigation menus.
+7. **Data contract:** Consume only valid retained MQTT entities and the existing atomic snapshot/replay mechanism. No independent publication flag currently exists. Preserve typed TEXT/IMAGE and legacy MARQUEE behaviour, safe unavailable-media handling, sanitisation, CSP, GET/HEAD-only public semantics, ETag/cache policies and readiness/error contracts.
+8. **Presentation:** Responsive calendar breadcrumbs, previous/next chronological navigation, accessible pointer/keyboard entry selection and year/month/day summaries; preserve original-manuscript access as contextual provenance.
+
+## Scope and exclusions
+
+**In scope:** `diaries-web` immutable historical-date projection, canonical/legacy routing, templates/CSS/JS, original-scan viewer integration, read-only provenance and tests/documentation.
+
+**Out of scope:** database/JPA or MQTT migration, rewriting retained topic families, changing the actual Page/Diary ownership of DATED fragments, repeating accepted 0054 migration tests, editing/authentication flows and production deployment without explicit authorisation.
 
 ## Acceptance criteria
 
-- [ ] Calendar year/month home and URLs work; 1830 material appears under one year, including the January/February physical-volume boundary, when present in the retained dataset.
-- [ ] Previous/Next published-month links traverse Diaries without loss of content or selection.
-- [ ] Overlapping dated entries retain deterministic ordering, provenance and original scan/Marquee selection; no dropped or deduplicated valid fragments.
-- [ ] Calendar-year-owned PREAMBLE/EPILOGUE appears before/after the year's dated entries in stable order; annual-only years and optional grounded source provenance are supported; no owning Diary or invented Page/Marquee.
-- [ ] DATED TEXT/IMAGE, legacy fallback, unavailable Images, links and sanitisation behave consistently in calendar and physical views.
-- [ ] Old physical routes, source-page and selected-fragment deep links remain functional (including query, hash, Back/Forward and copy/paste).
-- [ ] Year/month projection rebuilds correctly on MQTT replay/reconnect, tombstones and updates; 503/404 distinction and readiness are preserved; no database writes.
-- [ ] Unit/HTTP/integration regression and representative desktop/mobile browser verification recorded under this feature directory.
-- [ ] Git revisions, submodule status, test/build output, deployment/rollback receipts recorded when executed; production deployment and formal closure remain separately authorised.
+- [ ] Canonical mount-relative year/month/day/dated-fragment and annual-section URLs work and are derived from historical-entry dates only.
+- [ ] Calendar index and chronological previous/next navigation cross January–February 1830 without exposing physical-Diary navigation.
+- [ ] Same-date multiple entries and cross-Diary overlaps are ordered deterministically and not discarded.
+- [ ] A selected entry shows the correct original scanned Page and optional Marquee; provenance is accurate, but canonical URLs remain calendar-based.
+- [ ] PREAMBLE/EPILOGUE appears once at year scope in proper order; multiple sections and annual-only years work without invented dates/physical ownership.
+- [ ] Legacy physical and fragment links resolve to canonical dates where unambiguous; ambiguous source-page links remain safe and explain their ambiguity.
+- [ ] Invalid or missing historical dates are not fabricated from physical Pages. Missing periods return 404; unready returns 503.
+- [ ] IMAGE/TEXT, unavailable media, sanitisation, CSP, GET/HEAD, cache/ETag, replay/reconnect and tombstone regression pass.
+- [ ] Consolidated Java build/tests and desktop/mobile browser integration evidence recorded under this feature directory; no unapproved production deployment.
 
-## Status
+## Implementation status
 
-**OPEN — IN PROGRESS; UNBLOCKED following formal 0054 closure on 2026-11-28.** Confirm the current checked-out Reader baseline, URL/ordering decisions and the accepted year-owned PREAMBLE/EPILOGUE contract in 0053 Step 1 before implementing calendar-first navigation. No application implementation, production deployment or acceptance test has been performed as part of the 2026-11-27 review.
+**Step 1 CLOSED** on the accepted Windows baseline and reused 0054 evidence. The earlier **2026-11-28 Step 2 hybrid Reader ZIP is superseded** by this 2026-11-29 decision and **must not be applied** as the implementation of the new design. If it has already been applied, reconcile its changes before implementing the new routing model; do not overwrite unrelated working changes.
+
+**Step 2 OPEN:** implement and build the revised calendar-only Reader workflow. **Step 3 OPEN:** consolidated regression, browser acceptance, explicitly authorised deployment and formal closure.
 
 See [IMPLEMENTATION-STEPS.md](IMPLEMENTATION-STEPS.md).
