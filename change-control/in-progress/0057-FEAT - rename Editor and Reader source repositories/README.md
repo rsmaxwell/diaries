@@ -6,7 +6,7 @@ Feature
 
 ## Status
 
-In progress (planning; implementation not started)
+In progress (Step 1 approved and CLOSED; Step 2 OPEN; implementation not started)
 
 ## Priority
 

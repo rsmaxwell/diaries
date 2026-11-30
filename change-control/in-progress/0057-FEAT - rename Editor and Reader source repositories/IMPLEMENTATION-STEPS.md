@@ -1,8 +1,8 @@
 # 0057-FEAT — Implementation steps
 
-**Status:** In progress — PLANNED only. No steps CLOSED.
+**Status:** In progress — Step 1 CLOSED (approved 2026-11-30); Steps 2 and 3 OPEN.
 
-## Step 1 — Baseline and design agreement — OPEN
+## Step 1 — Baseline and design agreement — CLOSED (approved 2026-11-30)
 
 - Confirm current working tree/submodule revisions, current production configuration and existing local changes before editing.
 - Inventory active references within this feature scope; distinguish runtime contract, compatibility routes and historical evidence.
