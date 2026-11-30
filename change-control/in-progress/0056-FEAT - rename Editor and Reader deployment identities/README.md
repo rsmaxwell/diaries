@@ -6,7 +6,7 @@ Feature
 
 ## Status
 
-In progress (planning; implementation not started)
+In progress — accepted implementation and production verification; formal closure approval pending
 
 ## Priority
 
@@ -55,10 +55,10 @@ The November 29 uploaded Diaries and Playbooks source bundles document existing 
 
 ## Acceptance criteria
 
-- [ ] Editor and Reader use the target Docker image names and operational service names in development, published smoke and production.
-- [ ] Jenkins builds both new images from known commits; unchanged Responder and data remain healthy.
-- [ ] Nginx and Compose dependency/service references resolve correctly; no duplicate containers or abandoned stateful volumes.
-- [ ] Existing functional URL/browser acceptance remains passing and rollback to previous image versions is recorded.
+- [x] Editor and Reader use the target Docker image names and operational service names in development, published smoke and production.
+- [x] Jenkins builds both new images from known commits; unchanged Responder and data remain healthy.
+- [x] Nginx and Compose dependency/service references resolve correctly; no duplicate containers or abandoned stateful volumes.
+- [x] Existing functional URL/browser acceptance remains passing and rollback to previous image versions is recorded.
 
 ## Validation and evidence
 
@@ -70,4 +70,4 @@ Record affected parent, submodule(s), pipeline repo and Playbooks revisions at i
 
 ## Completion
 
-Not completed. No implementation or production acceptance evidence yet.
+Implementation and production functional acceptance complete on 2026-11-30. Final Reader browser title **Diaries Reader**, same favicon as Editor, and Reader navigation/content were explicitly accepted. Step 1, 2 and 3 gates are CLOSED on existing acceptance evidence; formal feature closure remains pending explicit approval. The actual latest Reader digest is not established by the available build-19 excerpt; retain the versioned immutable tag `0.0.9-build-19` and captured previous build-18 digest for rollback, and record build-19 digest if needed for release audit. See final acceptance report.
