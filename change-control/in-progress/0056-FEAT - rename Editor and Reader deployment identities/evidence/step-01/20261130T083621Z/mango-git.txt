@@ -1,0 +1,50 @@
+Recorded UTC: 2026-11-30T08:36:24Z
+Host: mango
+=== /home/richard/ansible-controller ===
+main
+29c562f886b84ac183e808886bdc92a85860f6b5
+## main...origin/main
+ M enter.sh
+ M playbooks
+Submodule state:
+ ebcce026723db37b9b53b76ba21903a351d48466 inventory (heads/main)
++982411adf9d6d23cc26b6bdc84a798a9c6a69859 playbooks (heads/main)
+[submodule "inventory"]
+	path = inventory
+	url = git@github.com:rsmaxwell/inventory.git
+[submodule "playbooks"]
+	path = playbooks
+	url = git@github.com:rsmaxwell/playbooks.git
+=== /home/richard/ansible-controller/playbooks ===
+main
+982411adf9d6d23cc26b6bdc84a798a9c6a69859
+## main...origin/main
+ M scripts/backup-collection.sh
+ M scripts/diaries.sh
+?? README-0029-RELEASE-TAGS.txt
+?? roles/btrfs-replication/files/__pycache__/
+?? roles/snapshots/files/__pycache__/
+=== /home/richard/diaries ===
+main
+73ee1907b561d4d0923cc654db362bccdfa9f07d
+## main...origin/main
+ M "change-control/in-progress/0028-FEAT - migrate reviewed legacy embedded-image fragments/reports/STEP1-CONTEXT-TRIAGE-PLAN-20261118.md"
+ M "change-control/in-progress/0028-FEAT - migrate reviewed legacy embedded-image fragments/tests/test_step1_triage_context.py"
+ M "change-control/in-progress/0028-FEAT - migrate reviewed legacy embedded-image fragments/tools/STEP1-CONTEXT-TRIAGE-RUNBOOK.md"
+ M "change-control/in-progress/0028-FEAT - migrate reviewed legacy embedded-image fragments/tools/step1_triage_context.py"
+Submodule state:
+-e45ae170017fdf4974f642f654d7f709269af711 diaries-client
+-bd65d08435c0f5d240337cd6479cb41befe4d8c1 diaries-responder
+-cc147426e93ee6952558b65147e444d38316b3ce diaries-web
+
+[submodule "diaries-responder"]
+	path = diaries-responder
+	url = ../diaries-responder.git
+
+[submodule "diaries-client"]
+	path = diaries-client
+	url = ../diaries-client.git
+
+[submodule "diaries-web"]
+	path = diaries-web
+	url = ../diaries-web.git

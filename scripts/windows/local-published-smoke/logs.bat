@@ -10,7 +10,7 @@ rem Usage:
 rem
 rem     logs.bat
 rem     logs.bat diaries-responder
-rem     logs.bat diaries-client diaries-responder
+rem     logs.bat diaries-editor diaries-responder
 rem
 rem Arguments are Compose SERVICE names, not container names.
 rem ============================================================================

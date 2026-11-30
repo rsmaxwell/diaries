@@ -12,7 +12,7 @@ rem   - locates the Diaries project root;
 rem   - validates and loads the mode and machine-local environment files;
 rem   - applies optional local image-tag overrides;
 rem   - validates the resolved Compose configuration;
-rem   - opens an interactive shell in the running diaries-client service.
+rem   - opens an interactive shell in the running diaries-editor service.
 rem
 rem Typical commands after entering the container include:
 rem
@@ -165,7 +165,7 @@ docker compose ^
     -f "%COMPOSE_FILE%" ^
     --env-file "%ENV_FILE%" ^
     --env-file "%LOCAL_ENV_FILE%" ^
-    exec diaries-client sh
+    exec diaries-editor sh
 
 set "EXIT_CODE=%ERRORLEVEL%"
 

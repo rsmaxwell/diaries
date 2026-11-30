@@ -98,9 +98,9 @@ services:
       start_period: 20s
 
 
-  diaries-web:
-    image: rsmaxwell/diaries-web:${DIARIES_WEB_IMAGE_TAG:-${DIARIES_IMAGE_TAG:-integration}}
-    container_name: diaries-published-smoke-web
+  diaries-reader:
+    image: rsmaxwell/diaries-reader:${DIARIES_READER_IMAGE_TAG:-${DIARIES_WEB_IMAGE_TAG:-${DIARIES_IMAGE_TAG:-integration}}}
+    container_name: diaries-published-smoke-reader
     restart: unless-stopped
     depends_on:
       diaries-mqtt:
@@ -124,9 +124,9 @@ services:
       start_period: 20s
 
 
-  diaries-client:
-    image: rsmaxwell/diaries-client:${DIARIES_CLIENT_IMAGE_TAG:-${DIARIES_IMAGE_TAG:-integration}}
-    container_name: diaries-published-smoke-client
+  diaries-editor:
+    image: rsmaxwell/diaries-editor:${DIARIES_EDITOR_IMAGE_TAG:-${DIARIES_CLIENT_IMAGE_TAG:-${DIARIES_IMAGE_TAG:-integration}}}
+    container_name: diaries-published-smoke-editor
     restart: unless-stopped
     depends_on:
       diaries-responder:
