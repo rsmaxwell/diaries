@@ -100,7 +100,7 @@ services:
   diaries-reader:
     build:
       context: .
-      dockerfile: diaries-web/Dockerfile
+      dockerfile: diaries-reader/Dockerfile
     image: diaries-reader:local
     container_name: diaries-local-reader
     restart: unless-stopped
@@ -115,7 +115,7 @@ services:
       - "${DIARIES_WEB_HTTP_HOST_PORT:-8082}:8082"
     volumes:
       - type: bind
-        source: ${DIARIES_WEB_DOCKER_CONFIG_FILE:-./diaries-web/config/diaries-web.docker.json}
+        source: ${DIARIES_WEB_DOCKER_CONFIG_FILE:-./diaries-reader/config/diaries-web.docker.json}
         target: /config/diaries-web.json
         read_only: true
     healthcheck:
@@ -128,7 +128,7 @@ services:
 
   diaries-editor:
     build:
-      context: ./diaries-client
+      context: ./diaries-editor
       dockerfile: scripts/files/Dockerfile
       args:
         VERSION: ${DIARIES_CLIENT_VERSION:-unknown}

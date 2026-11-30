@@ -110,24 +110,24 @@ try {
     $env:DIARIES_IMAGE_REPOSITORY_TEST_URL = "jdbc:postgresql://$dbBinding/image_repository_test"
     $env:DIARIES_IMAGE_WIRING_TEST_URL = "jdbc:postgresql://$dbBinding/image_wiring_test"
     $env:DIARIES_IMAGE_MQTT_TEST_URL = "tcp://$brokerBinding"
-    $env:DIARIES_BROWSER_TEST_CLIENT = Join-Path $repository 'diaries-client'
+    $env:DIARIES_BROWSER_TEST_CLIENT = Join-Path $repository 'diaries-editor'
     $browserEvidence = Join-Path $evidence 'browser-e2e'
     New-Item -ItemType Directory -Path $browserEvidence -Force | Out-Null
     $env:DIARIES_BROWSER_TEST_EVIDENCE = $browserEvidence
     $env:DIARIES_BROWSER_TEST_MQTT = "ws://$browserBinding"
     Write-Host 'Running responder/web tests and builds with database and MQTT integration enabled.'
-    $null = Invoke-Checked (Join-Path $repository 'gradlew.bat') @('-p',$repository,':diaries-responder:test',':diaries-responder:build',':diaries-web:test',':diaries-web:build','--rerun-tasks','--console=plain') 'java-test-build.log'
+    $null = Invoke-Checked (Join-Path $repository 'gradlew.bat') @('-p',$repository,':diaries-responder:test',':diaries-responder:build',':diaries-reader:test',':diaries-reader:build','--rerun-tasks','--console=plain') 'java-test-build.log'
     $result.responder = Read-TestResults 'diaries-responder'
-    $result.web = Read-TestResults 'diaries-web'
+    $result.web = Read-TestResults 'diaries-reader'
     Write-Host 'Running Angular file regressions, complete test suite and production build.'
-    $client = Join-Path $repository 'diaries-client'
+    $client = Join-Path $repository 'diaries-editor'
     $null = Invoke-Checked npm.cmd @('--prefix',$client,'test','--','--watch=false','--browsers=ChromeHeadless','--progress=false') 'client-test.log'
     $clientLog = Get-Content -LiteralPath (Join-Path $evidence 'client-test.log') -Raw
     $success = [regex]::Match($clientLog,'TOTAL: ([0-9]+) SUCCESS')
     if (!$success.Success -or $clientLog -match '([1-9][0-9]*) (skipped|FAILED)') { throw 'Client tests failed, skipped or did not report a passing total.' }
     $result.clientTests = [int]$success.Groups[1].Value
     $null = Invoke-Checked npm.cmd @('--prefix',$client,'run','build','--','--configuration','production') 'client-build.log'
-    foreach ($component in @('', 'diaries-responder','diaries-client','diaries-web')) {
+    foreach ($component in @('', 'diaries-responder','diaries-editor','diaries-reader')) {
         $gitRoot = if ($component) { Join-Path $repository $component } else { $repository }
         $log = if ($component) { "$component-diff-check.txt" } else { 'parent-diff-check.txt' }
         $null = Invoke-Checked git @('-c',"safe.directory=$($gitRoot.Replace('\','/'))",'-C',$gitRoot,'diff','--check') $log

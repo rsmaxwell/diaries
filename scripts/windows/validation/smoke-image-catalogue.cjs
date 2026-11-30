@@ -11,7 +11,7 @@ const { promisify } = require('node:util');
 const run = promisify(execFile);
 const { chromium } = require('playwright');
 const root = path.resolve(__dirname, '../../..');
-const mqtt = require(path.join(root, 'diaries-client/node_modules/mqtt'));
+const mqtt = require(path.join(root, 'diaries-editor/node_modules/mqtt'));
 const [backupArg, filesArg, outputArg] = process.argv.slice(2);
 if (!backupArg || !filesArg || !outputArg) throw Error('Usage: node smoke-image-catalogue.cjs BACKUP FILES_COPY_SOURCE NEW_OUTPUT');
 const backup = fs.realpathSync(backupArg), source = fs.realpathSync(filesArg), output = path.resolve(outputArg);
@@ -109,12 +109,12 @@ async function main() {
   fs.writeFileSync(path.join(output, 'files/smoke-pre-existing.png'), png);
   fs.writeFileSync(path.join(output, 'files/smoke-corrupt.png'), Buffer.from([137,80,78,71,13,10,26,10,0]));
   const responderJar = fs.readdirSync(path.join(root, 'diaries-responder/build/libs')).find(x => x.endsWith('-fat.jar'));
-  const webJar = fs.readdirSync(path.join(root, 'diaries-web/build/libs')).find(x => x.endsWith('-fat.jar'));
+  const webJar = fs.readdirSync(path.join(root, 'diaries-reader/build/libs')).find(x => x.endsWith('-fat.jar'));
   fs.copyFileSync(path.join(root, 'diaries-responder/build/libs', responderJar), path.join(output, 'responder.jar'));
-  fs.copyFileSync(path.join(root, 'diaries-web/build/libs', webJar), path.join(output, 'web.jar'));
+  fs.copyFileSync(path.join(root, 'diaries-reader/build/libs', webJar), path.join(output, 'web.jar'));
   write('artifacts.json', { responder: { filename: responderJar, sha256: sha(fs.readFileSync(path.join(output, 'responder.jar'))) },
     web: { filename: webJar, sha256: sha(fs.readFileSync(path.join(output, 'web.jar'))) },
-    client: manifest(path.join(root, 'diaries-client/dist/diaries-client/browser')), runnerSha256: sha(fs.readFileSync(__filename)) });
+    client: manifest(path.join(root, 'diaries-editor/dist/diaries-editor/browser')), runnerSha256: sha(fs.readFileSync(__filename)) });
   await docker('network', 'create', prefix); networkCreated = true;
   await container(db, ['--tmpfs', '/var/lib/postgresql', '-e', 'POSTGRES_USER=diaries', '-e', 'POSTGRES_DB=image_smoke_test', '-e', 'POSTGRES_HOST_AUTH_METHOD=trust', 'postgres:18-alpine']);
   await waitFor('PostgreSQL', async () => { await docker('exec', db, 'pg_isready', '-U', 'diaries'); return true; });
@@ -155,7 +155,7 @@ async function main() {
   }
   await responderReady();
   await docker('exec', responder, 'sh', '-c', 'mkdir -p /data/files/smoke-case; cp /fixture/inputs/smoke-octet.png /data/files/smoke-case/Photo.png; cp /fixture/inputs/smoke-octet.png /data/files/smoke-case/photo.png');
-  const webConfig = JSON.parse(fs.readFileSync(path.join(root, 'diaries-web/config/diaries-web.docker.json')));
+  const webConfig = JSON.parse(fs.readFileSync(path.join(root, 'diaries-reader/config/diaries-web.docker.json')));
   webConfig.mqtt.host = broker; webConfig.content.responderBaseUrl = `http://${responder}:8081`;
   webConfig.content.publicResponderBaseUrl = summary.responderUrl;
   fs.writeFileSync(path.join(output, 'web.json'), JSON.stringify(webConfig));
@@ -195,10 +195,10 @@ async function main() {
   const publishedImages = [];
   observer.on('message', (topic, bytes, packet) => publishedImages.push({ topic, qos: packet.qos, retained: packet.retain, payload: JSON.parse(bytes) }));
   await observer.subscribeAsync('diaries/images/+', { qos: 1 });
-  const clientConfig = JSON.parse(fs.readFileSync(path.join(root, 'diaries-client/public/assets/config.json')));
+  const clientConfig = JSON.parse(fs.readFileSync(path.join(root, 'diaries-editor/public/assets/config.json')));
   clientConfig.brokerDirectUrl = 'ws://127.0.0.1:' + wsPort; clientConfig.password = 'phase10-fixture';
   clientConfig.responderBaseUrlMode = 'explicit'; clientConfig.responderBaseUrl = summary.responderUrl;
-  const clientDist = path.join(root, 'diaries-client/dist/diaries-client/browser');
+  const clientDist = path.join(root, 'diaries-editor/dist/diaries-editor/browser');
   server = http.createServer((req, res) => {
     const url = new URL(req.url, 'http://localhost');
     if (url.pathname.endsWith('/assets/config.json')) { res.setHeader('Content-Type', 'application/json'); return res.end(JSON.stringify(clientConfig)); }

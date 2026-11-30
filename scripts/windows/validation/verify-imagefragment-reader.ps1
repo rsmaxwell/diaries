@@ -26,9 +26,9 @@ if ($LASTEXITCODE -ne 0) {
     throw "Python Pillow is missing for '$Python'. Install Pillow before running the ImageFragment reader verification."
 }
 
-$clientNodeModules = Join-Path $repository 'diaries-client/node_modules'
+$clientNodeModules = Join-Path $repository 'diaries-editor/node_modules'
 if (!(Test-Path -LiteralPath (Join-Path $clientNodeModules 'mqtt'))) {
-    throw 'diaries-client/node_modules/mqtt is missing. Run npm install in diaries-client first.'
+    throw 'diaries-editor/node_modules/mqtt is missing. Run npm install in diaries-editor first.'
 }
 if (!(Test-Path -LiteralPath (Join-Path $clientNodeModules 'playwright'))) {
     & node -e "require.resolve('playwright')" 2>$null
@@ -79,8 +79,8 @@ try {
 
     Write-Host 'Building the exact responder/web candidate JARs for the ImageFragment reader verification...'
     & (Join-Path $repository 'gradlew.bat') -p $repository `
-        :diaries-responder:clean :diaries-web:clean `
-        :diaries-responder:shadowJar :diaries-web:shadowJar `
+        :diaries-responder:clean :diaries-reader:clean `
+        :diaries-responder:shadowJar :diaries-reader:shadowJar `
         --rerun-tasks --console=plain 2>&1 | Tee-Object -FilePath $tempLog
     if ($LASTEXITCODE -ne 0) { throw 'Candidate responder/web build failed.' }
 

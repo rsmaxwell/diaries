@@ -15,11 +15,11 @@ const { startMutableProxy, setPublishedPort } = require('./imagefragment-proxy-r
 const root = path.resolve(__dirname, '../../..');
 let playwright;
 try { playwright = require('playwright'); } catch (first) {
-  try { playwright = require(path.join(root, 'diaries-client/node_modules/playwright')); }
+  try { playwright = require(path.join(root, 'diaries-editor/node_modules/playwright')); }
   catch { throw new Error('Playwright is required. Install it or expose it through NODE_PATH.', { cause: first }); }
 }
 const { chromium } = playwright;
-const mqtt = require(path.join(root, 'diaries-client/node_modules/mqtt'));
+const mqtt = require(path.join(root, 'diaries-editor/node_modules/mqtt'));
 const [backupArg, outputArg] = process.argv.slice(2);
 if (!backupArg || !outputArg) throw Error('Usage: node smoke-imagefragment-reader.cjs BACKUP NEW_OUTPUT');
 const backup = fs.realpathSync(backupArg);
@@ -150,12 +150,12 @@ async function createImagesAndPages(pages) {
 }
 async function main() {
   const responderJars = fs.readdirSync(path.join(root, 'diaries-responder/build/libs')).filter(x => x.endsWith('-fat.jar'));
-  const webJars = fs.readdirSync(path.join(root, 'diaries-web/build/libs')).filter(x => x.endsWith('-fat.jar'));
+  const webJars = fs.readdirSync(path.join(root, 'diaries-reader/build/libs')).filter(x => x.endsWith('-fat.jar'));
   assert.equal(responderJars.length,1,'Expected exactly one freshly built responder fat JAR');
   assert.equal(webJars.length,1,'Expected exactly one freshly built web fat JAR');
   const responderJarName=responderJars[0], webJarName=webJars[0];
   fs.copyFileSync(path.join(root,'diaries-responder/build/libs',responderJarName), path.join(output,'responder.jar'));
-  fs.copyFileSync(path.join(root,'diaries-web/build/libs',webJarName), path.join(output,'web.jar'));
+  fs.copyFileSync(path.join(root,'diaries-reader/build/libs',webJarName), path.join(output,'web.jar'));
   write('candidate-artifacts.json', {
     responder:{filename:responderJarName,sha256:sha(fs.readFileSync(path.join(output,'responder.jar')))},
     web:{filename:webJarName,sha256:sha(fs.readFileSync(path.join(output,'web.jar')))},
@@ -229,7 +229,7 @@ async function main() {
     assert.equal(probe.directSha256,expectedSha256,
       `Synthetic Page ${p.page_id} served different bytes by responder; see source-page-preflight.json`);
   }
-  const webConfig=JSON.parse(fs.readFileSync(path.join(root,'diaries-web/config/diaries-web.docker.json')));
+  const webConfig=JSON.parse(fs.readFileSync(path.join(root,'diaries-reader/config/diaries-web.docker.json')));
   webConfig.http.basePath='/reader'; webConfig.http.publicBaseUrl=summary.publicOrigin+'/reader'; webConfig.mqtt.host=broker; webConfig.content.responderBaseUrl=`http://${responder}:8081`; webConfig.content.publicResponderBaseUrl='/diaries-responder';
   fs.writeFileSync(path.join(output,'web.json'),JSON.stringify(webConfig,null,2));
   await container(web, ['-p','127.0.0.1::8082','-e','DIARIES_WEB_MQTT_USERNAME=diaries-web','-e','DIARIES_WEB_MQTT_PASSWORD=step13-fixture','--mount',`type=bind,source=${output},target=/fixture,readonly`,'--entrypoint','java',javaImage,'-jar','/fixture/web.jar','--config','/fixture/web.json']);

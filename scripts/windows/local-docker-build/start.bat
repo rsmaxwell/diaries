@@ -137,7 +137,7 @@ rem temporary pushd with a nearby popd so that the common cleanup section owns
 rem only the project-root pushd.
 rem ----------------------------------------------------------------------------
 
-pushd "%PROJECT_DIR%\diaries-client" >nul 2>&1
+pushd "%PROJECT_DIR%\diaries-editor" >nul 2>&1
 if errorlevel 1 (
     echo ERROR: Could not enter the Diaries client directory. >&2
     set "EXIT_CODE=1"
@@ -164,7 +164,7 @@ rem process cannot modify the environment of this parent batch process, so read
 rem the generated version back into DIARIES_CLIENT_VERSION.
 rem ----------------------------------------------------------------------------
 
-set "CLIENT_BUILD_INFO_FILE=%PROJECT_DIR%\diaries-client\public\assets\build-info.json"
+set "CLIENT_BUILD_INFO_FILE=%PROJECT_DIR%\diaries-editor\public\assets\build-info.json"
 set "DIARIES_CLIENT_VERSION="
 
 if not exist "%CLIENT_BUILD_INFO_FILE%" (
