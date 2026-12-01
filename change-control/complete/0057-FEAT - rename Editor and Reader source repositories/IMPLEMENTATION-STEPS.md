@@ -1,6 +1,6 @@
 # 0057-FEAT — Implementation steps
 
-**Status:** In progress — Steps 1 and 2 CLOSED (Step 1 approved 2026-11-30; Step 2 accepted 2026-12-01); Step 3 OPEN.
+**Status:** All implementation steps CLOSED; formal closure approved 2026-12-01.
 
 ## Step 1 — Baseline and design agreement — CLOSED (approved 2026-11-30)
 
@@ -19,7 +19,7 @@
 
 **Gate:** Complete functional increment ready, source and deployment changes reconciled.
 
-## Step 3 — Consolidated verification, deployment and acceptance — OPEN
+## Step 3 — Consolidated verification, deployment and acceptance — CLOSED (approved 2026-12-01)
 
 - Run relevant unit/build and integrated local-published-smoke checks; exercise Editor authentication, Reader calendar deep links, images, and HTTP/MQTT health appropriate to this feature.
 - Record before/after Git revisions, image tags/digests and relevant logs inside `evidence/step-03/`.
