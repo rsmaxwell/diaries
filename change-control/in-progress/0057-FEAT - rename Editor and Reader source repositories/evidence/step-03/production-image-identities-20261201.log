@@ -1,0 +1,31 @@
+richard@pluto:~/projects/diaries$ cd /home/richard/projects/diaries
+
+for name in diaries-editor diaries-reader diaries-responder; do
+  echo "=== $name ==="
+  docker inspect --format \
+    'Container={{.Name}}
+Image reference={{.Config.Image}}
+Image ID={{.Image}}
+Status={{.State.Status}}
+Health={{if .State.Health}}{{.State.Health.Status}}{{else}}not configured{{end}}' \
+    "$name"
+done
+=== diaries-editor ===
+Container=/diaries-editor
+Image reference=rsmaxwell/diaries-editor:0.0.9-build-89
+Image ID=sha256:81cf468fe0b8f5e63159762a834b811558bea05b91ca84cc9766da757acd2f17
+Status=running
+Health=healthy
+=== diaries-reader ===
+Container=/diaries-reader
+Image reference=rsmaxwell/diaries-reader:0.0.9-build-22
+Image ID=sha256:f2ef1f7bca8d0d4b0c8d3a7aabecfa56cc71fcd660bc3f77f522d59c4b576bc8
+Status=running
+Health=healthy
+=== diaries-responder ===
+Container=/diaries-responder
+Image reference=rsmaxwell/diaries-responder:0.0.9-build-88
+Image ID=sha256:c5721e4f9e24b794d84dbafcc693b114aaf511d9f47e5c1c3d2da407f6e1edd6
+Status=running
+Health=healthy
+richard@pluto:~/projects/diaries$

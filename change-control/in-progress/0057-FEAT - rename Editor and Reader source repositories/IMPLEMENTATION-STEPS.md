@@ -1,6 +1,6 @@
 # 0057-FEAT — Implementation steps
 
-**Status:** In progress — Step 1 CLOSED (approved 2026-11-30); Steps 2 and 3 OPEN.
+**Status:** In progress — Steps 1 and 2 CLOSED (Step 1 approved 2026-11-30; Step 2 accepted 2026-12-01); Step 3 OPEN.
 
 ## Step 1 — Baseline and design agreement — CLOSED (approved 2026-11-30)
 
@@ -10,7 +10,7 @@
 
 **Gate:** Scoped design and reproducible baseline recorded.
 
-## Step 2 — Coherent implementation — OPEN
+## Step 2 — Coherent implementation — CLOSED (accepted 2026-12-01)
 
 1. Capture exact Git/submodule state and all live Jenkins/job source references. Map repository dependencies including the separate pipeline SCM repositories.
 2. Rename the two upstream repositories and pipeline repos, then update all submodule and CI references; verify GitHub redirects but do not rely on them long-term.
