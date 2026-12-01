@@ -1,0 +1,26 @@
+=== 0057 published-smoke verification ===
+Tue Dec  1 08:37:27 UTC 2026
+Editor: 0.0.9-build-89
+Reader: 0.0.9-build-22
+Responder: 0.0.9-build-88
+
+Validated Diaries dataset pair for local-published-smoke:
+  Database data: ./data/database/common
+  Files dir:     files-development-common
+  Source:        paired local.env override
+Effective Diaries dataset selection [local-published-smoke]:
+  Database data: "C:\Users\Richard\git\github.com\rsmaxwell\diaries-application\diaries\data\database\common"
+  Files selector: "files-development-common"
+  Docker Files path: /data/files
+  NAS subpath: nancy-and-ronald-maxwell/documents/sea-captains-chest/diaries-content/files-development-common
+  Diary subpath: nancy-and-ronald-maxwell/documents/sea-captains-chest/diaries-content/diaries (read-only)
+
+Diaries local-published-smoke stack status
+Project directory: C:\Users\Richard\git\github.com\rsmaxwell\diaries-application\diaries
+
+NAME                                IMAGE                                        COMMAND                  SERVICE             CREATED        STATUS                  PORTS
+diaries-published-smoke-db          postgres:18-alpine                           "docker-entrypoint.s…"   diaries-db          22 hours ago   Up 22 hours (healthy)   0.0.0.0:5433->5432/tcp, [::]:5433->5432/tcp
+diaries-published-smoke-editor      rsmaxwell/diaries-editor:0.0.9-build-89      "/docker-entrypoint.…"   diaries-editor      11 hours ago   Up 11 hours (healthy)   0.0.0.0:8080->8080/tcp, [::]:8080->8080/tcp
+diaries-published-smoke-mqtt        eclipse-mosquitto:2                          "/docker-entrypoint.…"   diaries-mqtt        22 hours ago   Up 22 hours (healthy)   0.0.0.0:1883->1883/tcp, [::]:1883->1883/tcp, 0.0.0.0:9001->9001/tcp, [::]:9001->9001/tcp
+diaries-published-smoke-reader      rsmaxwell/diaries-reader:0.0.9-build-22      "java -jar /opt/diar…"   diaries-reader      11 hours ago   Up 11 hours (healthy)   0.0.0.0:8082->8082/tcp, [::]:8082->8082/tcp
+diaries-published-smoke-responder   rsmaxwell/diaries-responder:0.0.9-build-88   "/opt/diaries/bin/re…"   diaries-responder   22 hours ago   Up 22 hours (healthy)   0.0.0.0:8081->8081/tcp, [::]:8081->8081/tcp
