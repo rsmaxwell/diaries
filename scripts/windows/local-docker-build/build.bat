@@ -10,7 +10,7 @@ rem The script:
 rem   - locates the Diaries project root;
 rem   - validates the mode-specific Compose and environment files;
 rem   - loads the local-docker-build environment;
-rem   - generates the Angular client build information;
+rem   - generates the Angular Editor build information;
 rem   - validates the client version;
 rem   - builds the Docker images using the mode-specific Compose definition.
 rem ============================================================================
@@ -110,7 +110,7 @@ if errorlevel 1 (
 
 
 rem ----------------------------------------------------------------------------
-rem Generate the Angular client build information.
+rem Generate the Angular Editor build information.
 rem
 rem The client build runs in its own directory. Pair this temporary pushd with
 rem a nearby popd so that the common cleanup section remains responsible only
@@ -130,7 +130,7 @@ set "EXIT_CODE=%ERRORLEVEL%"
 popd
 
 if not "%EXIT_CODE%"=="0" (
-    echo ERROR: Failed to generate Diaries client build information. >&2
+    echo ERROR: Failed to generate Diaries Editor build information. >&2
     goto :cleanup
 )
 
@@ -141,11 +141,11 @@ rem
 rem generate-build-info.js is the authoritative source for the client version.
 rem It writes that version to public\assets\build-info.json, but a child Node
 rem process cannot set an environment variable in this parent batch process.
-rem Therefore read the generated version back into DIARIES_CLIENT_VERSION.
+rem Therefore read the generated version back into DIARIES_EDITOR_VERSION.
 rem ----------------------------------------------------------------------------
 
 set "CLIENT_BUILD_INFO_FILE=%PROJECT_DIR%\diaries-editor\public\assets\build-info.json"
-set "DIARIES_CLIENT_VERSION="
+set "DIARIES_EDITOR_VERSION="
 
 if not exist "%CLIENT_BUILD_INFO_FILE%" (
     echo ERROR: Client build information file not found: "%CLIENT_BUILD_INFO_FILE%" >&2
@@ -156,9 +156,9 @@ if not exist "%CLIENT_BUILD_INFO_FILE%" (
 for /f "usebackq delims=" %%I in (`
     powershell -NoProfile -Command ^
         "$info = Get-Content -Raw '%CLIENT_BUILD_INFO_FILE%' | ConvertFrom-Json; $info.version"
-`) do set "DIARIES_CLIENT_VERSION=%%I"
+`) do set "DIARIES_EDITOR_VERSION=%%I"
 
-if not defined DIARIES_CLIENT_VERSION (
+if not defined DIARIES_EDITOR_VERSION (
     echo ERROR: Unable to determine the Diaries client version from: >&2
     echo "%CLIENT_BUILD_INFO_FILE%" >&2
     set "EXIT_CODE=1"
@@ -173,14 +173,14 @@ rem Both environment files are supplied to Docker Compose in the same order in
 rem which they were loaded above. Values in local.env therefore override values
 rem from local-docker-build.env.
 rem
-rem DIARIES_CLIENT_VERSION was read from the generated build-info.json and is
+rem DIARIES_EDITOR_VERSION was read from the generated build-info.json and is
 rem already present in this batch process, so it is also available to Compose.
 rem
 rem The Compose project name is deliberately not supplied here. It is defined
 rem by the top-level "name:" property in compose.local-docker-build.yaml.
 rem ----------------------------------------------------------------------------
 
-echo Building Diaries client version %DIARIES_CLIENT_VERSION%
+echo Building Diaries client version %DIARIES_EDITOR_VERSION%
 echo.
 
 docker compose ^

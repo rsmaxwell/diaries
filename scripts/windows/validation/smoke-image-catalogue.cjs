@@ -135,7 +135,7 @@ async function main() {
   fs.writeFileSync(path.join(output, 'mosquitto.conf'), 'listener 1883\nlistener 9001\nprotocol websockets\nallow_anonymous false\npassword_file /tmp/passwords\nacl_file /fixture/aclfile.txt\nmax_queued_messages 10000\n');
   fs.copyFileSync(path.join(root, 'config/mosquitto/aclfile.txt'), path.join(output, 'aclfile.txt'));
   await container(broker, ['-p', '127.0.0.1::1883', '-p', '127.0.0.1::9001', '--mount', `type=bind,source=${output},target=/fixture,readonly`, '--entrypoint', 'sh', 'eclipse-mosquitto:2.0.22', '-c',
-    'for u in diaries-responder diaries-client diaries-web diaries-health; do touch /tmp/passwords; mosquitto_passwd -b /tmp/passwords "$u" phase10-fixture; done; chmod 644 /tmp/passwords; exec mosquitto -c /fixture/mosquitto.conf']);
+    'for u in diaries-responder diaries-editor diaries-reader diaries-health; do touch /tmp/passwords; mosquitto_passwd -b /tmp/passwords "$u" phase10-fixture; done; chmod 644 /tmp/passwords; exec mosquitto -c /fixture/mosquitto.conf']);
   const port = async (name, internal) => Number((await docker('port', name, String(internal))).split(':').at(-1));
   summary.mqttUrl = 'mqtt://127.0.0.1:' + await port(broker, 1883);
   const wsPort = await port(broker, 9001);
@@ -155,15 +155,15 @@ async function main() {
   }
   await responderReady();
   await docker('exec', responder, 'sh', '-c', 'mkdir -p /data/files/smoke-case; cp /fixture/inputs/smoke-octet.png /data/files/smoke-case/Photo.png; cp /fixture/inputs/smoke-octet.png /data/files/smoke-case/photo.png');
-  const webConfig = JSON.parse(fs.readFileSync(path.join(root, 'diaries-reader/config/diaries-web.docker.json')));
+  const webConfig = JSON.parse(fs.readFileSync(path.join(root, 'diaries-reader/config/diaries-reader.docker.json')));
   webConfig.mqtt.host = broker; webConfig.content.responderBaseUrl = `http://${responder}:8081`;
   webConfig.content.publicResponderBaseUrl = summary.responderUrl;
   fs.writeFileSync(path.join(output, 'web.json'), JSON.stringify(webConfig));
-  await container(web, ['-p', '127.0.0.1::8082', '-e', 'DIARIES_WEB_MQTT_USERNAME=diaries-web', '-e', 'DIARIES_WEB_MQTT_PASSWORD=phase10-fixture', '--mount', `type=bind,source=${output},target=/fixture,readonly`, '--entrypoint', 'java', javaImage, '-jar', '/fixture/web.jar', '--config', '/fixture/web.json']);
+  await container(web, ['-p', '127.0.0.1::8082', '-e', 'DIARIES_READER_MQTT_USERNAME=diaries-reader', '-e', 'DIARIES_READER_MQTT_PASSWORD=phase10-fixture', '--mount', `type=bind,source=${output},target=/fixture,readonly`, '--entrypoint', 'java', javaImage, '-jar', '/fixture/web.jar', '--config', '/fixture/web.json']);
   summary.webUrl = 'http://127.0.0.1:' + await port(web, 8082);
   await waitFor('web ready', async () => (await fetch(summary.webUrl + '/health/ready')).ok);
   console.log('Packaged responder/web ready; exercising authenticated MQTT and browser upload.');
-  const rpcClient = await connect('diaries-client'), responseTopic = `diaries/rpc/${rpcClient.options.clientId}/response`;
+  const rpcClient = await connect('diaries-editor'), responseTopic = `diaries/rpc/${rpcClient.options.clientId}/response`;
   await rpcClient.subscribeAsync(responseTopic, { qos: 1 });
   const pending = new Map();
   rpcClient.on('message', (topic, bytes, packet) => {
@@ -325,7 +325,7 @@ main().catch(error => { summary.status = 'FAILED'; summary.failure = error.stack
       const logs = await run('docker', ['logs', name], { maxBuffer: 32 * 1024 * 1024 });
       // Keep operational evidence without copying authentication replies or uploaded bytes.
       const lines = (logs.stdout + logs.stderr).split('\n').filter(line =>
-        /Connected, subscribing|synchronise:|sizeof\(|Sending status:|Listening on|Published replay generation|Subscribed to canonical|Connecting diaries-web|Javalin started|Outgoing messages are being dropped/.test(line));
+        /Connected, subscribing|synchronise:|sizeof\(|Sending status:|Listening on|Published replay generation|Subscribed to canonical|Connecting diaries-reader|Javalin started|Outgoing messages are being dropped/.test(line));
       write(name.slice(prefix.length + 1) + '.log', lines.join('\n') + '\n');
     } catch { /* failure summary still records outcome */ }
   }

@@ -1,6 +1,6 @@
 # ImageFragment authoring and operations
 
-This document records the durable developer and operator contract established by 0027-FEAT. It complements `ARCHITECTURE.md`, `diaries-client/README.md` and the responder's 0025 ImageFragment contract documentation.
+This document records the durable developer and operator contract established by 0027-FEAT. It complements `ARCHITECTURE.md`, `diaries-editor/README.md` and the responder's 0025 ImageFragment contract documentation.
 
 ## Data model and retained state
 
@@ -108,9 +108,9 @@ Production feature activation was reported on **21 November 2026** with client `
 The completed production verification on 2026-10-06 used:
 
 ```text
-client:    rsmaxwell/diaries-client:0.0.9-build-76
+client:    rsmaxwell/diaries-editor:0.0.9-build-76
 responder: rsmaxwell/diaries-responder:0.0.9-build-84
-reader:    rsmaxwell/diaries-web:0.0.9-build-8
+reader:    rsmaxwell/diaries-reader:0.0.9-build-8
 Step 14 run: 20261006-093834 (PASSED prerequisite)
 Step 15 run: 20261006-133404 (PASSED controlled rollout/lifecycle)
 ```

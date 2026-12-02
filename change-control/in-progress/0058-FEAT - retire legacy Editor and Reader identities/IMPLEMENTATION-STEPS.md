@@ -1,21 +1,23 @@
 # 0058-FEAT — Implementation steps
 
-**Status:** In progress — PLANNED only. No steps CLOSED.
+**Status:** In progress — Live baseline PASS; local build and seven functional browser checks PASS; final naming cleanup and targeted cache/URL checks pending. No steps CLOSED.
 
-## Step 1 — Baseline and design agreement — OPEN
+## Step 1 — Baseline and design agreement — OPEN (live baseline PASS; formal acceptance pending)
 
 - Confirm current working tree/submodule revisions, current production configuration and existing local changes before editing.
-- Inventory active references within this feature scope; distinguish runtime contract, compatibility routes and historical evidence.
+- Inventory active references within this feature scope; distinguish runtime contract, legacy routes to remove and historical evidence.
 - Confirm contract and deployment/rollback choices, including dependencies on earlier features.
 
-**Gate:** Scoped design and reproducible baseline recorded.
+**Evidence so far:** `reports/step-01-source-audit.md` and `tools/collect-0058-baseline.sh` (the source export audit is not live verification).
+
+**Gate:** Scoped design and reproducible live baseline recorded.
 
 ## Step 2 — Coherent implementation — OPEN
 
-1. Reconfirm 0055–0057 acceptance and discover residual legacy references, distinguishing historical evidence and deliberate aliases from active dependencies.
+1. Reconfirm 0055–0057 acceptance and discover residual legacy references, distinguishing historical evidence from active dependencies.
 2. Complete one coherent credentials/client-identity/ACL and active-reference cleanup (if required), ensuring broker access, publishing and subscription behavior stay correct.
 3. Consolidated end-to-end tests of Editor/Reader logins, calendar, images, MQTT snapshots, production Compose/Jenkins workflow, plus backup/rollback validation.
-4. Retire only confirmed-unused compatibility; document any old links that must remain permanently supported.
+4. Remove legacy compatibility routes and aliases, including `/diaries-web/`; verify they no longer redirect to the applications (user decision, 2026-12-02).
 
 **Gate:** Complete functional increment ready, source and deployment changes reconciled.
 

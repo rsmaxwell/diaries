@@ -108,15 +108,15 @@ services:
       diaries-mqtt:
         condition: service_healthy
     environment:
-      DIARIES_WEB_MQTT_USERNAME: ${DIARIES_WEB_MQTT_USERNAME}
-      DIARIES_WEB_MQTT_PASSWORD: ${DIARIES_WEB_MQTT_PASSWORD}
-      DIARIES_EDITOR_PUBLIC_URL: http://localhost:${DIARIES_CLIENT_PORT:-8080}/diaries-editor/
+      DIARIES_READER_MQTT_USERNAME: ${DIARIES_READER_MQTT_USERNAME}
+      DIARIES_READER_MQTT_PASSWORD: ${DIARIES_READER_MQTT_PASSWORD}
+      DIARIES_EDITOR_PUBLIC_URL: http://127.0.0.1:${DIARIES_EDITOR_PORT:-8080}/diaries-editor/
     ports:
-      - "${DIARIES_WEB_HTTP_HOST_PORT:-8082}:8082"
+      - "${DIARIES_READER_HTTP_HOST_PORT:-8082}:8082"
     volumes:
       - type: bind
-        source: ${DIARIES_WEB_DOCKER_CONFIG_FILE:-./diaries-reader/config/diaries-web.docker.json}
-        target: /config/diaries-web.json
+        source: ${DIARIES_READER_DOCKER_CONFIG_FILE:-./diaries-reader/config/diaries-reader.docker.json}
+        target: /config/diaries-reader.json
         read_only: true
     healthcheck:
       test: ["CMD-SHELL", "wget --quiet --spider http://localhost:8082/diaries/health/ready"]
@@ -131,7 +131,7 @@ services:
       context: ./diaries-editor
       dockerfile: scripts/files/Dockerfile
       args:
-        VERSION: ${DIARIES_CLIENT_VERSION:-unknown}
+        VERSION: ${DIARIES_EDITOR_VERSION:-unknown}
     image: diaries-editor:local
     container_name: diaries-local-editor
     restart: unless-stopped
@@ -139,7 +139,7 @@ services:
       diaries-responder:
         condition: service_healthy
     ports:
-      - "${DIARIES_CLIENT_PORT:-8080}:8080"
+      - "${DIARIES_EDITOR_PORT:-8080}:8080"
     healthcheck:
       test: ["CMD-SHELL", "wget --quiet --spider http://localhost:8080/diaries-editor/"]
       interval: 10s

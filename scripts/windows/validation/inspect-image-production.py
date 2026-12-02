@@ -42,7 +42,7 @@ report = {
     },
     "components": [],
 }
-for name in ("diaries-responder", "diaries-client", "diaries-web", "diaries-postgres", "diaries-mosquitto"):
+for name in ("diaries-responder", "diaries-editor", "diaries-reader", "diaries-postgres", "diaries-mosquitto"):
     probe = subprocess.run(["docker", "inspect", name], text=True, capture_output=True)
     if probe.returncode:
         report["components"].append({"name": name, "present": False})

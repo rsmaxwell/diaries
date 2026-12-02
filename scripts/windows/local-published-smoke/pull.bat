@@ -122,7 +122,7 @@ rem ----------------------------------------------------------------------------
 rem Resolve the effective published image tags.
 rem
 rem Precedence for the client:
-rem   DIARIES_CLIENT_IMAGE_TAG
+rem   DIARIES_EDITOR_IMAGE_TAG
 rem   DIARIES_IMAGE_TAG
 rem   integration
 rem
@@ -132,15 +132,13 @@ rem   DIARIES_IMAGE_TAG
 rem   integration
 
 rem Precedence for the web reader:
-rem   DIARIES_WEB_IMAGE_TAG
+rem   DIARIES_READER_IMAGE_TAG
 rem   DIARIES_IMAGE_TAG
 rem   integration
 rem ----------------------------------------------------------------------------
 
 if defined DIARIES_EDITOR_IMAGE_TAG (
     set "EFFECTIVE_CLIENT_IMAGE_TAG=%DIARIES_EDITOR_IMAGE_TAG%"
-) else if defined DIARIES_CLIENT_IMAGE_TAG (
-    set "EFFECTIVE_CLIENT_IMAGE_TAG=%DIARIES_CLIENT_IMAGE_TAG%"
 ) else if defined DIARIES_IMAGE_TAG (
     set "EFFECTIVE_CLIENT_IMAGE_TAG=%DIARIES_IMAGE_TAG%"
 ) else (
@@ -157,8 +155,6 @@ if defined DIARIES_RESPONDER_IMAGE_TAG (
 
 if defined DIARIES_READER_IMAGE_TAG (
     set "EFFECTIVE_WEB_IMAGE_TAG=%DIARIES_READER_IMAGE_TAG%"
-) else if defined DIARIES_WEB_IMAGE_TAG (
-    set "EFFECTIVE_WEB_IMAGE_TAG=%DIARIES_WEB_IMAGE_TAG%"
 ) else if defined DIARIES_IMAGE_TAG (
     set "EFFECTIVE_WEB_IMAGE_TAG=%DIARIES_IMAGE_TAG%"
 ) else (

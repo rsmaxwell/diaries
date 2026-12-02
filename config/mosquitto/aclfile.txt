@@ -1,4 +1,4 @@
-user diaries-client
+user diaries-editor
 topic write diaries/rpc/request
 pattern read diaries/rpc/%c/response
 topic read diaries/diaries/#
@@ -23,7 +23,7 @@ topic readwrite diaries/years/#
 topic readwrite diaries/people/#
 topic readwrite diaries/roles/#
 
-user diaries-web
+user diaries-reader
 # Pattern ACLs apply to every user; override the shared client-ID reply pattern.
 topic deny diaries/rpc/#
 topic read diaries/diaries/+

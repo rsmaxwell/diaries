@@ -10,7 +10,7 @@ rem The script:
 rem   - locates the Diaries project root;
 rem   - validates the mode-specific Compose and environment files;
 rem   - loads the committed mode environment and machine-local overrides;
-rem   - generates the Angular client build information;
+rem   - generates the Angular Editor build information;
 rem   - reads the generated client version back from build-info.json;
 rem   - validates the resolved Compose configuration;
 rem   - builds and starts the local Docker Compose stack.
@@ -130,9 +130,9 @@ if errorlevel 1 (
 
 
 rem ----------------------------------------------------------------------------
-rem Generate the Angular client build information.
+rem Generate the Angular Editor build information.
 rem
-rem Run the generation command from the diaries-client directory. Pair this
+rem Run the generation command from the diaries-editor directory. Pair this
 rem temporary pushd with a nearby popd so that the common cleanup section owns
 rem only the project-root pushd.
 rem ----------------------------------------------------------------------------
@@ -150,7 +150,7 @@ set "EXIT_CODE=%ERRORLEVEL%"
 popd
 
 if not "%EXIT_CODE%"=="0" (
-    echo ERROR: Failed to generate Diaries client build information. >&2
+    echo ERROR: Failed to generate Diaries Editor build information. >&2
     goto :cleanup
 )
 
@@ -161,11 +161,11 @@ rem
 rem generate-build-info.js is the authoritative source for the client version.
 rem It writes that version to public\assets\build-info.json. A child Node
 rem process cannot modify the environment of this parent batch process, so read
-rem the generated version back into DIARIES_CLIENT_VERSION.
+rem the generated version back into DIARIES_EDITOR_VERSION.
 rem ----------------------------------------------------------------------------
 
 set "CLIENT_BUILD_INFO_FILE=%PROJECT_DIR%\diaries-editor\public\assets\build-info.json"
-set "DIARIES_CLIENT_VERSION="
+set "DIARIES_EDITOR_VERSION="
 
 if not exist "%CLIENT_BUILD_INFO_FILE%" (
     echo ERROR: Client build information file not found: "%CLIENT_BUILD_INFO_FILE%" >&2
@@ -176,9 +176,9 @@ if not exist "%CLIENT_BUILD_INFO_FILE%" (
 for /f "usebackq delims=" %%I in (`
     powershell -NoProfile -Command ^
         "$info = Get-Content -Raw '%CLIENT_BUILD_INFO_FILE%' | ConvertFrom-Json; $info.version"
-`) do set "DIARIES_CLIENT_VERSION=%%I"
+`) do set "DIARIES_EDITOR_VERSION=%%I"
 
-if not defined DIARIES_CLIENT_VERSION (
+if not defined DIARIES_EDITOR_VERSION (
     echo ERROR: Unable to determine the Diaries client version from: >&2
     echo "%CLIENT_BUILD_INFO_FILE%" >&2
     set "EXIT_CODE=1"
@@ -192,7 +192,7 @@ rem ----------------------------------------------------------------------------
 
 echo.
 echo Starting Diaries local-docker-build mode.
-echo Client version: %DIARIES_CLIENT_VERSION%
+echo Editor version: %DIARIES_EDITOR_VERSION%
 echo.
 
 
@@ -220,7 +220,7 @@ if not "%EXIT_CODE%"=="0" (
 rem ----------------------------------------------------------------------------
 rem Build and start the local Docker stack.
 rem
-rem DIARIES_CLIENT_VERSION is present in this batch process and is therefore
+rem DIARIES_EDITOR_VERSION is present in this batch process and is therefore
 rem available to Docker Compose for variable interpolation.
 rem
 rem The Compose project name is deliberately not supplied here. It is defined

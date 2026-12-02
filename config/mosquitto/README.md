@@ -14,9 +14,9 @@ Use `username:password` format with one entry for each required identity:
 
 ```text
 admin:<local-admin-password>
-diaries-client:<local-client-password>
+diaries-editor:<local-client-password>
 diaries-responder:<local-responder-password>
-diaries-web:<local-web-password>
+diaries-reader:<local-web-password>
 diaries-health:<local-health-password>
 ```
 
@@ -46,7 +46,7 @@ It does not grant the health user access to retained Diaries business-data topic
 
 ## Editing-client Image projection
 
-The `diaries-client` identity can read the canonical retained Image metadata
+The `diaries-editor` identity can read the canonical retained Image metadata
 lookup topic:
 
 ```text
@@ -62,7 +62,7 @@ verification.
 
 ## Read-only web projection
 
-The `diaries-web` identity can receive only the five canonical lookup
+The `diaries-reader` identity can receive only the five canonical lookup
 families for diaries, pages, fragments, marquees and Image metadata:
 
 ```text
@@ -76,7 +76,7 @@ diaries/images/+
 It has no write permission and no RPC, date-index, people, role or
 `diaries-sync/#` permission. The Image permission is metadata-only; image bytes
 continue to be served over HTTP from the configured Files route. Set the web
-password through `DIARIES_WEB_MQTT_PASSWORD`; do not put it in the web JSON
+password through `DIARIES_READER_MQTT_PASSWORD`; do not put it in the web JSON
 configuration.
 
 The web identity also has an explicit `topic deny diaries/rpc/#` rule.
@@ -94,7 +94,7 @@ the previous ACL.
 With Mosquitto's file ACL, a granted SUBACK does not prove read permission:
 unauthorized retained and live messages can be silently withheld. Verify a
 controlled canonical Image publication is received using the actual
-`diaries-web` identity after deployment/reload. Reader readiness cannot
+`diaries-reader` identity after deployment/reload. Reader readiness cannot
 distinguish an empty catalogue from a silently filtered one. Explicit failed
 SUBACK codes do keep the reader unready.
 
@@ -110,7 +110,7 @@ truncated at an arbitrary fixed message-count limit. Client, web and health iden
 have no synchronization barrier permission.
 
 The production Ansible-managed Diaries ACL must carry the same narrow
-`diaries-web` Image read permission. Do not replace it with `diaries/images/#`
+`diaries-reader` Image read permission. Do not replace it with `diaries/images/#`
 or a broad `diaries/#` web permission.
 
 The responder run directly with development-infrastructure uses the developer-owned `%USERPROFILE%\.diaries\responder.json` as its base. `scripts/windows/development-infrastructure/prepare-responder-config.bat` generates an ignored effective copy whose `diaries.files` value comes from `development-infrastructure.env` followed by `local.env`, so the direct responder follows the same database/Files dataset selection as the local environment.

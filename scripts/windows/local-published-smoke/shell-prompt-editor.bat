@@ -2,14 +2,15 @@
 setlocal EnableExtensions
 
 rem ============================================================================
-rem shell-prompt-client.bat
+rem shell-prompt-editor.bat
 rem
 rem Open an interactive shell inside the Client container used by
-rem local-docker-build mode.
+rem local-published-smoke mode.
 rem
 rem The script:
 rem   - locates the Diaries project root;
 rem   - validates and loads the mode and machine-local environment files;
+rem   - applies optional local image-tag overrides;
 rem   - validates the resolved Compose configuration;
 rem   - opens an interactive shell in the running diaries-editor service.
 rem
@@ -34,7 +35,7 @@ rem Locate the Diaries project root.
 rem
 rem This script is located under:
 rem
-rem     diaries\scripts\windows\local-docker-build
+rem     diaries\scripts\windows\local-published-smoke
 rem
 rem Moving up three levels therefore gives us the Diaries project directory.
 rem ----------------------------------------------------------------------------
@@ -50,10 +51,10 @@ set "PROJECT_DIR=%CD%"
 
 
 rem ----------------------------------------------------------------------------
-rem Define and validate the Compose file for local-docker-build mode.
+rem Define and validate the Compose file for local-published-smoke mode.
 rem ----------------------------------------------------------------------------
 
-set "COMPOSE_FILE=%PROJECT_DIR%\compose.local-docker-build.yaml"
+set "COMPOSE_FILE=%PROJECT_DIR%\compose.local-published-smoke.yaml"
 
 if not exist "%COMPOSE_FILE%" (
     echo ERROR: Compose file not found: "%COMPOSE_FILE%" >&2
@@ -69,10 +70,10 @@ rem ENV_FILE contains committed mode-specific defaults.
 rem LOCAL_ENV_FILE contains machine-specific settings and overrides.
 rem
 rem The mode environment is applied first and local.env second, so values in
-rem local.env take precedence over values in local-docker-build.env.
+rem local.env take precedence over values in local-published-smoke.env.
 rem ----------------------------------------------------------------------------
 
-set "ENV_FILE=%PROJECT_DIR%\config\environments\local-docker-build.env"
+set "ENV_FILE=%PROJECT_DIR%\config\environments\local-published-smoke.env"
 
 if not exist "%ENV_FILE%" (
     echo ERROR: Environment file not found: "%ENV_FILE%" >&2
@@ -113,6 +114,24 @@ if errorlevel 1 (
 
 
 rem ----------------------------------------------------------------------------
+rem Apply optional local image-tag overrides.
+rem
+rem set-env.bat is intentionally separate from the two Compose environment
+rem files. It is used only to select local published image tags without editing
+rem committed configuration.
+rem ----------------------------------------------------------------------------
+
+if exist "%SCRIPT_DIR%set-env.bat" (
+    call "%SCRIPT_DIR%set-env.bat"
+    if errorlevel 1 (
+        echo ERROR: Could not load local image-tag overrides. >&2
+        set "EXIT_CODE=1"
+        goto :cleanup
+    )
+)
+
+
+rem ----------------------------------------------------------------------------
 rem Validate the resolved Docker Compose configuration.
 rem
 rem Both environment files are supplied in the same order in which they were
@@ -138,7 +157,7 @@ rem ----------------------------------------------------------------------------
 rem Open an interactive shell in the running Client container.
 rem ----------------------------------------------------------------------------
 
-echo Opening shell in the Diaries local-docker-build Client container...
+echo Opening shell in the Diaries local-published-smoke Client container...
 echo Type "exit" to return to this command prompt.
 echo.
 

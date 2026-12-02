@@ -18,7 +18,7 @@ The client version is loaded from a build-generated static JSON asset. Keeping t
 
 ## Design
 
-### Client version
+### Editor version
 
 The client reads `assets/build-info.json` through `ClientBuildInfoService`.
 
@@ -105,7 +105,7 @@ The client and responder function names must match exactly.
 Create:
 
 ```text
-diaries-client/src/app/model/build-info.ts
+diaries-editor/src/app/model/build-info.ts
 ```
 
 Use one interface for both the local client JSON and the responder MQTT-RPC reply. The field names match the responder build information:
@@ -123,7 +123,7 @@ Use one interface for both the local client JSON and the responder MQTT-RPC repl
 Create:
 
 ```text
-diaries-client/public/assets/build-info.json
+diaries-editor/public/assets/build-info.json
 ```
 
 This is the fallback used by day-to-day development.
@@ -131,7 +131,7 @@ This is the fallback used by day-to-day development.
 Create:
 
 ```text
-diaries-client/src/app/build-info/client-build-info.service.ts
+diaries-editor/src/app/build-info/client-build-info.service.ts
 ```
 
 The service loads `assets/build-info.json` with `HttpClient` and caches the result using `shareReplay` so each footer does not issue another HTTP request.
@@ -141,7 +141,7 @@ The service loads `assets/build-info.json` with `HttpClient` and caches the resu
 Edit:
 
 ```text
-diaries-client/src/app/mqtt/rpc.service.ts
+diaries-editor/src/app/mqtt/rpc.service.ts
 ```
 
 Add `getResponderVersion$()`.
@@ -161,9 +161,9 @@ Do not use `authorisedRpcRequest()` for this call, because the footer must work 
 Create:
 
 ```text
-diaries-client/src/app/build-info/version-info.component.ts
-diaries-client/src/app/build-info/version-info.component.html
-diaries-client/src/app/build-info/version-info.component.scss
+diaries-editor/src/app/build-info/version-info.component.ts
+diaries-editor/src/app/build-info/version-info.component.html
+diaries-editor/src/app/build-info/version-info.component.scss
 ```
 
 The component combines:
@@ -185,12 +185,12 @@ Edit all three footer templates and add:
 
 Edit each footer stylesheet to provide a small left margin before the version text.
 
-### 9. Generate client build information during image creation
+### 9. Generate Editor build information during image creation
 
 Edit:
 
 ```text
-diaries-client/scripts/files/Dockerfile
+diaries-editor/scripts/files/Dockerfile
 ```
 
 Declare build arguments for the version and build metadata. Before running the Angular production build, overwrite:
@@ -208,7 +208,7 @@ This causes the metadata to become part of the built Angular assets and therefor
 Edit:
 
 ```text
-diaries-client/scripts/image.sh
+diaries-editor/scripts/image.sh
 ```
 
 In addition to the existing `VERSION`, `BUILD_DATE`, and `VCS_REF` arguments, pass:

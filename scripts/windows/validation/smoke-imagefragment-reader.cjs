@@ -175,7 +175,7 @@ async function main() {
   await createImagesAndPages(pages); write('selected-pages.json', pages);
   fs.writeFileSync(path.join(output,'mosquitto.conf'),'listener 1883\nlistener 9001\nprotocol websockets\nallow_anonymous false\npassword_file /tmp/passwords\nacl_file /fixture/aclfile.txt\nmax_inflight_messages 20\nmax_queued_messages 10000\n');
   fs.copyFileSync(path.join(root,'config/mosquitto/aclfile.txt'), path.join(output,'aclfile.txt'));
-  await container(broker, ['-p','127.0.0.1::1883','--mount',`type=bind,source=${output},target=/fixture,readonly`,'--entrypoint','sh','eclipse-mosquitto:2.0.22','-c','for u in diaries-responder diaries-client diaries-web diaries-health; do touch /tmp/passwords; mosquitto_passwd -b /tmp/passwords "$u" step13-fixture; done; chmod 644 /tmp/passwords; exec mosquitto -c /fixture/mosquitto.conf']);
+  await container(broker, ['-p','127.0.0.1::1883','--mount',`type=bind,source=${output},target=/fixture,readonly`,'--entrypoint','sh','eclipse-mosquitto:2.0.22','-c','for u in diaries-responder diaries-editor diaries-reader diaries-health; do touch /tmp/passwords; mosquitto_passwd -b /tmp/passwords "$u" step13-fixture; done; chmod 644 /tmp/passwords; exec mosquitto -c /fixture/mosquitto.conf']);
   const port = async(name,internal)=>Number((await docker('port',name,String(internal))).split(':').at(-1));
   summary.mqttUrl='mqtt://127.0.0.1:'+await port(broker,1883);
   await waitFor('Mosquitto', async()=>{ try { const probe=await connect('diaries-health'); await probe.endAsync(); return true; } catch { return false; } });
@@ -229,10 +229,10 @@ async function main() {
     assert.equal(probe.directSha256,expectedSha256,
       `Synthetic Page ${p.page_id} served different bytes by responder; see source-page-preflight.json`);
   }
-  const webConfig=JSON.parse(fs.readFileSync(path.join(root,'diaries-reader/config/diaries-web.docker.json')));
+  const webConfig=JSON.parse(fs.readFileSync(path.join(root,'diaries-reader/config/diaries-reader.docker.json')));
   webConfig.http.basePath='/reader'; webConfig.http.publicBaseUrl=summary.publicOrigin+'/reader'; webConfig.mqtt.host=broker; webConfig.content.responderBaseUrl=`http://${responder}:8081`; webConfig.content.publicResponderBaseUrl='/diaries-responder';
   fs.writeFileSync(path.join(output,'web.json'),JSON.stringify(webConfig,null,2));
-  await container(web, ['-p','127.0.0.1::8082','-e','DIARIES_WEB_MQTT_USERNAME=diaries-web','-e','DIARIES_WEB_MQTT_PASSWORD=step13-fixture','--mount',`type=bind,source=${output},target=/fixture,readonly`,'--entrypoint','java',javaImage,'-jar','/fixture/web.jar','--config','/fixture/web.json']);
+  await container(web, ['-p','127.0.0.1::8082','-e','DIARIES_READER_MQTT_USERNAME=diaries-reader','-e','DIARIES_READER_MQTT_PASSWORD=step13-fixture','--mount',`type=bind,source=${output},target=/fixture,readonly`,'--entrypoint','java',javaImage,'-jar','/fixture/web.jar','--config','/fixture/web.json']);
   const webPort=await port(web,8082);
   summary.webDirectUrl=setPublishedPort(upstreamPorts,'web',webPort);
   await waitFor('web ready baseline', async()=> (await fetch(summary.webDirectUrl+'/reader/health/ready')).ok);
@@ -300,7 +300,7 @@ async function main() {
       write(label+'-web-port.json',diagnostic);
     }
   }
-  const rpcClient=await connect('diaries-client'), responseTopic=`diaries/rpc/${rpcClient.options.clientId}/response`; await rpcClient.subscribeAsync(responseTopic,{qos:1});
+  const rpcClient=await connect('diaries-editor'), responseTopic=`diaries/rpc/${rpcClient.options.clientId}/response`; await rpcClient.subscribeAsync(responseTopic,{qos:1});
   const pending=new Map(); rpcClient.on('message',(topic,bytes,packet)=>{ const id=packet.properties?.correlationData?.toString(); if(topic!==responseTopic||!pending.has(id))return; const raw=packet.properties.userProperties?.status; const status=JSON.parse(Array.isArray(raw)?raw[0]:raw); const p=pending.get(id);pending.delete(id);clearTimeout(p.timer);p.resolve({status,payload:bytes.length?JSON.parse(bytes):null}); });
   let accessToken; async function rpc(fn,args){ const id=crypto.randomUUID(); const reply=new Promise((resolve,reject)=>pending.set(id,{resolve,timer:setTimeout(()=>{pending.delete(id);reject(Error(fn+' timeout'));},20000)})); await rpcClient.publishAsync('diaries/rpc/request',JSON.stringify({function:fn,args}),{qos:1,properties:{responseTopic,correlationData:Buffer.from(id),...(accessToken?{userProperties:{accessToken}}:{})}}); return reply; }
   const signin=await rpc('signin',{username:'step13-smoke',password:'step13-fixture',sessionId:crypto.randomUUID()}); expectRpcStatus(signin,200,'signin'); accessToken=signin.payload.accessToken;
