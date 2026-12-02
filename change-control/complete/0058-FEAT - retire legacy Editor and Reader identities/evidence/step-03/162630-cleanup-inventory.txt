@@ -1,0 +1,51 @@
+richard@pluto:~/projects/diaries$ (
+    cd ~/projects/diaries || exit 1
+
+    echo '=== Legacy configuration directory contents ==='
+
+    find config/client config/web \
+        -printf '%y %M %u:%g %s bytes %p\n' \
+        || exit 1
+
+    echo
+    echo '=== Replacement configuration directory contents ==='
+
+    find config/editor config/reader \
+        -printf '%y %M %u:%g %s bytes %p\n' \
+        || exit 1
+
+    echo
+    echo '=== Configuration directory sizes ==='
+
+    du -ah \
+        config/client \
+        config/web \
+        config/editor \
+        config/reader \
+        || exit 1
+
+) && echo 'PASS: Configuration inventory captured' \
+  || echo 'FAIL: Configuration inventory capture'
+=== Legacy configuration directory contents ===
+d drwxrwxr-x richard:richard 4096 bytes config/client
+f -rw-r--r-- richard:richard 360 bytes config/client/config.json
+d drwxrwxr-x richard:richard 4096 bytes config/web
+f -rw-r--r-- richard:richard 848 bytes config/web/diaries-web.json
+
+=== Replacement configuration directory contents ===
+d drwxrwxr-x richard:richard 4096 bytes config/editor
+f -rw-r--r-- richard:richard 368 bytes config/editor/config.json
+d drwxrwxr-x richard:richard 4096 bytes config/reader
+f -rw-r--r-- richard:richard 851 bytes config/reader/diaries-reader.json
+
+=== Configuration directory sizes ===
+4.0K    config/client/config.json
+8.0K    config/client
+4.0K    config/web/diaries-web.json
+8.0K    config/web
+4.0K    config/editor/config.json
+8.0K    config/editor
+4.0K    config/reader/diaries-reader.json
+8.0K    config/reader
+PASS: Configuration inventory captured
+richard@pluto:~/projects/diaries$

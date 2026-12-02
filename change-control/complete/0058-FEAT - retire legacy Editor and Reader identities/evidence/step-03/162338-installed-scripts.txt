@@ -1,0 +1,62 @@
+richard@pluto:~$ (
+    cd ~/projects/diaries || exit 1
+
+    echo '=== AFTER OPERATOR SCRIPT INSTALLATION ==='
+
+    date -u
+
+    systemctl show diaries-compose.service \
+        -p ActiveState \
+        -p SubState \
+        -p ActiveEnterTimestamp \
+        -p InvocationID || exit 1
+
+    docker ps --format \
+        'table {{.ID}}\t{{.Names}}\t{{.Status}}' \
+        || exit 1
+
+    echo '=== Verify installed operator scripts ==='
+
+    for script in start.sh stop.sh shell-prompt-reader.sh
+    do
+        test -x "scripts/$script" || exit 1
+        bash -n "scripts/$script" || exit 1
+        stat -c '%a %n' "scripts/$script" || exit 1
+    done
+
+    grep -n 'cleanup_failed_startup' scripts/start.sh \
+  || echo 'FAIL: Installed operator script verification'
+=== AFTER OPERATOR SCRIPT INSTALLATION ===
+Wed  2 Dec 16:23:23 UTC 2026
+ActiveState=active
+SubState=exited
+ActiveEnterTimestamp=Wed 2026-12-02 15:46:40 GMT
+InvocationID=9fce73e2038e40ca84854a9d7e4c1d4a
+CONTAINER ID   NAMES                STATUS
+8c255839e50b   diaries-reader       Up 36 minutes (healthy)
+db41762dccc8   diaries-responder    Up 36 minutes (healthy)
+19e9abb12ff9   diaries-mosquitto    Up 37 minutes (healthy)
+fec2226b0ea9   diaries-postgres     Up 37 minutes (healthy)
+fa07bfafd26f   diaries-editor       Up 37 minutes (healthy)
+354bb151d2cf   ledger-server        Up 3 months (healthy)
+20dc4d24023e   ledger-db            Up 3 months (healthy)
+8731f8e69c52   ledger-client        Up 3 months (healthy)
+1649d6b83960   infra-cloudflared    Up 3 months
+39b1785968c2   infra-nginx          Up 3 months
+534328cb461d   archiva-archiva      Up 3 months (healthy)
+b4c6b0f994b9   kind-control-plane   Up 3 months
+=== Verify installed operator scripts ===
+744 scripts/start.sh
+744 scripts/stop.sh
+744 scripts/shell-prompt-reader.sh
+65:cleanup_failed_startup() {
+80:trap cleanup_failed_startup EXIT
+27:shutdown_rc=0
+31:    rm -f "${SHARED_LOCATION_FILE}" || shutdown_rc=1
+35:            docker exec "${SHARED_NGINX_CONTAINER}" nginx -s reload || shutdown_rc=1
+37:            shutdown_rc=1
+48:if (( shutdown_rc != 0 )); then
+50:    exit "$shutdown_rc"
+32:SERVICE="diaries-reader"
+PASS: Installed operator scripts verified
+richard@pluto:~$

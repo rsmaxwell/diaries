@@ -1,0 +1,68 @@
+richard@mango:~/ansible-controller$ (
+    set -o pipefail
+
+    cd ~/ansible-controller/playbooks || exit 1
+
+    export ANSIBLE_INVENTORY="$HOME/ansible-controller/inventory/hosts"
+
+    feature="$HOME/diaries/change-control/in-progress/0058-FEAT - retire legacy Editor and Reader identities"
+
+    ansible-playbook diaries.yaml \
+        --limit pluto \
+        --vault-password-file ~/.vault_pass.txt \
+        --tags diaries-operator-scripts 2>&1 |
+        tee "$feature/reports/operator-script-installation.log" \
+        || exit 1
+
+) && echo 'PASS: Operator scripts installed' \
+  || echo 'FAIL: Operator script installation'
+
+PLAY [diaries] *****************************************************************
+
+TASK [Gathering Facts] *********************************************************
+ok: [pluto]
+
+TASK [diaries : diaries | Validate frontend mode] ******************************
+ok: [pluto] => {
+    "changed": false
+}
+
+MSG:
+
+All assertions passed
+
+TASK [diaries : diaries | Validate mutable Files directory selector] ***********
+ok: [pluto] => {
+    "changed": false
+}
+
+MSG:
+
+All assertions passed
+
+TASK [diaries : diaries | Validate complete-dataset production configuration] ***
+ok: [pluto] => {
+    "changed": false
+}
+
+MSG:
+
+All assertions passed
+
+TASK [diaries : diaries:copy | Template operator scripts] **********************
+changed: [pluto] => (item={'path': 'scripts/start.sh', 'mode': '0744'})
+changed: [pluto] => (item={'path': 'scripts/stop.sh', 'mode': '0744'})
+ok: [pluto] => (item={'path': 'scripts/status.sh', 'mode': '0744'})
+ok: [pluto] => (item={'path': 'scripts/logs.sh', 'mode': '0744'})
+ok: [pluto] => (item={'path': 'scripts/shell-prompt-database.sh', 'mode': '0744'})
+ok: [pluto] => (item={'path': 'scripts/shell-prompt-mosquitto.sh', 'mode': '0744'})
+ok: [pluto] => (item={'path': 'scripts/shell-prompt-responder.sh', 'mode': '0744'})
+ok: [pluto] => (item={'path': 'scripts/shell-prompt-editor.sh', 'mode': '0744'})
+changed: [pluto] => (item={'path': 'scripts/shell-prompt-reader.sh', 'mode': '0744'})
+ok: [pluto] => (item={'path': 'scripts/shell-prompt-nginx.sh', 'mode': '0744'})
+
+PLAY RECAP *********************************************************************
+pluto                      : ok=5    changed=1    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0
+
+PASS: Operator scripts installed
+richard@mango:~/ansible-controller$

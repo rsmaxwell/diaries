@@ -1,0 +1,60 @@
+richard@pluto:~/projects/diaries$ (
+    cd ~/projects/diaries || exit 1
+
+    python3 - <<'PY' || exit 1
+from pathlib import Path
+import subprocess
+import json
+
+root = Path.cwd().resolve()
+
+legacy = {
+    root / "config/client": {"config.json"},
+    root / "config/web": {"diaries-web.json"},
+}
+
+# Verify replacement configurations.
+
+for relative in [
+    "config/editor/config.json",
+    "config/reader/diaries-reader.json",
+]:
+    if not (root / relative).is_file():
+        raise SystemExit("FAIL: Missing replacement: " + relative)
+
+    print("PASS: Replacement exists:", relative)
+
+# Verify no existing containers mount obsolete directories.
+
+  || echo 'FAIL: Legacy production configuration cleanup' \)rectory)tion: "
+PASS: Replacement exists: config/editor/config.json
+PASS: Replacement exists: config/reader/diaries-reader.json
+PASS: No overlapping container mounts
+PASS: No legacy runtime references
+PASS: Validated: config/client
+PASS: Validated: config/web
+Removed: config/client/config.json
+Removed directory: config/client
+Removed: config/web/diaries-web.json
+Removed directory: config/web
+PASS: Obsolete configuration removed
+=== Remaining production configuration ===
+config/editor/config.json
+config/reader/diaries-reader.json
+=== Production service status ===
+active
+CONTAINER ID   NAMES                STATUS
+8c255839e50b   diaries-reader       Up 41 minutes (healthy)
+db41762dccc8   diaries-responder    Up 40 minutes (healthy)
+19e9abb12ff9   diaries-mosquitto    Up 41 minutes (healthy)
+fec2226b0ea9   diaries-postgres     Up 41 minutes (healthy)
+fa07bfafd26f   diaries-editor       Up 41 minutes (healthy)
+354bb151d2cf   ledger-server        Up 3 months (healthy)
+20dc4d24023e   ledger-db            Up 3 months (healthy)
+8731f8e69c52   ledger-client        Up 3 months (healthy)
+1649d6b83960   infra-cloudflared    Up 3 months
+39b1785968c2   infra-nginx          Up 3 months
+534328cb461d   archiva-archiva      Up 3 months (healthy)
+b4c6b0f994b9   kind-control-plane   Up 3 months
+PASS: Legacy production configuration cleanup
+richard@pluto:~/projects/diaries$

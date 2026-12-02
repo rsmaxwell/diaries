@@ -1,0 +1,60 @@
+richard@mango:~/ansible-controller$ (
+    set -o pipefail
+
+    cd ~/diaries || exit 1
+
+    feature='change-control/in-progress/0058-FEAT - retire legacy Editor and Reader identities'
+
+    echo '=== Synchronise corrected test ==='
+
+    git pull --ff-only --no-stat || exit 1
+
+    git log -1 --oneline || exit 1
+
+    echo '=== Preserve previous failed regression evidence ==='
+
+    if test -f "$feature/reports/operator-script-regression.log"
+    then
+        mv -n \
+            "$feature/reports/operator-script-regression.log" \
+            "$feature/reports/operator-script-regression-attempt-01.log" \
+            || exit 1
+    fi
+
+    echo '=== Execute corrected regression tests ==='
+
+    python3 "$feature/tests/test-0058-operator-scripts.py" \
+        "$HOME/ansible-controller/playbooks" 2>&1 |
+        tee "$feature/reports/operator-script-regression.log" \
+  || echo 'FAIL: Consolidated operator-script regression' \
+=== Synchronise corrected test ===
+remote: Enumerating objects: 13, done.
+remote: Counting objects: 100% (13/13), done.
+remote: Compressing objects: 100% (3/3), done.
+Unpacking objects: 100% (7/7), 594 bytes | 594.00 KiB/s, done.
+remote: Total 7 (delta 4), reused 7 (delta 4), pack-reused 0 (from 0)
+From github.com:rsmaxwell/diaries
+   5c1fc02..19ec2c3  main       -> origin/main
+Updating 5c1fc02..19ec2c3
+Fast-forward
+19ec2c3 (HEAD -> main, origin/main, origin/HEAD) 0058-FEAT: Correct simulated Docker command recognition
+=== Preserve previous failed regression evidence ===
+=== Execute corrected regression tests ===
+PASS: operator task registration, permissions, protection and notifications
+PASS: start.sh / success (exit 0)
+PASS: start.sh / config (exit 11)
+PASS: start.sh / pull (exit 12)
+PASS: start.sh / up (exit 13)
+PASS: start.sh / nginx-test (exit 1)
+PASS: start.sh / nginx-reload (exit 16)
+PASS: start.sh / up,down (exit 13)
+PASS: stop.sh / success (exit 0)
+PASS: stop.sh / nginx-test (exit 1)
+PASS: stop.sh / nginx-reload (exit 1)
+PASS: stop.sh / down (exit 14)
+PASS: shell-prompt-reader.sh / success (exit 0)
+PASS: shell-prompt-reader.sh / missing (exit 1)
+PASS: shell-prompt-reader.sh / stopped (exit 1)
+PASS: All 14 simulated cases; no real Docker or production resources used
+PASS: Consolidated operator-script regression
+richard@mango:~/ansible-controller$

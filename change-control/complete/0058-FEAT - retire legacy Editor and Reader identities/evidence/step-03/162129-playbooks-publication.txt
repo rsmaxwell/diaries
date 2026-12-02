@@ -1,0 +1,73 @@
+richard@mango:~/ansible-controller$ (
+    cd ~/ansible-controller/playbooks || exit 1
+
+    echo '=== Current repository state ==='
+
+    git status --short --branch || exit 1
+    git log -1 --oneline || exit 1
+
+    echo '=== Add independent operator-script installation tag ==='
+
+    python3 - <<'PY' || exit 1
+from pathlib import Path
+import yaml
+
+path = Path("roles/diaries/tasks/copy.yaml")
+text = path.read_text()
+
+before = "- name: diaries:copy | Template operator scripts\n"
+after = before + "  tags:\n    - diaries-operator-scripts\n"
+
+if text.count(before) != 1:
+    raise SystemExit("FAIL: Unexpected operator task baseline")
+
+if "diaries-operator-scripts" not in text:
+    text = text.replace(before, after, 1)
+
+tasks = yaml.safe_load(text)
+
+  || echo 'FAIL: Operational improvement publication'\ and complete Reader operator tooling" \
+=== Current repository state ===
+## main...origin/main
+ M roles/diaries/tasks/copy.yaml
+ M roles/diaries/templates/scripts/start.sh.j2
+ M roles/diaries/templates/scripts/stop.sh.j2
+?? roles/diaries/templates/scripts/shell-prompt-reader.sh.j2
+e0284c2 (HEAD -> main, origin/main, origin/HEAD) 0058-FEAT: Prevent premature Diaries restart before MQTT configuration
+=== Add independent operator-script installation tag ===
+PASS: Independent operator-script installation configured
+=== Ansible syntax validation ===
+
+playbook: diaries.yaml
+=== Verify selected installation tasks ===
+
+playbook: diaries.yaml
+
+  play #1 (diaries): diaries    TAGS: []
+    tasks:
+      diaries : diaries | Validate frontend mode        TAGS: [always]
+      diaries : diaries | Validate mutable Files directory selector     TAGS: [always]
+      diaries : diaries | Validate complete-dataset production configuration    TAGS: [always]
+      diaries : diaries:copy | Template operator scripts        TAGS: [copy, diaries-operator-scripts]
+=== Stage completed implementation ===
+ roles/diaries/tasks/copy.yaml                             |  14 ++++++++++--
+ roles/diaries/templates/scripts/shell-prompt-reader.sh.j2 | 100 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ roles/diaries/templates/scripts/start.sh.j2               |  20 ++++++++++++++++++
+ roles/diaries/templates/scripts/stop.sh.j2                |  22 +++++++++++++------
+ 4 files changed, 148 insertions(+), 8 deletions(-)
+[main 0c1b944] 0058-FEAT: Harden lifecycle scripts and complete Reader operator tooling
+ 4 files changed, 148 insertions(+), 8 deletions(-)
+ create mode 100644 roles/diaries/templates/scripts/shell-prompt-reader.sh.j2
+Enumerating objects: 20, done.
+Counting objects: 100% (20/20), done.
+Delta compression using up to 16 threads
+Compressing objects: 100% (11/11), done.
+Writing objects: 100% (11/11), 2.28 KiB | 2.28 MiB/s, done.
+Total 11 (delta 9), reused 0 (delta 0), pack-reused 0
+remote: Resolving deltas: 100% (9/9), completed with 9 local objects.
+To github.com:rsmaxwell/playbooks.git
+   e0284c2..0c1b944  main -> main
+## main...origin/main
+0c1b944 (HEAD -> main, origin/main, origin/HEAD) 0058-FEAT: Harden lifecycle scripts and complete Reader operator tooling
+PASS: Operational improvements published
+richard@mango:~/ansible-controller$

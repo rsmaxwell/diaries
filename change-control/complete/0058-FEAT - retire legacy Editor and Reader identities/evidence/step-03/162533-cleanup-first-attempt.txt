@@ -1,0 +1,37 @@
+richard@pluto:~/projects/diaries$ (
+    cd ~/projects/diaries || exit 1
+
+    echo '=== Verify and remove obsolete configuration ==='
+
+    python3 - <<'PY' || exit 1
+from pathlib import Path
+import subprocess
+import json
+
+root = Path.cwd().resolve()
+
+legacy = {
+    root / "config/client": {"config.json"},
+    root / "config/web": {"diaries-reader.json"},
+}
+
+def run(*args):
+    return subprocess.check_output(args, text=True)
+
+# Verify replacement configuration files exist.
+
+for relative in [
+    "config/editor/config.json",
+    "config/reader/diaries-reader.json",
+]:
+    if not (root / relative).is_file():
+  || echo 'FAIL: Legacy production configuration cleanup' \oot))(path)on: "
+=== Verify and remove obsolete configuration ===
+PASS: Replacement exists: config/editor/config.json
+PASS: Replacement exists: config/reader/diaries-reader.json
+PASS: No container mounts overlap obsolete directories
+PASS: No legacy references in checked runtime files
+PASS: Validated: config/client
+FAIL: Unexpected files in /home/richard/projects/diaries/config/web
+FAIL: Legacy production configuration cleanup
+richard@pluto:~/projects/diaries$

@@ -1,0 +1,70 @@
+richard@pluto:~$ (
+    set -o pipefail
+
+    cd ~/projects/diaries || exit 1
+
+    echo '=== Verify host and container MQTT accounts ==='
+
+    expected=$(printf '%s\n' \
+        admin \
+        diaries-editor \
+        diaries-reader \
+        diaries-responder \
+        diaries-health | sort)
+
+    host_accounts=$(sudo cut -d: -f1 \
+        config/mosquitto/pwfile.txt | sort) || exit 1
+
+    container_accounts=$(docker exec diaries-mosquitto \
+        cut -d: -f1 /mosquitto/config/pwfile.txt |
+        sort) || exit 1
+
+    test "$host_accounts" = "$expected" || exit 1
+    test "$container_accounts" = "$expected" || exit 1
+
+    printf '%s\n' "$container_accounts"
+
+    echo 'PASS: Host and container MQTT accounts match'
+
+  || echo 'FAIL: Production verification've HTTP routes' \t_url}\n' \
+=== Verify host and container MQTT accounts ===
+admin
+diaries-editor
+diaries-health
+diaries-reader
+diaries-responder
+PASS: Host and container MQTT accounts match
+=== Verify MQTT ACL accounts ===
+PASS: MQTT ACL accounts match
+=== Recent Reader logs ===
+SLF4J(I): Connected with provider of type [org.apache.logging.slf4j.SLF4JServiceProvider]
+2026-12-02T15:46:33,470 INFO  [main] i.j.Javalin - Starting Javalin ...
+2026-12-02T15:46:33,846 INFO  [main] i.j.Javalin -
+       __                  ___          _____
+      / /___ __   ______ _/ (_)___     /__  /
+ __  / / __ `/ | / / __ `/ / / __ \      / /
+/ /_/ / /_/ /| |/ / /_/ / / / / / /     / /
+\____/\__,_/ |___/\__,_/_/_/_/ /_/     /_/
+
+       https://javalin.io/documentation
+
+2026-12-02T15:46:33,856 INFO  [main] i.j.Javalin - Javalin started in 1475ms \o/
+2026-12-02T15:46:33,877 INFO  [main] i.j.Javalin - Listening on http://0.0.0.0:8082/
+2026-12-02T15:46:33,921 INFO  [main] i.j.Javalin - You are running Javalin 7.2.3 (released August 11, 2026).
+2026-12-02T15:46:33,933 INFO  [main] c.r.d.w.h.WebServer - diaries-reader HTTP server listening on 0.0.0.0:8082/diaries
+2026-12-02T15:46:33,939 INFO  [main] c.r.d.w.DiariesWeb - diaries-reader is listening on 0.0.0.0:8082/diaries
+2026-12-02T15:46:33,942 INFO  [diaries-reader-mqtt-lifecycle] c.r.d.w.m.MqttProjectionClient - Connecting diaries-reader MQTT subscriber to tcp://diaries-mqtt:1883
+2026-12-02T15:46:34,309 INFO  [diaries-reader-projection] c.r.d.w.p.ProjectionService - Starting retained replay generation 1 (reconnect=false)
+2026-12-02T15:46:34,319 INFO  [diaries-reader-mqtt-lifecycle] c.r.d.w.m.MqttProjectionClient - Subscribed to canonical retained filter diaries/diaries/+
+2026-12-02T15:46:34,320 INFO  [diaries-reader-mqtt-lifecycle] c.r.d.w.m.MqttProjectionClient - Subscribed to canonical retained filter diaries/pages/+
+2026-12-02T15:46:34,320 INFO  [diaries-reader-mqtt-lifecycle] c.r.d.w.m.MqttProjectionClient - Subscribed to canonical retained filter diaries/fragments/+
+2026-12-02T15:46:34,320 INFO  [diaries-reader-mqtt-lifecycle] c.r.d.w.m.MqttProjectionClient - Subscribed to canonical retained filter diaries/marquees/+
+2026-12-02T15:46:34,320 INFO  [diaries-reader-mqtt-lifecycle] c.r.d.w.m.MqttProjectionClient - Subscribed to canonical retained filter diaries/images/+
+2026-12-02T15:46:35,824 INFO  [diaries-reader-projection] c.r.d.w.p.ProjectionService - Published replay generation 1 as snapshot 1 (diaries=0, pages=0, fragments=0, marquees=0, images=0)
+=== Verify production HTTP routes ===
+/diaries-editor/: HTTP 200
+/diaries/: HTTP 200
+=== Check obsolete Reader route ===
+HTTP 404; redirect=
+PASS: Production MQTT and active HTTP routes
+richard@pluto:~$

@@ -1,0 +1,145 @@
+
+Richard@RICHARD-PC /cygdrive/c/Users/Richard/git/github.com/rsmaxwell/diaries-application/diaries
+$ cd /cygdrive/c/Users/Richard/git/github.com/rsmaxwell/diaries-application/diaries
+
+bash 'change-control/in-progress/0058-FEAT - retire legacy Editor and Reader identities/tools/collect-0058-baseline.sh'
+0058 baseline collected (UTC): 2026-12-02T09:02:38Z
+source: Windows 11 Cygwin + SSH mango/pluto; read-only
+Diary root: /cygdrive/c/Users/Richard/git/github.com/rsmaxwell/diaries-application/diaries
+
+=== Diaries parent: /cygdrive/c/Users/Richard/git/github.com/rsmaxwell/diaries-application/diaries ===
+## main...origin/main
+ M "change-control/in-progress/0058-FEAT - retire legacy Editor and Reader identities/IMPLEMENTATION-STEPS.md"
+ M "change-control/in-progress/0058-FEAT - retire legacy Editor and Reader identities/README.md"
+?? "change-control/in-progress/0058-FEAT - retire legacy Editor and Reader identities/reports/"
+?? "change-control/in-progress/0058-FEAT - retire legacy Editor and Reader identities/tools/"
+HEAD: fefdb26f5b43d5827c96bf7b3fbd3892da9818b2
+branch: main
+ .../IMPLEMENTATION-STEPS.md                              | 14 ++++++++------
+ .../README.md                                            | 16 ++++++++--------
+ 2 files changed, 16 insertions(+), 14 deletions(-)
+
+=== .gitmodules ===
+submodule.diaries-responder.path diaries-responder
+submodule.diaries-responder.url ../diaries-responder.git
+submodule.diaries-editor.path diaries-editor
+submodule.diaries-editor.url ../diaries-editor.git
+submodule.diaries-reader.path diaries-reader
+submodule.diaries-reader.url ../diaries-reader.git
+
+=== submodule status ===
+ 1a8a57e1e466c4365a058995b7f677b6ba111978 diaries-editor (heads/main)
+ 0f806bd5b09328548346316c08d115ab621bf519 diaries-reader (heads/main)
+ 1c9ad84ddeb48857b03664f265fc212450c4090d diaries-responder (heads/main)
+
+=== Diaries submodule: diaries-editor: /cygdrive/c/Users/Richard/git/github.com/rsmaxwell/diaries-application/diaries/diaries-editor ===
+## main...origin/main
+HEAD: 1a8a57e1e466c4365a058995b7f677b6ba111978
+branch: main
+
+=== Diaries submodule: diaries-reader: /cygdrive/c/Users/Richard/git/github.com/rsmaxwell/diaries-application/diaries/diaries-reader ===
+## main...origin/main [behind 1]
+HEAD: 0f806bd5b09328548346316c08d115ab621bf519
+branch: main
+
+=== Diaries submodule: diaries-responder: /cygdrive/c/Users/Richard/git/github.com/rsmaxwell/diaries-application/diaries/diaries-responder ===
+## main...origin/main
+HEAD: 1c9ad84ddeb48857b03664f265fc212450c4090d
+branch: main
+
+=== Pipeline: diaries-editor-pipeline: /cygdrive/c/Users/Richard/git/github.com/rsmaxwell/diaries-application/diaries-editor-pipeline ===
+## main...origin/main
+HEAD: b0471b0dd050034a76c054898cda51751a41e040
+branch: main
+
+=== Pipeline: diaries-reader-pipeline: /cygdrive/c/Users/Richard/git/github.com/rsmaxwell/diaries-application/diaries-reader-pipeline ===
+## main...origin/main
+HEAD: dc8e02212beb3b9f89a1911435600f015293adb7
+branch: main
+
+=== Pipeline: diaries-responder-pipeline: /cygdrive/c/Users/Richard/git/github.com/rsmaxwell/diaries-application/diaries-responder-pipeline ===
+## main...origin/main
+HEAD: cd07317454b91fcdb27731693a9c4874a3660fe4
+branch: main
+
+=== mango: Ansible Controller and Diaries checkouts ===
+
+repo candidate: /home/richard/ansible-controller
+## main...origin/main
+HEAD: 6857917ab165ae52c63579aec325b3475694391e
+ 46b28eb51b774bf810b926246ba08d3abbdad8e7 inventory (heads/main)
+ 8a09c0cdf7ec99bc6bcfd0f010975d80b25d640e playbooks (heads/main)
+
+repo candidate: /home/richard/ansible-controller/playbooks
+## main...origin/main
+HEAD: 8a09c0cdf7ec99bc6bcfd0f010975d80b25d640e
+
+repo candidate: /home/richard/ansible-controller/inventory
+## main...origin/main
+HEAD: 46b28eb51b774bf810b926246ba08d3abbdad8e7
+
+repo candidate: /home/richard/playbooks
+ABSENT or not Git checkout
+
+repo candidate: /home/richard/diaries
+## main...origin/main
+ M "change-control/in-progress/0028-FEAT - migrate reviewed legacy embedded-image fragments/reports/STEP1-CONTEXT-TRIAGE-PLAN-20261118.md"
+ M "change-control/in-progress/0028-FEAT - migrate reviewed legacy embedded-image fragments/tests/test_step1_triage_context.py"
+ M "change-control/in-progress/0028-FEAT - migrate reviewed legacy embedded-image fragments/tools/STEP1-CONTEXT-TRIAGE-RUNBOOK.md"
+ M "change-control/in-progress/0028-FEAT - migrate reviewed legacy embedded-image fragments/tools/step1_triage_context.py"
+?? "change-control/in-progress/0062-FEAT - secure storage and backup of Ansible SSH keys/"
+HEAD: 73ee1907b561d4d0923cc654db362bccdfa9f07d
+-e45ae170017fdf4974f642f654d7f709269af711 diaries-client
+-bd65d08435c0f5d240337cd6479cb41befe4d8c1 diaries-responder
+-cc147426e93ee6952558b65147e444d38316b3ce diaries-web
+ .../reports/STEP1-CONTEXT-TRIAGE-PLAN-20261118.md                         | 0
+ .../tests/test_step1_triage_context.py                                    | 0
+ .../tools/STEP1-CONTEXT-TRIAGE-RUNBOOK.md                                 | 0
+ .../tools/step1_triage_context.py                                         | 0
+ 4 files changed, 0 insertions(+), 0 deletions(-)
+
+Inventory files mentioning legacy credential variable names (paths only):
+host_vars/pluto/diaries.yaml
+
+Fully encrypted Vault files (paths only):
+host_vars/pluto/vault.yaml
+PASS: mango SSH/Git inventory
+
+=== pluto: Diaries containers and MQTT identity names (never passwords) ===
+Diaries running container names, images and states:
+diaries-reader | rsmaxwell/diaries-reader:0.0.9-build-22 | Up 24 hours (healthy)
+diaries-responder | rsmaxwell/diaries-responder:0.0.9-build-88 | Up 9 hours (healthy)
+diaries-postgres | postgres:18-alpine | Up 24 hours (healthy)
+diaries-editor | rsmaxwell/diaries-editor:0.0.9-build-89 | Up 24 hours (healthy)
+diaries-mosquitto | eclipse-mosquitto:2 | Up 24 hours (healthy)
+
+Mosquitto mount source and destination paths:
+/home/richard/projects/diaries/config/mosquitto/pwfile.txt /mosquitto/config/pwfile.txt
+/var/lib/docker/volumes/diaries_diaries-mqtt-data/_data /mosquitto/data
+/var/lib/docker/volumes/diaries_diaries-mqtt-log/_data /mosquitto/log
+/home/richard/projects/diaries/config/mosquitto/mosquitto.conf /mosquitto/config/mosquitto.conf
+/home/richard/projects/diaries/config/mosquitto/aclfile.txt /mosquitto/config/aclfile.txt
+
+
+Effective MQTT password-file username field only:
+admin
+diaries-client
+diaries-responder
+diaries-web
+diaries-health
+
+Effective MQTT ACL user stanzas only:
+user diaries-client
+user diaries-responder
+user diaries-web
+user diaries-health
+user admin
+PASS: pluto running-container and MQTT username inventory
+
+=== finished: PASS ===
+Failed sections: 0
+
+Evidence log: /cygdrive/c/Users/Richard/git/github.com/rsmaxwell/diaries-application/diaries/change-control/in-progress/0058-FEAT - retire legacy Editor and Reader identities/evidence/step-01/baseline-20261202-090238.log
+
+Richard@RICHARD-PC /cygdrive/c/Users/Richard/git/github.com/rsmaxwell/diaries-application/diaries
+$

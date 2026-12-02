@@ -6,7 +6,7 @@ Feature
 
 ## Status
 
-In progress (Step 1 static audit complete; live baseline outstanding; implementation not started)
+CLOSED — formal closure approved 2026-12-02.
 
 ## Priority
 
@@ -24,13 +24,13 @@ Final identity and reference cleanup as part of the coordinated Diaries Editor/R
 
 **Dependency:** accepted closure of 0057-FEAT before implementation.
 
-**Initial state:** In progress — planning only. No application or deployment changes authorised by this package.
+**Initial state (historical):** planning only. Implementation and production acceptance have subsequently completed.
 
 Programme order: **0055 -> 0056 -> 0057 -> 0058**. Each feature must be independently testable/deployable and closed only after accepted evidence. Shared contract: [`0055` naming contract](../0055-FEAT - migrate Editor and Reader public URLs/NAMING-CONTRACT.md).
 
 ## Baseline and source authority
 
-The December 2 uploaded Diaries and Playbooks source bundles have now been reviewed. See `reports/step-01-source-audit.md` for scoped findings. These bundles omit `.git` and the private inventory, so the live baseline remains OPEN. Before editing runtime code or deploying, verify branch, local modifications, `.gitmodules`, submodule status, actual Ansible Controller Playbooks revision, effective inventory and production Compose configurations. Do not overwrite uncommitted work.
+The December 2 uploaded Diaries and Playbooks source bundles have now been reviewed. See `reports/step-01-source-audit.md` for scoped findings. These bundles omit `.git` and the private inventory, so the live baseline was verified separately; see `evidence/step-01/090304-baseline.txt`. Before editing runtime code or deploying, verify branch, local modifications, `.gitmodules`, submodule status, actual Ansible Controller Playbooks revision, effective inventory and production Compose configurations. Do not overwrite uncommitted work.
 
 ## Scope
 
@@ -54,10 +54,10 @@ The December 2 uploaded Diaries and Playbooks source bundles have now been revie
 
 ## Acceptance criteria
 
-- [ ] All active applications/build/deployment paths use the target Editor/Reader names.
-- [ ] MQTT access remains correct; retained `diaries/#` topics, database, historical content and backups are unchanged.
-- [ ] Operator documentation, tests and source references reflect final names; legacy aliases are removed.
-- [ ] Integrated test and production acceptance evidence is recorded; no temporary migration code remains in permanent roles.
+- [x] All active applications/build/deployment paths use the target Editor/Reader names.
+- [x] MQTT access remains correct; retained `diaries/#` topics, database, historical content and backups are unchanged.
+- [x] Operator documentation, tests and source references reflect final names; legacy aliases are removed.
+- [x] Integrated test and production acceptance evidence is recorded; no temporary migration code remains in permanent roles.
 
 ## Validation and evidence
 
@@ -65,8 +65,8 @@ Record source and submodule revisions, code/build and integration outputs, smoke
 
 ## Git references
 
-Record affected parent, submodule(s), pipeline repo and Playbooks revisions at implementation and closure. Existing Reader production baseline from 0053 is `0.0.9-build-13`, reverify before deployment.
+Record affected parent, submodule(s), pipeline repo and Playbooks revisions at implementation and closure. See `reports/FINAL-ACCEPTANCE-20261202.md` for verified baseline and final revisions.
 
 ## Completion
 
-Not completed. No implementation or production acceptance evidence yet.
+Implementation and operational acceptance complete. Formal closure approved by the owner on 2026-12-02. See `reports/FINAL-ACCEPTANCE-20261202.md`.
