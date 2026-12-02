@@ -1,0 +1,34 @@
+richard@mango:~/scripts/backup$ (
+    base=/media/usb/@data/backup/mango/home/richard
+    keys="$base/ansible-controller/playbooks/files/keys"
+
+    echo "=== Verify vault password is excluded ==="
+
+    if [ -e "$base/.vault_pass.txt" ] ||
+       [ -L "$base/.vault_pass.txt" ]; then
+        echo "FAIL: Vault password still present"
+        exit 1
+    fi
+
+    echo "PASS: Vault password absent"
+
+    echo "=== Verify backed-up key directory ==="
+
+    [ -d "$keys" ] || exit 1
+
+    total=$(find "$keys" -type f | wc -l)
+
+    encrypted=$(grep -rl '^\$ANSIBLE_VAULT;' "$keys" | wc -l)
+
+    echo "Total files: $total"
+    echo "Vault-encrypted files: $encrypted"
+
+    [ "$total" -eq 55 ] || exit 1
+    [ "$encrypted" -eq 19 ] || exit 1
+
+  || echo "FAIL: Encrypted key backup on mars" \ detected"; then
+=== Verify vault password is excluded ===
+PASS: Vault password absent
+=== Verify backed-up key directory ===
+FAIL: Encrypted key backup on mars
+richard@mango:~/scripts/backup$

@@ -1,0 +1,39 @@
+richard@mars:/media/usb/@data/backup/mango/home/richard$ (
+    base=/media/usb/@data/backup/mango/home/richard
+    keys="$base/ansible-controller/playbooks/files/keys"
+
+    echo "=== Confirm execution host ==="
+    hostname
+    [ "$(hostname -s)" = mars ] || exit 1
+
+    echo "=== Verify vault password is excluded ==="
+
+    if [ -e "$base/.vault_pass.txt" ] ||
+       [ -L "$base/.vault_pass.txt" ]; then
+        echo "FAIL: Vault password still present"
+        exit 1
+    fi
+
+    echo "PASS: Vault password absent"
+
+    echo "=== Verify backed-up key files ==="
+
+    [ -d "$keys" ] || exit 1
+
+    total=$(find "$keys" -type f | wc -l)
+    encrypted=$(grep -rl '^\$ANSIBLE_VAULT;' "$keys" | wc -l)
+
+    echo "Total files: $total"
+    echo "Vault-encrypted files: $encrypted"
+
+  || echo "FAIL: Encrypted key backup on mars" \ detected"; then
+=== Confirm execution host ===
+mars
+=== Verify vault password is excluded ===
+PASS: Vault password absent
+=== Verify backed-up key files ===
+Total files: 55
+Vault-encrypted files: 19
+PASS: No plaintext private-key headers detected
+PASS: Encrypted key backup on mars
+richard@mars:/media/usb/@data/backup/mango/home/richard$

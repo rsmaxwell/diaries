@@ -1,0 +1,131 @@
+richard@mango:~/scripts/backup$ (
+    cd /home/richard/diaries || exit 1
+
+    feature="change-control/in-progress/0062-FEAT - secure storage and backup of Ansible SSH keys"
+
+    echo "=== Encrypt private SSH keys ==="
+
+    python3 "$feature/tools/vault-keys.py" encrypt || exit 1
+
+    echo "=== Verify encrypted key store ==="
+
+    python3 "$feature/tools/vault-keys.py" verify || exit 1
+
+) && echo "PASS: Private key encryption and verification" \
+  || echo "FAIL: Private key encryption or verification"
+=== Encrypt private SSH keys ===
+private jenkins@jenkins@build/id_ed25519
+public jenkins@jenkins@build/id_ed25519.pub
+private ledger-jenkins/jenkins-ledger-github
+public ledger-jenkins/jenkins-ledger-github.pub
+private richard@acorn/id_ed25519
+public richard@acorn/id_ed25519.pub
+metadata richard@acorn/known_hosts
+private richard@bob/id_ed25519
+public richard@bob/id_ed25519.pub
+private richard@bob/id_rsa
+public richard@bob/id_rsa.pub
+metadata richard@bob/known_hosts
+private richard@build/id_ed25519
+public richard@build/id_ed25519.pub
+private richard@build/id_rsa
+public richard@build/id_rsa.pub
+public richard@controller/id_ed25519.pub
+public richard@controller/id_rsa.pub
+private richard@grape/id_ed25519
+public richard@grape/id_ed25519.pub
+public richard@laptop/id_ed25519.pub
+public richard@mango/id_ed25519.pub
+public richard@mango/id_rsa.pub
+private richard@mars/id_ed25519
+public richard@mars/id_ed25519.pub
+public richard@pc/id_ed25519.pub
+private richard@pluto/id_ed25519
+public richard@pluto/id_ed25519.pub
+private richard@pluto/id_rsa
+public richard@pluto/id_rsa.pub
+private richard@snowy/id_ed25519
+public richard@snowy/id_ed25519.pub
+private richard@snowy/id_rsa
+public richard@snowy/id_rsa.pub
+private richard@staging/id_ed25519
+public richard@staging/id_ed25519.pub
+public root@alpha/id_ed25519.pub
+private root@build/id_ed25519
+public root@build/id_ed25519.pub
+public root@controller/id_ed25519.pub
+private root@grape/id_ed25519
+public root@grape/id_ed25519.pub
+public root@mango/id_ed25519.pub
+public root@mango/id_rsa.pub
+metadata root@mars/authorized_keys
+metadata root@mars/config
+private root@mars/id_ed25519
+public root@mars/id_ed25519.pub
+metadata root@mars/known_hosts
+public root@nas/id_ed25519.pub
+private root@snowy/id_ed25519
+public root@snowy/id_ed25519.pub
+private root@staging/id_ed25519
+public root@staging/id_ed25519.pub
+public vagrant@alpha/id_ed25519.pub
+PASS: encrypt files= 55 converted= 19
+=== Verify encrypted key store ===
+encrypted jenkins@jenkins@build/id_ed25519
+public jenkins@jenkins@build/id_ed25519.pub
+encrypted ledger-jenkins/jenkins-ledger-github
+public ledger-jenkins/jenkins-ledger-github.pub
+encrypted richard@acorn/id_ed25519
+public richard@acorn/id_ed25519.pub
+metadata richard@acorn/known_hosts
+encrypted richard@bob/id_ed25519
+public richard@bob/id_ed25519.pub
+encrypted richard@bob/id_rsa
+public richard@bob/id_rsa.pub
+metadata richard@bob/known_hosts
+encrypted richard@build/id_ed25519
+public richard@build/id_ed25519.pub
+encrypted richard@build/id_rsa
+public richard@build/id_rsa.pub
+public richard@controller/id_ed25519.pub
+public richard@controller/id_rsa.pub
+encrypted richard@grape/id_ed25519
+public richard@grape/id_ed25519.pub
+public richard@laptop/id_ed25519.pub
+public richard@mango/id_ed25519.pub
+public richard@mango/id_rsa.pub
+encrypted richard@mars/id_ed25519
+public richard@mars/id_ed25519.pub
+public richard@pc/id_ed25519.pub
+encrypted richard@pluto/id_ed25519
+public richard@pluto/id_ed25519.pub
+encrypted richard@pluto/id_rsa
+public richard@pluto/id_rsa.pub
+encrypted richard@snowy/id_ed25519
+public richard@snowy/id_ed25519.pub
+encrypted richard@snowy/id_rsa
+public richard@snowy/id_rsa.pub
+encrypted richard@staging/id_ed25519
+public richard@staging/id_ed25519.pub
+public root@alpha/id_ed25519.pub
+encrypted root@build/id_ed25519
+public root@build/id_ed25519.pub
+public root@controller/id_ed25519.pub
+encrypted root@grape/id_ed25519
+public root@grape/id_ed25519.pub
+public root@mango/id_ed25519.pub
+public root@mango/id_rsa.pub
+metadata root@mars/authorized_keys
+metadata root@mars/config
+encrypted root@mars/id_ed25519
+public root@mars/id_ed25519.pub
+metadata root@mars/known_hosts
+public root@nas/id_ed25519.pub
+encrypted root@snowy/id_ed25519
+public root@snowy/id_ed25519.pub
+encrypted root@staging/id_ed25519
+public root@staging/id_ed25519.pub
+public vagrant@alpha/id_ed25519.pub
+PASS: verify files= 55 converted= 0
+PASS: Private key encryption and verification
+richard@mango:~/scripts/backup$

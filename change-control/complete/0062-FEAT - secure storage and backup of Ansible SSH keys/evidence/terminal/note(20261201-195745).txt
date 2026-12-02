@@ -1,0 +1,22 @@
+richard@mango:~/scripts/backup$ (
+    cd /home/richard/scripts/backup/home || exit 1
+
+    echo "=== Exclude Ansible Vault password ==="
+
+    if ! grep -Fxq '/.vault_pass.txt' excludes-1; then
+        printf '\n/.vault_pass.txt\n' >> excludes-1 || exit 1
+    fi
+
+    echo "=== Updated exclusion rules ==="
+    cat excludes-1 || exit 1
+
+) && echo "PASS: Backup exclusion updated" \
+  || echo "FAIL: Backup exclusion update"
+=== Exclude Ansible Vault password ===
+=== Updated exclusion rules ===
+***/snap
+***/.cache
+
+/.vault_pass.txt
+PASS: Backup exclusion updated
+richard@mango:~/scripts/backup$

@@ -1,0 +1,56 @@
+richard@mango:~/ansible-controller$ (
+    cd /home/richard/ansible-controller || exit 1
+
+    echo "=== Verify inventory repository ==="
+    git -C inventory status --short --branch || exit 1
+
+    git -C inventory fetch origin || exit 1
+
+    if [ "$(git -C inventory rev-parse HEAD)" != \
+         "$(git -C inventory rev-parse origin/main)" ]; then
+        echo "ERROR: Inventory revision is not synchronised"
+        exit 1
+    fi
+
+    echo "=== Review inventory submodule changes ==="
+    git diff --submodule=log -- inventory
+
+    echo "=== Commit parent repository ==="
+    git commit -m "Update inventory submodule reference" \
+        -- inventory || exit 1
+
+    echo "=== Push parent repository ==="
+    git push origin main || exit 1
+
+    echo "=== Final repository status ==="
+    git status
+    git submodule status
+
+  || echo "FAIL: Parent repository update"ed and pushed" \
+=== Verify inventory repository ===
+## main...origin/main
+=== Review inventory submodule changes ===
+Submodule inventory ebcce02..46b28eb:
+  > Remove obsolete Diaries configuration from acorn
+=== Commit parent repository ===
+[main 6857917] Update inventory submodule reference
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+=== Push parent repository ===
+Enumerating objects: 3, done.
+Counting objects: 100% (3/3), done.
+Delta compression using up to 16 threads
+Compressing objects: 100% (2/2), done.
+Writing objects: 100% (2/2), 272 bytes | 272.00 KiB/s, done.
+Total 2 (delta 1), reused 0 (delta 0), pack-reused 0
+remote: Resolving deltas: 100% (1/1), completed with 1 local object.
+To github.com:rsmaxwell/ansible-controller.git
+   c7dbf2f..6857917  main -> main
+=== Final repository status ===
+On branch main
+Your branch is up to date with 'origin/main'.
+
+nothing to commit, working tree clean
+ 46b28eb51b774bf810b926246ba08d3abbdad8e7 inventory (heads/main)
+ 8a09c0cdf7ec99bc6bcfd0f010975d80b25d640e playbooks (heads/main)
+PASS: Parent repository committed and pushed
+richard@mango:~/ansible-controller$

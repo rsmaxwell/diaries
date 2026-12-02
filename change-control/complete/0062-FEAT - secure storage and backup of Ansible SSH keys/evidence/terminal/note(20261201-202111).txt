@@ -1,0 +1,49 @@
+richard@pluto:~$ (
+    [ "$(hostname -s)" = pluto ] || exit 1
+    cd /home/richard/projects/builder || exit 1
+
+    echo "=== Jenkins configuration permissions ==="
+
+    stat -c '%a %U:%G %n' files/jenkins.yaml || exit 1
+
+    [ "$(stat -c '%a' files/jenkins.yaml)" = 600 ] || exit 1
+
+    echo "=== Verify decrypted SSH credential in configuration ==="
+
+    grep -q 'BEGIN OPENSSH PRIVATE KEY' \
+        files/jenkins.yaml || exit 1
+
+    echo "PASS: SSH private key rendered correctly"
+
+    echo "=== Jenkins service status ==="
+
+    systemctl is-active jenkins-compose.service || exit 1
+
+    echo "=== Running containers ==="
+
+    docker ps --format 'table {{.Names}}\t{{.Status}}'
+
+) && echo "PASS: Jenkins configuration and service" \
+  || echo "FAIL: Jenkins configuration or service"
+=== Jenkins configuration permissions ===
+600 richard:richard files/jenkins.yaml
+=== Verify decrypted SSH credential in configuration ===
+PASS: SSH private key rendered correctly
+=== Jenkins service status ===
+active
+=== Running containers ===
+NAMES                STATUS
+diaries-reader       Up 11 hours (healthy)
+diaries-responder    Up 11 hours (healthy)
+diaries-postgres     Up 11 hours (healthy)
+diaries-editor       Up 11 hours (healthy)
+diaries-mosquitto    Up 11 hours (healthy)
+ledger-server        Up 3 months (healthy)
+ledger-db            Up 3 months (healthy)
+ledger-client        Up 3 months (healthy)
+infra-cloudflared    Up 3 months
+infra-nginx          Up 3 months
+archiva-archiva      Up 3 months (healthy)
+kind-control-plane   Up 3 months
+PASS: Jenkins configuration and service
+richard@pluto:~$

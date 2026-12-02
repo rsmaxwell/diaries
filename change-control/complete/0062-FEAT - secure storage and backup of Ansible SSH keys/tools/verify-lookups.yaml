@@ -1,0 +1,15 @@
+---
+- hosts: localhost
+  connection: local
+  gather_facts: false
+  vars:
+    key_root: "{{ lookup('env', 'HOME') }}/ansible-controller/playbooks/files/keys"
+  tasks:
+    - name: Verify restored key lookups decrypt without revealing material
+      ansible.builtin.assert:
+        that:
+          - lookup('file', key_root + '/richard@mango/id_rsa.pub') is match('ssh-rsa ')
+          - lookup('file', key_root + '/richard@pluto/id_rsa.pub') is match('ssh-rsa ')
+          - lookup('file', key_root + '/ledger-jenkins/jenkins-ledger-github') is match('-----BEGIN .*PRIVATE KEY-----')
+        quiet: true
+      no_log: true

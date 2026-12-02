@@ -1,0 +1,30 @@
+richard@mango:~/ansible-controller$ (
+    [ "$(hostname -s)" = mango ] || exit 1
+
+    cd /home/richard/ansible-controller/playbooks || exit 1
+
+    echo "=== Push Playbooks changes ==="
+    git push origin main || exit 1
+
+    echo "=== Verify repository status ==="
+    git status --short --branch
+    git log -1 --oneline
+
+) && echo "PASS: Playbooks push" \
+  || echo "FAIL: Playbooks push"
+=== Push Playbooks changes ===
+Enumerating objects: 17, done.
+Counting objects: 100% (17/17), done.
+Delta compression using up to 16 threads
+Compressing objects: 100% (9/9), done.
+Writing objects: 100% (9/9), 865 bytes | 865.00 KiB/s, done.
+Total 9 (delta 8), reused 0 (delta 0), pack-reused 0
+remote: Resolving deltas: 100% (8/8), completed with 8 local objects.
+To github.com:rsmaxwell/playbooks.git
+   a4901ed..8a09c0c  main -> main
+=== Verify repository status ===
+## main...origin/main
+?? roles/builder/files/sync/scripts/__pycache__/
+8a09c0c (HEAD -> main, origin/main, origin/HEAD) 0062-FEAT Support Vault-encrypted SSH keys
+PASS: Playbooks push
+richard@mango:~/ansible-controller$

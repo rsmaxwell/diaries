@@ -1,0 +1,37 @@
+richard@backup:~$ (
+    [ "$(hostname -s)" = backup ] || exit 1
+
+    sudo python3 - <<'PY'
+from pathlib import Path
+
+snapshot = Path("/@data/mars-received/@data/20261202-030012Z")
+base = snapshot / "backup/mango/home/richard"
+keys = base / "ansible-controller/playbooks/files/keys"
+
+assert keys.is_dir(), "Key directory missing"
+
+files = [p for p in keys.rglob("*") if p.is_file()]
+encrypted = 0
+plaintext = 0
+
+for path in files:
+    data = path.read_bytes()
+
+    if data.startswith(b"$ANSIBLE_VAULT;"):
+        encrypted += 1
+
+    if b"PRIVATE KEY-----" in data:
+        plaintext += 1
+
+password = base / ".vault_pass.txt"
+password_present = password.exists() or password.is_symlink()
+
+  || echo "FAIL: Remote encrypted key backup" \d")
+Snapshot: 20261202-030012Z
+Total files: 55
+Vault-encrypted files: 19
+Plaintext private keys: 0
+Vault password present: False
+PASS: Remote encrypted key store verified
+PASS: Remote encrypted key backup
+richard@backup:~$

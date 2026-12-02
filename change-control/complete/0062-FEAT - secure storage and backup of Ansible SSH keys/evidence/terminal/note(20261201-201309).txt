@@ -1,0 +1,29 @@
+richard@mango:~/scripts/backup$ (
+    cd /home/richard/scripts/backup || exit 1
+
+    echo "=== Start existing backup service ==="
+
+    sudo systemctl start backup.service || exit 1
+
+    echo "=== Backup service result ==="
+
+    systemctl show backup.service \
+        -p Result \
+        -p ExecMainCode \
+        -p ExecMainStatus
+
+    echo "=== Verify successful execution ==="
+
+    [ "$(systemctl show backup.service -p Result --value)" = success ] || exit 1
+    [ "$(systemctl show backup.service -p ExecMainStatus --value)" = 0 ] || exit 1
+
+) && echo "PASS: Home-directory backup" \
+  || echo "FAIL: Home-directory backup"
+=== Start existing backup service ===
+=== Backup service result ===
+Result=success
+ExecMainCode=1
+ExecMainStatus=0
+=== Verify successful execution ===
+PASS: Home-directory backup
+richard@mango:~/scripts/backup$

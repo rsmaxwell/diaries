@@ -1,0 +1,45 @@
+richard@mango:~/ansible-controller$ (
+    [ "$(hostname -s)" = mango ] || exit 1
+
+    cd /home/richard/ansible-controller/playbooks || exit 1
+
+    echo "=== Check patch integrity ==="
+    git diff --check || exit 1
+
+    echo "=== Commit 0062 changes ==="
+
+    git commit -m "0062-FEAT Support Vault-encrypted SSH keys" -- \
+        scripts/bootstrap.sh \
+        scripts/setup.sh \
+        roles/builder/tasks/copy.yaml || exit 1
+
+    echo "=== Commit details ==="
+    git log -1 --oneline
+    git show --stat HEAD
+
+    echo "=== Remaining working-copy changes ==="
+    git status --short --branch
+
+) && echo "PASS: 0062 Playbooks commit" \
+  || echo "FAIL: 0062 Playbooks commit"
+=== Check patch integrity ===
+=== Commit 0062 changes ===
+[main 8a09c0c] 0062-FEAT Support Vault-encrypted SSH keys
+ 3 files changed, 5 insertions(+), 3 deletions(-)
+=== Commit details ===
+8a09c0c (HEAD -> main) 0062-FEAT Support Vault-encrypted SSH keys
+commit 8a09c0cdf7ec99bc6bcfd0f010975d80b25d640e (HEAD -> main)
+Author: Richard Maxwell <richard@rsmaxwell.co.uk>
+Date:   Tue Dec 1 20:27:01 2026 +0000
+
+    0062-FEAT Support Vault-encrypted SSH keys
+
+ roles/builder/tasks/copy.yaml | 4 +++-
+ scripts/bootstrap.sh          | 2 +-
+ scripts/setup.sh              | 2 +-
+ 3 files changed, 5 insertions(+), 3 deletions(-)
+=== Remaining working-copy changes ===
+## main...origin/main [ahead 1]
+?? roles/builder/files/sync/scripts/__pycache__/
+PASS: 0062 Playbooks commit
+richard@mango:~/ansible-controller$

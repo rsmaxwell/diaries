@@ -1,0 +1,2 @@
+# Consolidated acceptance
+Run audit, encrypt, verify and compare-backup from mango. Use actual Ansible localhost assertion with vault password and no_log for sensitive values. Verify ssh-access copy using a private tmpfs destination and byte comparison without displaying contents; verify Jenkins real checkout; never enable diff. Backup acceptance requires independent restore with Keeper password. Store only redacted logs under evidence/. No secrets in Git or source bundles.

@@ -1,0 +1,55 @@
+richard@mango:~/ansible-controller$ (
+    cd /home/richard/ansible-controller || exit 1
+
+    echo "=== Review Playbooks submodule change ==="
+    git diff --submodule=log -- playbooks
+
+    echo "=== Commit updated Playbooks reference ==="
+
+    git commit \
+        -m "0062-FEAT Update Playbooks for Vault-encrypted SSH keys" \
+        -- playbooks || exit 1
+
+    echo "=== Push controller repository ==="
+    git push origin main || exit 1
+
+    echo "=== Verify controller status ==="
+    git status --short --branch
+    git submodule status
+
+) && echo "PASS: Controller submodule update" \
+  || echo "FAIL: Controller submodule update"
+=== Review Playbooks submodule change ===
+Submodule playbooks e1273b4..8a09c0c:
+  > 0062-FEAT Support Vault-encrypted SSH keys
+  > 0057-FEAT: complete Jenkins migration and production image configuration
+  > 0057-FEAT: reconcile renamed Jenkins pipelines and production image tags
+  > 0056-FEAT: deploy Reader title and favicon correction
+  > 0056-FEAT: deploy renamed Editor and Reader services
+  > tidyup
+  > 0055-FEAT Remove misplaced evidence from Playbooks
+  > 0055-FEAT Record production acceptance and closure readiness
+  > 0055-FEAT Preserve HTTPS in legacy URL redirects
+  > 0055-FEAT Migrate Editor and Reader production URLs
+=== Commit updated Playbooks reference ===
+[main 4f7f0ac] 0062-FEAT Update Playbooks for Vault-encrypted SSH keys
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+=== Push controller repository ===
+Enumerating objects: 3, done.
+Counting objects: 100% (3/3), done.
+Delta compression using up to 16 threads
+Compressing objects: 100% (2/2), done.
+Writing objects: 100% (2/2), 291 bytes | 291.00 KiB/s, done.
+Total 2 (delta 1), reused 0 (delta 0), pack-reused 0
+remote: Resolving deltas: 100% (1/1), completed with 1 local object.
+To github.com:rsmaxwell/ansible-controller.git
+   29c562f..4f7f0ac  main -> main
+=== Verify controller status ===
+## main...origin/main
+ M enter.sh
+ m inventory
+ ? playbooks
+ ebcce026723db37b9b53b76ba21903a351d48466 inventory (heads/main)
+ 8a09c0cdf7ec99bc6bcfd0f010975d80b25d640e playbooks (heads/main)
+PASS: Controller submodule update
+richard@mango:~/ansible-controller$

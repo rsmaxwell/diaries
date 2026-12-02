@@ -1,0 +1,23 @@
+richard@mars:~$ base=/media/usb/@data/backup/mango/home/richard
+
+echo "=== Vault password backup ==="
+
+if [ -f "$base/.vault_pass.txt" ]; then
+    stat -c '%a %U:%G %n' "$base/.vault_pass.txt"
+else
+    echo "Vault password file not present"
+fi
+
+echo "=== Existing SSH key backup ==="
+
+if [ -d "$base/ansible-controller/playbooks/files/keys" ]; then
+    find "$base/ansible-controller/playbooks/files/keys" \
+        -type f | wc -l
+else
+    echo "SSH key backup directory not present"
+fi
+=== Vault password backup ===
+600 richard:richard /media/usb/@data/backup/mango/home/richard/.vault_pass.txt
+=== Existing SSH key backup ===
+SSH key backup directory not present
+richard@mars:~$

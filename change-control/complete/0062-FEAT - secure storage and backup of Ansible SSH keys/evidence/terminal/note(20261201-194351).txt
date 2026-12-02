@@ -1,0 +1,52 @@
+richard@mango:~/ansible-controller/playbooks$ cd /home/richard/ansible-controller
+
+echo "=== Controller repository ==="
+git status --short --branch
+git submodule status
+
+echo "=== Playbooks repository ==="
+git -C playbooks status --short --branch
+git -C playbooks diff --stat
+
+echo "=== Inventory repository ==="
+git -C inventory status --short --branch
+
+echo "=== Diaries repository ==="
+git -C /home/richard/diaries status --short --branch
+git -C /home/richard/diaries submodule status
+
+echo "=== Vault password file permissions ==="
+stat -c '%a %U:%G %n' ~/.vault_pass.txt
+=== Controller repository ===
+## main...origin/main
+ M enter.sh
+ m inventory
+ M playbooks
+ ebcce026723db37b9b53b76ba21903a351d48466 inventory (heads/main)
++a4901ed523907b9a388e270e2b281886b4ec9029 playbooks (heads/main)
+=== Playbooks repository ===
+## main...origin/main
+ M roles/builder/tasks/copy.yaml
+ M scripts/bootstrap.sh
+ M scripts/setup.sh
+?? roles/builder/files/sync/scripts/__pycache__/
+ roles/builder/tasks/copy.yaml | 4 +++-
+ scripts/bootstrap.sh          | 2 +-
+ scripts/setup.sh              | 2 +-
+ 3 files changed, 5 insertions(+), 3 deletions(-)
+=== Inventory repository ===
+## main...origin/main
+ M host_vars/acorn.yaml
+ M hosts
+=== Diaries repository ===
+## main...origin/main
+ M "change-control/in-progress/0028-FEAT - migrate reviewed legacy embedded-image fragments/reports/STEP1-CONTEXT-TRIAGE-PLAN-20261118.md"
+ M "change-control/in-progress/0028-FEAT - migrate reviewed legacy embedded-image fragments/tests/test_step1_triage_context.py"
+ M "change-control/in-progress/0028-FEAT - migrate reviewed legacy embedded-image fragments/tools/STEP1-CONTEXT-TRIAGE-RUNBOOK.md"
+ M "change-control/in-progress/0028-FEAT - migrate reviewed legacy embedded-image fragments/tools/step1_triage_context.py"
+-e45ae170017fdf4974f642f654d7f709269af711 diaries-client
+-bd65d08435c0f5d240337cd6479cb41befe4d8c1 diaries-responder
+-cc147426e93ee6952558b65147e444d38316b3ce diaries-web
+=== Vault password file permissions ===
+600 richard:richard /home/richard/.vault_pass.txt
+richard@mango:~/ansible-controller$

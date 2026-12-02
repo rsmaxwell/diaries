@@ -1,0 +1,25 @@
+richard@mars:~$ cd /media/usb/@data/backup/mango/home/richard
+
+echo "=== Backed-up controller directory structure ==="
+
+namei -l ansible-controller/playbooks/files/keys
+
+echo "=== Backed-up home directory ==="
+
+ls -ld ansible-controller playbooks 2>&1
+
+echo "=== Locate backed-up Jenkins public key ==="
+
+find . -name jenkins-ledger-github.pub -print
+=== Backed-up controller directory structure ===
+f: ansible-controller/playbooks/files/keys
+drwx------ richard richard ansible-controller
+drwxrwxr-x richard richard playbooks
+drwxrwxr-x richard richard files
+drwx------ richard richard keys
+=== Backed-up home directory ===
+ls: cannot access 'playbooks': No such file or directory
+drwx------ 1 richard richard 100 Nov 12 12:59 ansible-controller
+=== Locate backed-up Jenkins public key ===
+./ansible-controller/playbooks/files/keys/ledger-jenkins/jenkins-ledger-github.pub
+richard@mars:/media/usb/@data/backup/mango/home/richard$
