@@ -31,7 +31,7 @@ if args[0]=='compose':
     elif cmd[:1]==['pull'] and 'pull' in fail: sys.exit(12)
     elif cmd[:1]==['up'] and 'up' in fail: sys.exit(13)
     elif cmd[:1]==['down'] and 'down' in fail: sys.exit(14)
-    elif cmd[:1] not in ['config','pull','up','down']: sys.exit(99)
+    elif cmd[0] not in ['config','pull','up','down']: sys.exit(99)
 elif args[0]=='inspect':
     if '-f' in args: print('true')
 elif args[0]=='network': pass
