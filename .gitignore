@@ -13,6 +13,7 @@ build/
 # Applies to todo/, in-progress/ and complete/ feature directories.
 /change-control/**/scratch/**
 !/change-control/**/scratch/README.md
+/change-control/**/evidence/**/private/
 /change-control/**/evidence/**/*-capture.txt
 /change-control/**/evidence/**/*.log
 /change-control/**/evidence/**/*.jsonl
