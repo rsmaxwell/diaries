@@ -1,0 +1,22 @@
+richard@pluto:~$ echo "=== Gradle PVC ==="
+kubectl -n jenkins get pvc gradle-pvc -o wide
+
+echo "=== Gradle helper ==="
+kubectl -n jenkins get deployment gradle-helper
+
+echo "=== Actual Kind backing storage ==="
+docker exec kind-control-plane sh -c \
+  'df -h /mnt/gradle-data; df -i /mnt/gradle-data; du -sh /mnt/gradle-data/.gradle* 2>/dev/null || true'
+=== Gradle PVC ===
+NAME         STATUS   VOLUME      CAPACITY   ACCESS MODES   STORAGECLASS    AGE    VOLUMEMODE
+gradle-pvc   Bound    gradle-pv   1Gi        RWX            local-storage   292d   Filesystem
+=== Gradle helper ===
+NAME            READY   UP-TO-DATE   AVAILABLE   AGE
+gradle-helper   0/0     0            0           292d
+=== Actual Kind backing storage ===
+Filesystem      Size  Used Avail Use% Mounted on
+overlay          67G   44G   21G  69% /
+Filesystem      Inodes  IUsed   IFree IUse% Mounted on
+overlay        4456448 791939 3664509   18% /
+1.4G    /mnt/gradle-data/.gradle
+richard@pluto:~$

@@ -1,0 +1,1014 @@
+Started by user admin
+Running as admin
+ > git rev-parse --resolve-git-dir /var/jenkins_home/caches/git-8b2b9439aa5c92e532a569b2ce70a8a2/.git # timeout=10
+Setting origin to https://github.com/rsmaxwell/diaries-responder-pipeline.git
+ > git config remote.origin.url https://github.com/rsmaxwell/diaries-responder-pipeline.git # timeout=10
+Fetching origin...
+Fetching upstream changes from origin
+ > git --version # timeout=10
+ > git --version # 'git version 2.47.3'
+ > git config --get remote.origin.url # timeout=10
+ > git fetch --no-tags --force --progress -- origin +refs/heads/*:refs/remotes/origin/* # timeout=10
+Seen branch in repository origin/main
+Seen 1 remote branch
+Obtained Jenkinsfile from 9918c3a6ef0565d53333c95f27786ea93486e7fe
+[Pipeline] Start of Pipeline
+[Pipeline] readTrusted
+Obtained KubernetesPod.yaml from 9918c3a6ef0565d53333c95f27786ea93486e7fe
+[Pipeline] podTemplate
+[Pipeline] {
+[Pipeline] node
+Created Pod: kubernetes jenkins/diaries-responder-pipeline-main-92-hcvl3-5f6dt-2wg8z
+[PodInfo] jenkins/diaries-responder-pipeline-main-92-hcvl3-5f6dt-2wg8z
+	Container [buildkitd] waiting [ContainerCreating] No message
+	Container [gcc] waiting [ContainerCreating] No message
+	Container [golang] waiting [ContainerCreating] No message
+	Container [gradle] waiting [ContainerCreating] No message
+	Container [jnlp] waiting [ContainerCreating] No message
+	Container [maven] waiting [ContainerCreating] No message
+	Container [node] waiting [ContainerCreating] No message
+	Container [tools] waiting [ContainerCreating] No message
+	Pod [Pending][ContainersNotReady] containers with unready status: [tools gcc golang maven gradle node buildkitd jnlp]
+[PodInfo] jenkins/diaries-responder-pipeline-main-92-hcvl3-5f6dt-2wg8z
+	Pod [Running][ContainersNotReady] containers with unready status: [buildkitd]
+[PodInfo] jenkins/diaries-responder-pipeline-main-92-hcvl3-5f6dt-2wg8z
+	Pod [Running][ContainersNotReady] containers with unready status: [buildkitd]
+Still waiting to schedule task
+Waiting for next available executor on ‘diaries-responder-pipeline-main-92-hcvl3-5f6dt-2wg8z’
+Agent diaries-responder-pipeline-main-92-hcvl3-5f6dt-2wg8z is provisioned from template diaries-responder-pipeline_main_92-hcvl3-5f6dt
+---
+apiVersion: "v1"
+kind: "Pod"
+metadata:
+  annotations:
+    kubernetes.jenkins.io/last-refresh: "1796248558953"
+    buildUrl: "http://jenkins-service.jenkins.svc.cluster.local:8080/job/diaries-responder-pipeline/job/main/92/"
+    runUrl: "job/diaries-responder-pipeline/job/main/92/"
+  labels:
+    jenkins: "slave"
+    jenkins/label-digest: "6d588841ad0d1b54339daa1fb765cf03b064610b"
+    jenkins/label: "diaries-responder-pipeline_main_92-hcvl3"
+    kubernetes.jenkins.io/controller: "http___jenkins-service_jenkins_svc_cluster_local_8080x"
+  name: "diaries-responder-pipeline-main-92-hcvl3-5f6dt-2wg8z"
+  namespace: "jenkins"
+spec:
+  containers:
+  - command:
+    - "cat"
+    image: "rsmaxwell/tools:latest"
+    name: "tools"
+    tty: true
+    volumeMounts:
+    - mountPath: "/home/jenkins/agent"
+      name: "workspace-volume"
+      readOnly: false
+  - command:
+    - "cat"
+    image: "gcc:11"
+    name: "gcc"
+    tty: true
+    volumeMounts:
+    - mountPath: "/home/jenkins/agent"
+      name: "workspace-volume"
+      readOnly: false
+  - command:
+    - "cat"
+    image: "golang:bookworm"
+    name: "golang"
+    tty: true
+    volumeMounts:
+    - mountPath: "/go/pkg"
+      name: "golang-data"
+    - mountPath: "/home/jenkins/agent"
+      name: "workspace-volume"
+      readOnly: false
+  - command:
+    - "cat"
+    image: "maven:3.9.12-eclipse-temurin-25-noble"
+    name: "maven"
+    tty: true
+    volumeMounts:
+    - mountPath: "/root/.m2"
+      name: "maven-data"
+    - mountPath: "/home/jenkins/agent"
+      name: "workspace-volume"
+      readOnly: false
+  - command:
+    - "cat"
+    image: "rsmaxwell/gradle:latest"
+    name: "gradle"
+    tty: true
+    volumeMounts:
+    - mountPath: "/home/gradle"
+      name: "gradle-data"
+    - mountPath: "/home/jenkins/agent"
+      name: "workspace-volume"
+      readOnly: false
+  - command:
+    - "cat"
+    image: "node:20-bookworm-slim"
+    name: "node"
+    tty: true
+    volumeMounts:
+    - mountPath: "/home/jenkins/.npm"
+      name: "npm-cache"
+    - mountPath: "/home/jenkins/agent"
+      name: "workspace-volume"
+      readOnly: false
+  - args:
+    - "--oci-worker-no-process-sandbox"
+    image: "moby/buildkit:master-rootless"
+    livenessProbe:
+      exec:
+        command:
+        - "buildctl"
+        - "debug"
+        - "workers"
+      initialDelaySeconds: 5
+      periodSeconds: 30
+    name: "buildkitd"
+    readinessProbe:
+      exec:
+        command:
+        - "buildctl"
+        - "debug"
+        - "workers"
+      initialDelaySeconds: 5
+      periodSeconds: 30
+    securityContext:
+      appArmorProfile:
+        type: "Unconfined"
+      runAsGroup: 1000
+      runAsUser: 1000
+      seccompProfile:
+        type: "Unconfined"
+    volumeMounts:
+    - mountPath: "/home/user/.local/share/buildkit"
+      name: "buildkitd"
+    - mountPath: "/home/jenkins/agent"
+      name: "workspace-volume"
+      readOnly: false
+  - env:
+    - name: "JENKINS_SECRET"
+      value: "********"
+    - name: "JENKINS_AGENT_NAME"
+      value: "diaries-responder-pipeline-main-92-hcvl3-5f6dt-2wg8z"
+    - name: "JENKINS_WEB_SOCKET"
+      value: "true"
+    - name: "REMOTING_OPTS"
+      value: "-noReconnectAfter 1d"
+    - name: "JENKINS_NAME"
+      value: "diaries-responder-pipeline-main-92-hcvl3-5f6dt-2wg8z"
+    - name: "JENKINS_AGENT_WORKDIR"
+      value: "/home/jenkins/agent"
+    - name: "JENKINS_URL"
+      value: "http://jenkins-service.jenkins.svc.cluster.local:8080/"
+    image: "jenkins/inbound-agent:3355.v388858a_47b_33-3-jdk21"
+    name: "jnlp"
+    resources:
+      requests:
+        memory: "256Mi"
+        cpu: "100m"
+    volumeMounts:
+    - mountPath: "/home/jenkins/agent"
+      name: "workspace-volume"
+      readOnly: false
+  nodeSelector:
+    kubernetes.io/os: "linux"
+  restartPolicy: "Never"
+  volumes:
+  - emptyDir: {}
+    name: "buildkitd"
+  - name: "golang-data"
+    persistentVolumeClaim:
+      claimName: "golang-pvc"
+  - emptyDir:
+      medium: ""
+    name: "workspace-volume"
+  - name: "maven-data"
+    persistentVolumeClaim:
+      claimName: "maven-pvc"
+  - emptyDir: {}
+    name: "npm-cache"
+  - name: "gradle-data"
+    persistentVolumeClaim:
+      claimName: "gradle-pvc"
+
+Running on diaries-responder-pipeline-main-92-hcvl3-5f6dt-2wg8z in /home/jenkins/agent/workspace/diaries-responder-pipeline_main
+[Pipeline] {
+[Pipeline] stage
+[Pipeline] { (Declarative: Checkout SCM)
+[Pipeline] checkout
+Selected Git installation does not exist. Using Default
+The recommended git tool is: NONE
+No credentials specified
+Cloning the remote Git repository
+Cloning with configured refspecs honoured and without tags
+Cloning repository https://github.com/rsmaxwell/diaries-responder-pipeline.git
+ > git init /home/jenkins/agent/workspace/diaries-responder-pipeline_main # timeout=10
+Fetching upstream changes from https://github.com/rsmaxwell/diaries-responder-pipeline.git
+ > git --version # timeout=10
+ > git --version # 'git version 2.47.3'
+ > git fetch --no-tags --force --progress -- https://github.com/rsmaxwell/diaries-responder-pipeline.git +refs/heads/*:refs/remotes/origin/* # timeout=10
+ > git config remote.origin.url https://github.com/rsmaxwell/diaries-responder-pipeline.git # timeout=10
+ > git config --add remote.origin.fetch +refs/heads/*:refs/remotes/origin/* # timeout=10
+Avoid second fetch
+Checking out Revision 9918c3a6ef0565d53333c95f27786ea93486e7fe (main)
+ > git config core.sparsecheckout # timeout=10
+ > git checkout -f 9918c3a6ef0565d53333c95f27786ea93486e7fe # timeout=10
+Commit message: "0063-DEF: Isolate responder Gradle working directory"
+ > git rev-list --no-walk 9918c3a6ef0565d53333c95f27786ea93486e7fe # timeout=10
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] withEnv
+[Pipeline] {
+[Pipeline] withEnv
+[Pipeline] {
+[Pipeline] timestamps
+[Pipeline] {
+[Pipeline] stage
+[Pipeline] { (prepare)
+[Pipeline] container
+[Pipeline] {
+[Pipeline] dir
+21:56:39  Running in /home/jenkins/agent/workspace/diaries-responder-pipeline_main/project
+[Pipeline] {
+[Pipeline] echo
+21:56:39  prepare the application (FAMILY=linux, ARCH=amd64)
+[Pipeline] checkout
+21:56:39  The recommended git tool is: NONE
+21:56:39  No credentials specified
+21:56:39  Warning: JENKINS-30600: special launcher org.csanchez.jenkins.plugins.kubernetes.pipeline.ContainerExecDecorator$1@5fd54404; decorates RemoteLauncher[hudson.remoting.Channel@3cbf8d7c:diaries-responder-pipeline-main-92-hcvl3-5f6dt-2wg8z] will be ignored (a typical symptom is the Git executable not being run inside a designated container)
+21:56:39  Cloning the remote Git repository
+21:56:39  Cloning repository https://github.com/rsmaxwell/diaries.git
+21:56:39   > git init /home/jenkins/agent/workspace/diaries-responder-pipeline_main/project # timeout=10
+21:56:39  Fetching upstream changes from https://github.com/rsmaxwell/diaries.git
+21:56:39   > git --version # timeout=10
+21:56:39   > git --version # 'git version 2.47.3'
+21:56:39   > git fetch --tags --force --progress -- https://github.com/rsmaxwell/diaries.git +refs/heads/*:refs/remotes/origin/* # timeout=10
+21:56:45  Avoid second fetch
+21:56:45  Checking out Revision cb8f625fa744a27ba84a5bc0b97c1c5714caea90 (refs/remotes/origin/main)
+21:56:45   > git config remote.origin.url https://github.com/rsmaxwell/diaries.git # timeout=10
+21:56:45   > git config --add remote.origin.fetch +refs/heads/*:refs/remotes/origin/* # timeout=10
+21:56:45   > git rev-parse refs/remotes/origin/main^{commit} # timeout=10
+21:56:45   > git config core.sparsecheckout # timeout=10
+21:56:45   > git checkout -f cb8f625fa744a27ba84a5bc0b97c1c5714caea90 # timeout=10
+21:56:48  Commit message: "0058-FEAT: Formally close legacy Editor and Reader identity retirement"
+21:56:48   > git rev-list --no-walk cb8f625fa744a27ba84a5bc0b97c1c5714caea90 # timeout=10
+21:56:48   > git remote # timeout=10
+21:56:48   > git submodule init # timeout=10
+21:56:48   > git submodule sync # timeout=10
+21:56:49   > git config --get remote.origin.url # timeout=10
+21:56:49   > git submodule init # timeout=10
+21:56:49   > git config -f .gitmodules --get-regexp ^submodule\.(.+)\.url # timeout=10
+21:56:49   > git config --get submodule.diaries-responder.url # timeout=10
+21:56:49   > git remote # timeout=10
+21:56:49   > git config --get remote.origin.url # timeout=10
+21:56:49   > git config -f .gitmodules --get submodule.diaries-responder.path # timeout=10
+21:56:49   > git config --get submodule.diaries-editor.url # timeout=10
+21:56:49   > git remote # timeout=10
+21:56:49   > git config --get remote.origin.url # timeout=10
+21:56:49   > git config -f .gitmodules --get submodule.diaries-editor.path # timeout=10
+21:56:49   > git config --get submodule.diaries-reader.url # timeout=10
+21:56:49   > git remote # timeout=10
+21:56:49   > git config --get remote.origin.url # timeout=10
+21:56:49   > git config -f .gitmodules --get submodule.diaries-reader.path # timeout=10
+21:56:50   > git submodule update --init --recursive diaries-responder # timeout=10
+21:56:51   > git submodule update --init --recursive diaries-editor # timeout=10
+21:56:53   > git submodule update --init --recursive diaries-reader # timeout=10
+[Pipeline] sh
+21:56:55  + ./scripts/prepare.sh
+21:56:55  + case "$FAMILY" in
+21:56:55  + case "$ARCHITECTURE" in
+21:56:55  + BUILD_ID=92
+21:56:55  ++ get_exact_release_tag
+21:56:55  ++ local t
+21:56:55  +++ git describe --tags --exact-match --match 'v[0-9]*.[0-9]*.[0-9]*'
+21:56:55  +++ true
+21:56:55  ++ t=
+21:56:55  ++ [[ -n '' ]]
+21:56:55  ++ true
+21:56:55  + RELEASE_TAG=
+21:56:55  + [[ -n '' ]]
+21:56:55  + [[ -n 92 ]]
+21:56:55  ++ derive_base_version
+21:56:55  ++ local latest
+21:56:55  +++ git describe --tags --match 'v[0-9]*.[0-9]*.[0-9]*' --abbrev=0
+21:56:55  ++ latest=v0.0.8
+21:56:55  ++ [[ -n v0.0.8 ]]
+21:56:55  ++ latest=0.0.8
+21:56:55  ++ IFS=.
+21:56:55  ++ read -r major minor patch
+21:56:55  ++ patch=9
+21:56:55  ++ echo 0.0.9
+21:56:55  ++ return 0
+21:56:55  + BASE_VERSION=0.0.9
+21:56:55  + VERSION=0.0.9-build-92
+21:56:55  + REPOSITORY=integration
+21:56:55  + REPOSITORYID=integration
+21:56:55  ++ dirname ./scripts/prepare.sh
+21:56:55  + BASEDIR=./scripts
+21:56:55  ++ cd ./scripts
+21:56:55  ++ pwd
+21:56:55  + SCRIPT_DIR=/home/jenkins/agent/workspace/diaries-responder-pipeline_main/project/scripts
+21:56:55  ++ dirname /home/jenkins/agent/workspace/diaries-responder-pipeline_main/project/scripts
+21:56:55  + PROJECT_DIR=/home/jenkins/agent/workspace/diaries-responder-pipeline_main/project
+21:56:55  + BUILD_DIR=/home/jenkins/agent/workspace/diaries-responder-pipeline_main/project/build
+21:56:55  + mkdir -p /home/jenkins/agent/workspace/diaries-responder-pipeline_main/project/build
+21:56:55  + cd /home/jenkins/agent/workspace/diaries-responder-pipeline_main/project/build
+21:56:55  + cat
+21:56:55  + echo buildinfo:
+21:56:55  buildinfo:
+21:56:55  + cat buildinfo
+21:56:55  VERSION="0.0.9-build-92"
+21:56:55  REPOSITORY="integration"
+21:56:55  ++ date '+%Y-%m-%d %H:%M:%S'
+21:56:55  + TIMESTAMP='2026-12-02 21:56:54'
+21:56:55  + GIT_COMMIT=9918c3a6ef0565d53333c95f27786ea93486e7fe
+21:56:55  + GIT_BRANCH=main
+21:56:55  + GIT_URL=https://github.com/rsmaxwell/diaries-responder-pipeline.git
+21:56:55  + tags='$FAMILY,$ARCHITECTURE,$PROJECT,$REPOSITORY,$REPOSITORYID,$VERSION,$BUILD_ID,$TIMESTAMP,$GIT_COMMIT,$GIT_BRANCH,$GIT_URL'
+21:56:55  + export REPOSITORY REPOSITORYID BUILD_ID VERSION TIMESTAMP GIT_COMMIT GIT_BRANCH GIT_URL FAMILY ARCHITECTURE
+21:56:55  + modules=(diaries-common diaries-requestor diaries-responder)
+21:56:55  + for module in "${modules[@]}"
+21:56:55  + MODULE_DIR=/home/jenkins/agent/workspace/diaries-responder-pipeline_main/project/diaries-common
+21:56:55  + SOURCE_DIR=/home/jenkins/agent/workspace/diaries-responder-pipeline_main/project/diaries-common/src
+21:56:55  + TEMPLATES_DIR=/home/jenkins/agent/workspace/diaries-responder-pipeline_main/project/diaries-common/templates
+21:56:55  + MODULE_BUILD_DIR=/home/jenkins/agent/workspace/diaries-responder-pipeline_main/project/diaries-common/build
+21:56:55  + PROJECT=diaries-common
+21:56:55  + GROUPID=com.rsmaxwell.diaries
+21:56:55  + ARTIFACTID=diaries-common
+21:56:55  + PACKAGING=zip
+21:56:55  + ZIPFILE=diaries-common
+21:56:55  + export PROJECT GROUPID ARTIFACTID PACKAGING ZIPFILE
+21:56:55  + echo '=== Preparing module: diaries-common ==='
+21:56:55  === Preparing module: diaries-common ===
+21:56:55  + '[' -d /home/jenkins/agent/workspace/diaries-responder-pipeline_main/project/diaries-common/templates ']'
+21:56:55  + echo 'WARNING: no templates dir for diaries-common: /home/jenkins/agent/workspace/diaries-responder-pipeline_main/project/diaries-common/templates'
+21:56:55  WARNING: no templates dir for diaries-common: /home/jenkins/agent/workspace/diaries-responder-pipeline_main/project/diaries-common/templates
+21:56:55  + mkdir -p /home/jenkins/agent/workspace/diaries-responder-pipeline_main/project/diaries-common/build
+21:56:55  + cd /home/jenkins/agent/workspace/diaries-responder-pipeline_main/project/diaries-common/build
+21:56:55  + cat
+21:56:55  + pwd
+21:56:55  /home/jenkins/agent/workspace/diaries-responder-pipeline_main/project/diaries-common/build
+21:56:55  + ls -al
+21:56:55  total 12
+21:56:55  drwxr-xr-x 2 builder builder 4096 Dec  2 21:56 .
+21:56:55  drwxr-xr-x 3 builder builder 4096 Dec  2 21:56 ..
+21:56:55  -rw-r--r-- 1 builder builder  445 Dec  2 21:56 buildinfo
+21:56:55  + cat buildinfo
+21:56:55  BUILD_ID="92"
+21:56:55  VERSION="0.0.9-build-92"
+21:56:55  REPOSITORY="integration"
+21:56:55  REPOSITORYID="integration"
+21:56:55  REPOSITORY_URL=""
+21:56:55  FAMILY="linux"
+21:56:55  ARCHITECTURE="amd64"
+21:56:55  PROJECT="diaries-common"
+21:56:55  GROUPID="com.rsmaxwell.diaries"
+21:56:55  ARTIFACTID="diaries-common"
+21:56:55  PACKAGING="zip"
+21:56:55  ZIPFILE="diaries-common"
+21:56:55  TIMESTAMP="2026-12-02 21:56:54"
+21:56:55  GIT_COMMIT="9918c3a6ef0565d53333c95f27786ea93486e7fe"
+21:56:55  GIT_BRANCH="main"
+21:56:55  GIT_URL="https://github.com/rsmaxwell/diaries-responder-pipeline.git"
+21:56:55  + for module in "${modules[@]}"
+21:56:55  + MODULE_DIR=/home/jenkins/agent/workspace/diaries-responder-pipeline_main/project/diaries-requestor
+21:56:55  + SOURCE_DIR=/home/jenkins/agent/workspace/diaries-responder-pipeline_main/project/diaries-requestor/src
+21:56:55  + TEMPLATES_DIR=/home/jenkins/agent/workspace/diaries-responder-pipeline_main/project/diaries-requestor/templates
+21:56:55  + MODULE_BUILD_DIR=/home/jenkins/agent/workspace/diaries-responder-pipeline_main/project/diaries-requestor/build
+21:56:55  + PROJECT=diaries-requestor
+21:56:55  + GROUPID=com.rsmaxwell.diaries
+21:56:55  + ARTIFACTID=diaries-requestor
+21:56:55  + PACKAGING=zip
+21:56:55  + ZIPFILE=diaries-requestor
+21:56:55  + export PROJECT GROUPID ARTIFACTID PACKAGING ZIPFILE
+21:56:55  + echo '=== Preparing module: diaries-requestor ==='
+21:56:55  === Preparing module: diaries-requestor ===
+21:56:55  + '[' -d /home/jenkins/agent/workspace/diaries-responder-pipeline_main/project/diaries-requestor/templates ']'
+21:56:55  + echo 'WARNING: no templates dir for diaries-requestor: /home/jenkins/agent/workspace/diaries-responder-pipeline_main/project/diaries-requestor/templates'
+21:56:55  WARNING: no templates dir for diaries-requestor: /home/jenkins/agent/workspace/diaries-responder-pipeline_main/project/diaries-requestor/templates
+21:56:55  + mkdir -p /home/jenkins/agent/workspace/diaries-responder-pipeline_main/project/diaries-requestor/build
+21:56:55  + cd /home/jenkins/agent/workspace/diaries-responder-pipeline_main/project/diaries-requestor/build
+21:56:55  + cat
+21:56:55  + pwd
+21:56:55  /home/jenkins/agent/workspace/diaries-responder-pipeline_main/project/diaries-requestor/build
+21:56:55  + ls -al
+21:56:55  total 12
+21:56:55  drwxr-xr-x 2 builder builder 4096 Dec  2 21:56 .
+21:56:55  drwxr-xr-x 3 builder builder 4096 Dec  2 21:56 ..
+21:56:55  -rw-r--r-- 1 builder builder  454 Dec  2 21:56 buildinfo
+21:56:55  + cat buildinfo
+21:56:55  BUILD_ID="92"
+21:56:55  VERSION="0.0.9-build-92"
+21:56:55  REPOSITORY="integration"
+21:56:55  REPOSITORYID="integration"
+21:56:55  REPOSITORY_URL=""
+21:56:55  FAMILY="linux"
+21:56:55  ARCHITECTURE="amd64"
+21:56:55  PROJECT="diaries-requestor"
+21:56:55  GROUPID="com.rsmaxwell.diaries"
+21:56:55  ARTIFACTID="diaries-requestor"
+21:56:55  PACKAGING="zip"
+21:56:55  ZIPFILE="diaries-requestor"
+21:56:55  TIMESTAMP="2026-12-02 21:56:54"
+21:56:55  GIT_COMMIT="9918c3a6ef0565d53333c95f27786ea93486e7fe"
+21:56:55  GIT_BRANCH="main"
+21:56:55  GIT_URL="https://github.com/rsmaxwell/diaries-responder-pipeline.git"
+21:56:55  + for module in "${modules[@]}"
+21:56:55  + MODULE_DIR=/home/jenkins/agent/workspace/diaries-responder-pipeline_main/project/diaries-responder
+21:56:55  + SOURCE_DIR=/home/jenkins/agent/workspace/diaries-responder-pipeline_main/project/diaries-responder/src
+21:56:55  + TEMPLATES_DIR=/home/jenkins/agent/workspace/diaries-responder-pipeline_main/project/diaries-responder/templates
+21:56:55  + MODULE_BUILD_DIR=/home/jenkins/agent/workspace/diaries-responder-pipeline_main/project/diaries-responder/build
+21:56:55  + PROJECT=diaries-responder
+21:56:55  + GROUPID=com.rsmaxwell.diaries
+21:56:55  + ARTIFACTID=diaries-responder
+21:56:55  + PACKAGING=zip
+21:56:55  + ZIPFILE=diaries-responder
+21:56:55  + export PROJECT GROUPID ARTIFACTID PACKAGING ZIPFILE
+21:56:55  + echo '=== Preparing module: diaries-responder ==='
+21:56:55  === Preparing module: diaries-responder ===
+21:56:55  + '[' -d /home/jenkins/agent/workspace/diaries-responder-pipeline_main/project/diaries-responder/templates ']'
+21:56:55  + echo 'WARNING: no templates dir for diaries-responder: /home/jenkins/agent/workspace/diaries-responder-pipeline_main/project/diaries-responder/templates'
+21:56:55  WARNING: no templates dir for diaries-responder: /home/jenkins/agent/workspace/diaries-responder-pipeline_main/project/diaries-responder/templates
+21:56:55  + mkdir -p /home/jenkins/agent/workspace/diaries-responder-pipeline_main/project/diaries-responder/build
+21:56:55  + cd /home/jenkins/agent/workspace/diaries-responder-pipeline_main/project/diaries-responder/build
+21:56:55  + cat
+21:56:55  + pwd
+21:56:55  /home/jenkins/agent/workspace/diaries-responder-pipeline_main/project/diaries-responder/build
+21:56:55  + ls -al
+21:56:55  total 12
+21:56:55  drwxr-xr-x 2 builder builder 4096 Dec  2 21:56 .
+21:56:55  drwxr-xr-x 5 builder builder 4096 Dec  2 21:56 ..
+21:56:55  -rw-r--r-- 1 builder builder  454 Dec  2 21:56 buildinfo
+21:56:55  + cat buildinfo
+21:56:55  BUILD_ID="92"
+21:56:55  VERSION="0.0.9-build-92"
+21:56:55  REPOSITORY="integration"
+21:56:55  REPOSITORYID="integration"
+21:56:55  REPOSITORY_URL=""
+21:56:55  FAMILY="linux"
+21:56:55  ARCHITECTURE="amd64"
+21:56:55  PROJECT="diaries-responder"
+21:56:55  GROUPID="com.rsmaxwell.diaries"
+21:56:55  ARTIFACTID="diaries-responder"
+21:56:55  PACKAGING="zip"
+21:56:55  ZIPFILE="diaries-responder"
+21:56:55  TIMESTAMP="2026-12-02 21:56:54"
+21:56:55  GIT_COMMIT="9918c3a6ef0565d53333c95f27786ea93486e7fe"
+21:56:55  GIT_BRANCH="main"
+21:56:55  GIT_URL="https://github.com/rsmaxwell/diaries-responder-pipeline.git"
+[Pipeline] }
+[Pipeline] // dir
+[Pipeline] }
+[Pipeline] // container
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (deploy)
+[Pipeline] withEnv
+[Pipeline] {
+[Pipeline] container
+[Pipeline] {
+[Pipeline] dir
+21:56:55  Running in /home/jenkins/agent/workspace/diaries-responder-pipeline_main/project/diaries-responder
+[Pipeline] {
+[Pipeline] echo
+21:56:55  build JAR and deploy to Archiva
+[Pipeline] sh
+21:56:56  Effective GRADLE_USER_HOME=/home/gradle/.gradle-responder
+21:56:56  === Gradle user home ===
+21:56:56  /home/gradle/.gradle-responder
+21:56:56  === Log4j entries in version catalog ===
+21:56:56  42:log4j = "2.24.3"
+21:56:56  108:log4j-api = { module = "org.apache.logging.log4j:log4j-api", version.ref = "log4j" }
+21:56:56  109:log4j-core = { module = "org.apache.logging.log4j:log4j-core", version.ref = "log4j" }
+21:56:56  110:log4j-slf4j2-impl = { module = "org.apache.logging.log4j:log4j-slf4j2-impl", version.ref = "log4j" }
+21:56:56  === runtimeClasspath dependency insight ===
+21:57:00  Starting a Gradle Daemon, 1 incompatible and 1 stopped Daemons could not be reused, use --status for details
+21:57:39  
+21:57:39  > Task :diaries-responder:dependencyInsight
+21:57:39  org.apache.logging.log4j:log4j-api:2.24.3
+21:57:39    Variant runtime:
+21:57:39      | Attribute Name                 | Provided     | Requested    |
+21:57:39      |--------------------------------|--------------|--------------|
+21:57:39      | org.gradle.status              | release      |              |
+21:57:39      | org.gradle.category            | library      | library      |
+21:57:39      | org.gradle.libraryelements     | jar          | jar          |
+21:57:39      | org.gradle.usage               | java-runtime | java-runtime |
+21:57:39      | org.gradle.dependency.bundling |              | external     |
+21:57:39      | org.gradle.jvm.environment     |              | standard-jvm |
+21:57:39      | org.gradle.jvm.version         |              | 25           |
+21:57:39  
+21:57:39  org.apache.logging.log4j:log4j-api:2.24.3
+21:57:39  +--- runtimeClasspath
+21:57:39  +--- org.apache.logging.log4j:log4j-core:2.24.3
+21:57:39  |    +--- runtimeClasspath
+21:57:39  |    +--- org.apache.logging.log4j:log4j-slf4j2-impl:2.24.3
+21:57:39  |    |    \--- runtimeClasspath
+21:57:39  |    \--- org.hibernate.orm:hibernate-core:8.0.0.Beta1 (requested org.apache.logging.log4j:log4j-core:{strictly [2.17.1, 3[; prefer 2.17.1})
+21:57:39  |         +--- runtimeClasspath
+21:57:39  |         \--- org.hibernate.orm:hibernate-platform:8.0.0.Beta1
+21:57:39  |              \--- org.hibernate.orm:hibernate-core:8.0.0.Beta1 (*)
+21:57:39  \--- org.apache.logging.log4j:log4j-slf4j2-impl:2.24.3 (*)
+21:57:39  
+21:57:39  org.apache.logging.log4j:log4j-core:2.24.3
+21:57:39    Variant runtime:
+21:57:39      | Attribute Name                 | Provided     | Requested    |
+21:57:39      |--------------------------------|--------------|--------------|
+21:57:39      | org.gradle.status              | release      |              |
+21:57:39      | org.gradle.category            | library      | library      |
+21:57:39      | org.gradle.libraryelements     | jar          | jar          |
+21:57:39      | org.gradle.usage               | java-runtime | java-runtime |
+21:57:39      | org.gradle.dependency.bundling |              | external     |
+21:57:39      | org.gradle.jvm.environment     |              | standard-jvm |
+21:57:39      | org.gradle.jvm.version         |              | 25           |
+21:57:39     Selection reasons:
+21:57:39        - By constraint: CVE-2021-44228, CVE-2021-45046, CVE-2021-45105, CVE-2021-44832: Log4j vulnerable to remote code execution and other critical security vulnerabilities
+21:57:39        - By conflict resolution: between versions 2.24.3 and 2.17.1
+21:57:39  
+21:57:39  org.apache.logging.log4j:log4j-core:2.24.3
+21:57:39  +--- runtimeClasspath
+21:57:39  \--- org.apache.logging.log4j:log4j-slf4j2-impl:2.24.3
+21:57:39       \--- runtimeClasspath
+21:57:39  
+21:57:39  org.apache.logging.log4j:log4j-core:{strictly [2.17.1, 3[; prefer 2.17.1} -> 2.24.3
+21:57:39  \--- org.hibernate.orm:hibernate-core:8.0.0.Beta1
+21:57:39       +--- runtimeClasspath
+21:57:39       \--- org.hibernate.orm:hibernate-platform:8.0.0.Beta1
+21:57:39            \--- org.hibernate.orm:hibernate-core:8.0.0.Beta1 (*)
+21:57:39  
+21:57:39  org.apache.logging.log4j:log4j-slf4j2-impl:2.24.3
+21:57:39    Variant runtime:
+21:57:39      | Attribute Name                 | Provided     | Requested    |
+21:57:39      |--------------------------------|--------------|--------------|
+21:57:39      | org.gradle.status              | release      |              |
+21:57:39      | org.gradle.category            | library      | library      |
+21:57:39      | org.gradle.libraryelements     | jar          | jar          |
+21:57:39      | org.gradle.usage               | java-runtime | java-runtime |
+21:57:39      | org.gradle.dependency.bundling |              | external     |
+21:57:39      | org.gradle.jvm.environment     |              | standard-jvm |
+21:57:39      | org.gradle.jvm.version         |              | 25           |
+21:57:39  
+21:57:39  org.apache.logging.log4j:log4j-slf4j2-impl:2.24.3
+21:57:39  \--- runtimeClasspath
+21:57:39  
+21:57:39  (*) - Indicates repeated occurrences of a transitive dependency subtree. Gradle expands transitive dependency subtrees only once per project; repeat occurrences only display the root of the subtree, followed by this annotation.
+21:57:39  
+21:57:39  A web-based, searchable dependency report is available by adding the --scan option.
+21:57:39  
+21:57:39  BUILD SUCCESSFUL in 41s
+21:57:39  1 actionable task: 1 executed
+21:57:39  === Publishing Diaries responder ===
+21:57:41  Initialized native services in: /home/gradle/.gradle-responder/native
+21:57:41  Initialized jansi services in: /home/gradle/.gradle-responder/native
+21:57:43  The client will now receive all logging from the daemon (pid: 65). The daemon log file: /home/gradle/.gradle-responder/daemon/9.6.1/daemon-65.out.log
+21:57:43  Starting 2nd build in daemon [uptime: 38.357 secs, performance: 97%, GC rate: 0.00/s, heap usage: 0% of 512 MiB, non-heap usage: 14% of 384 MiB]
+21:57:43  Using 2 worker leases.
+21:57:43  Operational build model parameters: {cachingModelBuilding=false, configurationCache=false, configurationCacheDisabledReason=null, configurationCacheParallelLoad=false, configurationCacheParallelStore=false, configureOnDemand=false, invalidateCoupledProjects=false, isolatedProjects=false, isolatedProjectsDiagnostics=false, modelAsProjectDependency=false, modelBuilding=false, parallelModelBuilding=false, parallelProjectConfiguration=false, parallelProjectExecution=false, resilientModelBuilding=false, vintage=true}
+21:57:43  Watching the file system is configured to be enabled if available
+21:57:43  Unable to list file systems to check whether they can be watched. Disabling watching. Reason: Could not query file systems: could not open mount file (errno 2: No such file or directory)
+21:57:43  File system watching is inactive
+21:57:43  Starting Build
+21:57:43  Resolved plugin [id: 'org.gradle.toolchains.foojay-resolver-convention', version: '1.0.0']
+21:57:43  Settings evaluated using settings file '/home/jenkins/agent/workspace/diaries-responder-pipeline_main/project/settings.gradle'.
+21:57:44  Projects loaded. Root project using build file '/home/jenkins/agent/workspace/diaries-responder-pipeline_main/project/build.gradle'.
+21:57:44  Included projects: [root project 'diaries', project ':diaries-reader', project ':diaries-responder']
+21:57:44  
+21:57:44  > Configure project :
+21:57:44  Evaluating root project 'diaries' using build file '/home/jenkins/agent/workspace/diaries-responder-pipeline_main/project/build.gradle'.
+21:57:44  Resolved plugin [id: 'com.github.ben-manes.versions', version: '0.54.0']
+21:57:46  
+21:57:46  > Configure project :diaries-reader
+21:57:46  Evaluating project ':diaries-reader' using build file '/home/jenkins/agent/workspace/diaries-responder-pipeline_main/project/diaries-reader/build.gradle'.
+21:57:46  Resolved plugin [id: 'application']
+21:57:46  Resolved plugin [id: 'jacoco']
+21:57:46  Resolved plugin [id: 'com.gradleup.shadow', version: '9.6.1']
+21:57:46  Skipping Develocity integration for Shadow plugin.
+21:57:46  Setting target JVM version to 25 for shadowRuntimeElements configuration.
+21:57:46  
+21:57:46  > Configure project :diaries-responder
+21:57:46  Evaluating project ':diaries-responder' using build file '/home/jenkins/agent/workspace/diaries-responder-pipeline_main/project/diaries-responder/build.gradle'.
+21:57:46  Resolved plugin [id: 'application']
+21:57:46  Resolved plugin [id: 'maven-publish']
+21:57:46  Resolved plugin [id: 'com.gradleup.shadow', version: '9.6.1']
+21:57:46  Resolved plugin [id: 'eclipse']
+21:57:46  Resolved plugin [id: 'com.github.ben-manes.versions', version: '0.54.0']
+21:57:46  Skipping Develocity integration for Shadow plugin.
+21:57:46  Setting target JVM version to 25 for shadowRuntimeElements configuration.
+21:57:46  All projects evaluated.
+21:57:46  Task path ':diaries-responder:publish' matched project ':diaries-responder'
+21:57:46  Task name matched 'publish'
+21:57:46  Selected primary task 'publish' from project :diaries-responder
+21:57:47  Adding shadowRuntimeElements variant to Java component.
+21:57:48  Tasks to be executed: [task ':diaries-responder:compileJava', task ':diaries-responder:generateBuildInfo', task ':diaries-responder:processResources', task ':diaries-responder:classes', task ':diaries-responder:jar', task ':diaries-responder:shadowJar', task ':diaries-responder:generateMetadataFileForMavenJavaPublication', task ':diaries-responder:generatePomFileForMavenJavaPublication', task ':diaries-responder:publishMavenJavaPublicationToMavenRepository', task ':diaries-responder:publish']
+21:57:48  Tasks that were excluded: []
+21:57:48  Resolve mutations for :diaries-responder:compileJava (Thread[#67,included builds,5,main]) started.
+21:57:48  :diaries-responder:compileJava (Thread[#68,Execution worker,5,main]) started.
+21:57:50  
+21:57:50  > Task :diaries-responder:compileJava
+21:57:50  Caching disabled for task ':diaries-responder:compileJava' because:
+21:57:50    Build cache is disabled
+21:57:50  Task ':diaries-responder:compileJava' is not up-to-date because:
+21:57:50    No history is available.
+21:57:50  The input changes require a full rebuild for incremental task ':diaries-responder:compileJava'.
+21:57:50  Compilation mode: in-process compilation
+21:57:50  Full recompilation is required because no incremental change information is available. This is usually caused by clean builds or changing compiler arguments.
+21:57:50  Compiling with toolchain '/opt/java/openjdk'.
+21:57:50  Compiling with JDK Java compiler API.
+21:58:30  Note: Some input files use or override a deprecated API.
+21:58:30  Note: Recompile with -Xlint:deprecation for details.
+21:58:30  Class dependency analysis for incremental compilation took 0.641 secs.
+21:58:30  Created classpath snapshot for incremental compilation in 0.741 secs.
+21:58:30  Resolve mutations for :diaries-responder:generateBuildInfo (Thread[#68,Execution worker,5,main]) started.
+21:58:30  :diaries-responder:generateBuildInfo (Thread[#68,Execution worker,5,main]) started.
+21:58:30  
+21:58:30  > Task :diaries-responder:generateBuildInfo
+21:58:30  Custom actions are attached to task ':diaries-responder:generateBuildInfo'.
+21:58:30  Caching disabled for task ':diaries-responder:generateBuildInfo' because:
+21:58:30    Build cache is disabled
+21:58:30    Gradle would require more information to cache this task
+21:58:30  Task ':diaries-responder:generateBuildInfo' is not up-to-date because:
+21:58:30    Task.upToDateWhen is false.
+21:58:30  Generated responder build information: /home/jenkins/agent/workspace/diaries-responder-pipeline_main/project/diaries-responder/build/generated/resources/buildInfo/build-info.properties
+21:58:30  Responder version: 0.0.9-build-92
+21:58:30  Resolve mutations for :diaries-responder:processResources (Thread[#67,included builds,5,main]) started.
+21:58:30  :diaries-responder:processResources (Thread[#68,Execution worker,5,main]) started.
+21:58:30  
+21:58:30  > Task :diaries-responder:processResources
+21:58:30  Caching disabled for task ':diaries-responder:processResources' because:
+21:58:30    Build cache is disabled
+21:58:30    Not worth caching
+21:58:30  Task ':diaries-responder:processResources' is not up-to-date because:
+21:58:30    No history is available.
+21:58:30  Resolve mutations for :diaries-responder:classes (Thread[#68,Execution worker,5,main]) started.
+21:58:30  :diaries-responder:classes (Thread[#68,Execution worker,5,main]) started.
+21:58:30  
+21:58:30  > Task :diaries-responder:classes
+21:58:30  Skipping task ':diaries-responder:classes' as it has no actions.
+21:58:30  Resolve mutations for :diaries-responder:jar (Thread[#67,included builds,5,main]) started.
+21:58:30  :diaries-responder:jar (Thread[#67,included builds,5,main]) started.
+21:58:30  
+21:58:30  > Task :diaries-responder:jar
+21:58:30  Caching disabled for task ':diaries-responder:jar' because:
+21:58:30    Build cache is disabled
+21:58:30    Not worth caching
+21:58:30  Task ':diaries-responder:jar' is not up-to-date because:
+21:58:30    No history is available.
+21:58:30  Resolve mutations for :diaries-responder:shadowJar (Thread[#68,Execution worker,5,main]) started.
+21:58:30  :diaries-responder:shadowJar (Thread[#68,Execution worker,5,main]) started.
+21:58:31  
+21:58:31  > Task :diaries-responder:shadowJar
+21:58:31  Caching disabled for task ':diaries-responder:shadowJar' because:
+21:58:31    Build cache is disabled
+21:58:31  Task ':diaries-responder:shadowJar' is not up-to-date because:
+21:58:31    No history is available.
+21:58:31  Skipping adding Main-Class attribute to the manifest as it is already set.
+21:58:31  Adding Multi-Release attribute to the manifest if any dependencies contain it.
+21:58:31  Skipping package relocators as auto relocation is disabled.
+21:58:31  Relocator count: 0.
+21:58:31  'META-INF/services/org.slf4j.spi.SLF4JServiceProvider' is matched by com.github.jengelman.gradle.plugins.shadow.transformers.ServiceFileTransformer but its DuplicatesStrategy is EXCLUDE — duplicates may be silently dropped before the transformer processes them.
+21:58:31  Set it to INCLUDE or WARN to ensure all duplicates are processed by the transformer.
+21:58:31  See https://gradleup.com/shadow/configuration/merging/#handling-duplicates-strategy for more details.
+21:58:33  'META-INF/services/org.eclipse.paho.mqttv5.client.spi.NetworkModuleFactory' is matched by com.github.jengelman.gradle.plugins.shadow.transformers.ServiceFileTransformer but its DuplicatesStrategy is EXCLUDE — duplicates may be silently dropped before the transformer processes them.
+21:58:33  Set it to INCLUDE or WARN to ensure all duplicates are processed by the transformer.
+21:58:33  See https://gradleup.com/shadow/configuration/merging/#handling-duplicates-strategy for more details.
+21:58:33  'META-INF/services/io.jsonwebtoken.io.Deserializer' is matched by com.github.jengelman.gradle.plugins.shadow.transformers.ServiceFileTransformer but its DuplicatesStrategy is EXCLUDE — duplicates may be silently dropped before the transformer processes them.
+21:58:33  Set it to INCLUDE or WARN to ensure all duplicates are processed by the transformer.
+21:58:33  See https://gradleup.com/shadow/configuration/merging/#handling-duplicates-strategy for more details.
+21:58:33  'META-INF/services/io.jsonwebtoken.io.Serializer' is matched by com.github.jengelman.gradle.plugins.shadow.transformers.ServiceFileTransformer but its DuplicatesStrategy is EXCLUDE — duplicates may be silently dropped before the transformer processes them.
+21:58:33  Set it to INCLUDE or WARN to ensure all duplicates are processed by the transformer.
+21:58:33  See https://gradleup.com/shadow/configuration/merging/#handling-duplicates-strategy for more details.
+21:58:33  'META-INF/services/com.fasterxml.jackson.core.JsonFactory' is matched by com.github.jengelman.gradle.plugins.shadow.transformers.ServiceFileTransformer but its DuplicatesStrategy is EXCLUDE — duplicates may be silently dropped before the transformer processes them.
+21:58:33  Set it to INCLUDE or WARN to ensure all duplicates are processed by the transformer.
+21:58:33  See https://gradleup.com/shadow/configuration/merging/#handling-duplicates-strategy for more details.
+21:58:33  'META-INF/services/com.fasterxml.jackson.core.ObjectCodec' is matched by com.github.jengelman.gradle.plugins.shadow.transformers.ServiceFileTransformer but its DuplicatesStrategy is EXCLUDE — duplicates may be silently dropped before the transformer processes them.
+21:58:33  Set it to INCLUDE or WARN to ensure all duplicates are processed by the transformer.
+21:58:33  See https://gradleup.com/shadow/configuration/merging/#handling-duplicates-strategy for more details.
+21:58:33  'META-INF/services/io.jsonwebtoken.CompressionCodec' is matched by com.github.jengelman.gradle.plugins.shadow.transformers.ServiceFileTransformer but its DuplicatesStrategy is EXCLUDE — duplicates may be silently dropped before the transformer processes them.
+21:58:33  Set it to INCLUDE or WARN to ensure all duplicates are processed by the transformer.
+21:58:33  See https://gradleup.com/shadow/configuration/merging/#handling-duplicates-strategy for more details.
+21:58:34  'META-INF/services/jakarta.persistence.spi.PersistenceProvider' is matched by com.github.jengelman.gradle.plugins.shadow.transformers.ServiceFileTransformer but its DuplicatesStrategy is EXCLUDE — duplicates may be silently dropped before the transformer processes them.
+21:58:34  Set it to INCLUDE or WARN to ensure all duplicates are processed by the transformer.
+21:58:34  See https://gradleup.com/shadow/configuration/merging/#handling-duplicates-strategy for more details.
+21:58:34  'META-INF/services/org.hibernate.bytecode.spi.BytecodeProvider' is matched by com.github.jengelman.gradle.plugins.shadow.transformers.ServiceFileTransformer but its DuplicatesStrategy is EXCLUDE — duplicates may be silently dropped before the transformer processes them.
+21:58:34  Set it to INCLUDE or WARN to ensure all duplicates are processed by the transformer.
+21:58:34  See https://gradleup.com/shadow/configuration/merging/#handling-duplicates-strategy for more details.
+21:58:43  'META-INF/services/javax.imageio.spi.ImageReaderSpi' is matched by com.github.jengelman.gradle.plugins.shadow.transformers.ServiceFileTransformer but its DuplicatesStrategy is EXCLUDE — duplicates may be silently dropped before the transformer processes them.
+21:58:43  Set it to INCLUDE or WARN to ensure all duplicates are processed by the transformer.
+21:58:43  See https://gradleup.com/shadow/configuration/merging/#handling-duplicates-strategy for more details.
+21:58:43  'META-INF/services/javax.annotation.processing.Processor' is matched by com.github.jengelman.gradle.plugins.shadow.transformers.ServiceFileTransformer but its DuplicatesStrategy is EXCLUDE — duplicates may be silently dropped before the transformer processes them.
+21:58:43  Set it to INCLUDE or WARN to ensure all duplicates are processed by the transformer.
+21:58:43  See https://gradleup.com/shadow/configuration/merging/#handling-duplicates-strategy for more details.
+21:58:43  'META-INF/services/org.apache.logging.log4j.core.util.ContextDataProvider' is matched by com.github.jengelman.gradle.plugins.shadow.transformers.ServiceFileTransformer but its DuplicatesStrategy is EXCLUDE — duplicates may be silently dropped before the transformer processes them.
+21:58:43  Set it to INCLUDE or WARN to ensure all duplicates are processed by the transformer.
+21:58:43  See https://gradleup.com/shadow/configuration/merging/#handling-duplicates-strategy for more details.
+21:58:43  'META-INF/services/org.apache.logging.log4j.message.ThreadDumpMessage$ThreadInfoFactory' is matched by com.github.jengelman.gradle.plugins.shadow.transformers.ServiceFileTransformer but its DuplicatesStrategy is EXCLUDE — duplicates may be silently dropped before the transformer processes them.
+21:58:43  Set it to INCLUDE or WARN to ensure all duplicates are processed by the transformer.
+21:58:43  See https://gradleup.com/shadow/configuration/merging/#handling-duplicates-strategy for more details.
+21:58:43  'META-INF/services/org.apache.logging.log4j.spi.Provider' is matched by com.github.jengelman.gradle.plugins.shadow.transformers.ServiceFileTransformer but its DuplicatesStrategy is EXCLUDE — duplicates may be silently dropped before the transformer processes them.
+21:58:43  Set it to INCLUDE or WARN to ensure all duplicates are processed by the transformer.
+21:58:43  See https://gradleup.com/shadow/configuration/merging/#handling-duplicates-strategy for more details.
+21:58:43  'META-INF/services/org.apache.logging.log4j.util.PropertySource' is matched by com.github.jengelman.gradle.plugins.shadow.transformers.ServiceFileTransformer but its DuplicatesStrategy is EXCLUDE — duplicates may be silently dropped before the transformer processes them.
+21:58:43  Set it to INCLUDE or WARN to ensure all duplicates are processed by the transformer.
+21:58:43  See https://gradleup.com/shadow/configuration/merging/#handling-duplicates-strategy for more details.
+21:58:43  'META-INF/services/java.sql.Driver' is matched by com.github.jengelman.gradle.plugins.shadow.transformers.ServiceFileTransformer but its DuplicatesStrategy is EXCLUDE — duplicates may be silently dropped before the transformer processes them.
+21:58:43  Set it to INCLUDE or WARN to ensure all duplicates are processed by the transformer.
+21:58:43  See https://gradleup.com/shadow/configuration/merging/#handling-duplicates-strategy for more details.
+21:58:44  'META-INF/services/jakarta.xml.bind.JAXBContextFactory' is matched by com.github.jengelman.gradle.plugins.shadow.transformers.ServiceFileTransformer but its DuplicatesStrategy is EXCLUDE — duplicates may be silently dropped before the transformer processes them.
+21:58:44  Set it to INCLUDE or WARN to ensure all duplicates are processed by the transformer.
+21:58:44  See https://gradleup.com/shadow/configuration/merging/#handling-duplicates-strategy for more details.
+21:58:44  'META-INF/services/jakarta.activation.spi.MailcapRegistryProvider' is matched by com.github.jengelman.gradle.plugins.shadow.transformers.ServiceFileTransformer but its DuplicatesStrategy is EXCLUDE — duplicates may be silently dropped before the transformer processes them.
+21:58:44  Set it to INCLUDE or WARN to ensure all duplicates are processed by the transformer.
+21:58:44  See https://gradleup.com/shadow/configuration/merging/#handling-duplicates-strategy for more details.
+21:58:44  'META-INF/services/jakarta.activation.spi.MimeTypeRegistryProvider' is matched by com.github.jengelman.gradle.plugins.shadow.transformers.ServiceFileTransformer but its DuplicatesStrategy is EXCLUDE — duplicates may be silently dropped before the transformer processes them.
+21:58:44  Set it to INCLUDE or WARN to ensure all duplicates are processed by the transformer.
+21:58:44  See https://gradleup.com/shadow/configuration/merging/#handling-duplicates-strategy for more details.
+21:58:47  'META-INF/services/javax.imageio.spi.ImageInputStreamSpi' is matched by com.github.jengelman.gradle.plugins.shadow.transformers.ServiceFileTransformer but its DuplicatesStrategy is EXCLUDE — duplicates may be silently dropped before the transformer processes them.
+21:58:47  Set it to INCLUDE or WARN to ensure all duplicates are processed by the transformer.
+21:58:47  See https://gradleup.com/shadow/configuration/merging/#handling-duplicates-strategy for more details.
+21:58:50  Resolve mutations for :diaries-responder:generateMetadataFileForMavenJavaPublication (Thread[#67,included builds,5,main]) started.
+21:58:50  :diaries-responder:generateMetadataFileForMavenJavaPublication (Thread[#68,Execution worker,5,main]) started.
+21:58:52  
+21:58:52  > Task :diaries-responder:generateMetadataFileForMavenJavaPublication
+21:58:52  Caching disabled for task ':diaries-responder:generateMetadataFileForMavenJavaPublication' because:
+21:58:52    Build cache is disabled
+21:58:52    Not made cacheable, yet
+21:58:52  Task ':diaries-responder:generateMetadataFileForMavenJavaPublication' is not up-to-date because:
+21:58:52    Task.upToDateWhen is false.
+21:58:52  Resolve mutations for :diaries-responder:generatePomFileForMavenJavaPublication (Thread[#68,Execution worker,5,main]) started.
+21:58:52  :diaries-responder:generatePomFileForMavenJavaPublication (Thread[#67,included builds,5,main]) started.
+21:58:52  
+21:58:52  > Task :diaries-responder:generatePomFileForMavenJavaPublication
+21:58:52  Caching disabled for task ':diaries-responder:generatePomFileForMavenJavaPublication' because:
+21:58:52    Build cache is disabled
+21:58:52  Task ':diaries-responder:generatePomFileForMavenJavaPublication' is not up-to-date because:
+21:58:52    Task is untracked because: Gradle doesn't understand the data structures used to configure this task
+21:58:52  Resolve mutations for :diaries-responder:publishMavenJavaPublicationToMavenRepository (Thread[#68,Execution worker,5,main]) started.
+21:58:52  :diaries-responder:publishMavenJavaPublicationToMavenRepository (Thread[#68,Execution worker,5,main]) started.
+21:58:54  
+21:58:54  > Task :diaries-responder:publishMavenJavaPublicationToMavenRepository
+21:58:54  Caching disabled for task ':diaries-responder:publishMavenJavaPublicationToMavenRepository' because:
+21:58:54    Build cache is disabled
+21:58:54  Task ':diaries-responder:publishMavenJavaPublicationToMavenRepository' is not up-to-date because:
+21:58:54    Task has not declared any outputs despite executing actions.
+21:58:54  Publishing to repository 'maven' (https://pluto.rsmaxwell.co.uk/archiva/repository/integration)
+21:58:54  Uploading diaries-responder-0.0.9-build-92.jar to /archiva/repository/integration/com/rsmaxwell/diaries/diaries-responder/0.0.9-build-92/diaries-responder-0.0.9-build-92.jar
+21:58:57  Uploading diaries-responder-0.0.9-build-92.pom to /archiva/repository/integration/com/rsmaxwell/diaries/diaries-responder/0.0.9-build-92/diaries-responder-0.0.9-build-92.pom
+21:58:58  Uploading diaries-responder-0.0.9-build-92-fat.jar to /archiva/repository/integration/com/rsmaxwell/diaries/diaries-responder/0.0.9-build-92/diaries-responder-0.0.9-build-92-fat.jar
+21:59:09  Uploading diaries-responder-0.0.9-build-92.module to /archiva/repository/integration/com/rsmaxwell/diaries/diaries-responder/0.0.9-build-92/diaries-responder-0.0.9-build-92.module
+21:59:11  Uploading maven-metadata.xml to /archiva/repository/integration/com/rsmaxwell/diaries/diaries-responder/maven-metadata.xml
+21:59:11  Resolve mutations for :diaries-responder:publish (Thread[#68,Execution worker,5,main]) started.
+21:59:11  :diaries-responder:publish (Thread[#67,included builds,5,main]) started.
+21:59:11  
+21:59:11  > Task :diaries-responder:publish
+21:59:11  Skipping task ':diaries-responder:publish' as it has no actions.
+21:59:11  
+21:59:11  [Incubating] Problems report is available at: file:///home/jenkins/agent/workspace/diaries-responder-pipeline_main/project/build/reports/problems/problems-report.html
+21:59:11  
+21:59:11  Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.
+21:59:11  
+21:59:11  You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+21:59:11  
+21:59:11  For more on this, please refer to https://docs.gradle.org/9.6.1/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+21:59:11  
+21:59:11  BUILD SUCCESSFUL in 1m 33s
+21:59:11  8 actionable tasks: 8 executed
+21:59:13  === Packaged log4j-api version from fat JAR ===
+21:59:13  artifactId=log4j-api
+21:59:13  groupId=org.apache.logging.log4j
+21:59:13  version=2.24.3
+21:59:13  === Packaged log4j-core version from fat JAR ===
+21:59:13  artifactId=log4j-core
+21:59:13  groupId=org.apache.logging.log4j
+21:59:13  version=2.24.3
+[Pipeline] }
+[Pipeline] // dir
+[Pipeline] }
+[Pipeline] // container
+[Pipeline] }
+[Pipeline] // withEnv
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (image)
+[Pipeline] withEnv
+[Pipeline] {
+[Pipeline] container
+[Pipeline] {
+[Pipeline] dir
+21:59:13  Running in /home/jenkins/agent/workspace/diaries-responder-pipeline_main/project/diaries-responder
+[Pipeline] {
+[Pipeline] withCredentials
+21:59:14  Masking supported pattern matches of $DOCKER_PASSWORD
+[Pipeline] {
+[Pipeline] echo
+21:59:14  build docker image and publish to docker repository
+[Pipeline] sh
+21:59:15  + ls -l ./scripts
+21:59:15  total 24
+21:59:15  -rwxr-xr-x    1 user     user          2288 Dec  2 21:56 deploy.sh
+21:59:15  drwxr-xr-x    2 user     user          4096 Dec  2 21:56 files
+21:59:15  -rwxr-xr-x    1 user     user          8090 Dec  2 21:56 image.sh
+21:59:15  drwxr-xr-x    2 user     user          4096 Dec  2 21:56 linux
+21:59:15  drwxr-xr-x    2 user     user          4096 Dec  2 21:56 windows
+[Pipeline] sh
+21:59:15  + git ls-files --stage scripts/image.sh
+21:59:15  100755 bc78eb653935614c576dc2c84da2c9557a551e90 0	scripts/image.sh
+[Pipeline] sh
+21:59:16  + file ./scripts/image.sh
+21:59:16  /home/jenkins/agent/workspace/diaries-responder-pipeline_main/project/diaries-responder@tmp/durable-cd98e3a2/script.sh.copy: line 1: file: not found
+21:59:16  + true
+[Pipeline] sh
+21:59:17  + which sh
+21:59:17  /bin/sh
+[Pipeline] sh
+21:59:17  + which bash
+21:59:17  + true
+[Pipeline] sh
+21:59:18  + ls -l /bin/sh /bin/bash
+21:59:18  ls: /bin/bash: No such file or directory
+21:59:18  lrwxrwxrwx    1 root     root            12 Jan 27  2026 /bin/sh -> /bin/busybox
+21:59:18  + true
+[Pipeline] sh
+21:59:19  + ./scripts/image.sh
+21:59:19  PROJECT_DIR=/home/jenkins/agent/workspace/diaries-responder-pipeline_main/project
+21:59:19  BUILD_DIR=/home/jenkins/agent/workspace/diaries-responder-pipeline_main/project/diaries-responder/build
+21:59:19  VERSION=0.0.9-build-92
+21:59:19  REPOSITORY=integration
+21:59:19  IMAGE_REPO=docker.io/rsmaxwell/diaries-responder
+21:59:19  IMAGE_TAG=0.0.9-build-92
+21:59:19  NAMES=docker.io/rsmaxwell/diaries-responder:0.0.9-build-92,docker.io/rsmaxwell/diaries-responder:integration
+21:59:19  Temporary Docker authentication configured for registry docker.io.
+21:59:20  #1 [internal] load build definition from Dockerfile
+21:59:20  #1 transferring dockerfile:
+21:59:20  #1 transferring dockerfile: 812B 0.0s done
+21:59:20  #1 DONE 0.2s
+21:59:20  
+21:59:20  #2 [internal] load metadata for docker.io/library/eclipse-temurin:25-jre-alpine
+21:59:20  #2 ...
+21:59:20  
+21:59:20  #3 [auth] library/eclipse-temurin:pull token for registry-1.docker.io
+21:59:20  #3 DONE 0.0s
+21:59:21  
+21:59:21  #2 [internal] load metadata for docker.io/library/eclipse-temurin:25-jre-alpine
+21:59:22  #2 DONE 2.1s
+21:59:22  
+21:59:22  #4 [internal] load .dockerignore
+21:59:22  #4 transferring context: 2B 0.0s done
+21:59:22  #4 DONE 0.1s
+21:59:22  
+21:59:22  #5 [1/7] FROM docker.io/library/eclipse-temurin:25-jre-alpine@sha256:69c2a26e9894016e274c880fa542956d005b3755f84db765145185e87405bd89
+21:59:22  #5 resolve docker.io/library/eclipse-temurin:25-jre-alpine@sha256:69c2a26e9894016e274c880fa542956d005b3755f84db765145185e87405bd89 0.1s done
+21:59:22  #5 ...
+21:59:22  
+21:59:22  #6 [internal] load build context
+21:59:22  #6 transferring context: 351B 0.1s done
+21:59:22  #6 DONE 0.2s
+21:59:22  
+21:59:22  #5 [1/7] FROM docker.io/library/eclipse-temurin:25-jre-alpine@sha256:69c2a26e9894016e274c880fa542956d005b3755f84db765145185e87405bd89
+21:59:22  #5 sha256:044db1a1859f68c0bf5300ff7b629becf3ed600d7fa224d803bd7282ba6115c8 2.46kB / 2.46kB 0.1s done
+21:59:22  #5 sha256:06b17c4c4df76a2ac24dd6059608e07d111894e1fba36c30931e6e294e09f809 126B / 126B 0.2s done
+21:59:22  #5 sha256:d65e121c42aa599f654599f7b37f0bcec25327cd89f35fe2ed0b5981199b3a09 0B / 62.20MB 0.2s
+21:59:22  #5 sha256:377bbf94ed60564f84093f8431f9cfbd5cacd61bf9a0ad556ef77cd3054a91a9 0B / 11.98MB 0.2s
+21:59:22  #5 sha256:881fc932939efef04ca120ad44bbd2c0917851eb247aa4995428afb1e80ede17 0B / 3.85MB 0.2s
+21:59:22  #5 sha256:d65e121c42aa599f654599f7b37f0bcec25327cd89f35fe2ed0b5981199b3a09 3.15MB / 62.20MB 0.3s
+21:59:23  #5 sha256:d65e121c42aa599f654599f7b37f0bcec25327cd89f35fe2ed0b5981199b3a09 6.77MB / 62.20MB 0.5s
+21:59:23  #5 sha256:377bbf94ed60564f84093f8431f9cfbd5cacd61bf9a0ad556ef77cd3054a91a9 1.05MB / 11.98MB 0.5s
+21:59:23  #5 sha256:881fc932939efef04ca120ad44bbd2c0917851eb247aa4995428afb1e80ede17 3.85MB / 3.85MB 0.5s done
+21:59:23  #5 sha256:d65e121c42aa599f654599f7b37f0bcec25327cd89f35fe2ed0b5981199b3a09 12.37MB / 62.20MB 0.8s
+21:59:23  #5 sha256:377bbf94ed60564f84093f8431f9cfbd5cacd61bf9a0ad556ef77cd3054a91a9 4.19MB / 11.98MB 0.6s
+21:59:23  #5 extracting sha256:881fc932939efef04ca120ad44bbd2c0917851eb247aa4995428afb1e80ede17
+21:59:23  #5 sha256:377bbf94ed60564f84093f8431f9cfbd5cacd61bf9a0ad556ef77cd3054a91a9 6.59MB / 11.98MB 0.9s
+21:59:23  #5 sha256:d65e121c42aa599f654599f7b37f0bcec25327cd89f35fe2ed0b5981199b3a09 17.83MB / 62.20MB 1.1s
+21:59:23  #5 sha256:377bbf94ed60564f84093f8431f9cfbd5cacd61bf9a0ad556ef77cd3054a91a9 8.39MB / 11.98MB 1.1s
+21:59:23  #5 sha256:377bbf94ed60564f84093f8431f9cfbd5cacd61bf9a0ad556ef77cd3054a91a9 10.49MB / 11.98MB 1.2s
+21:59:23  #5 sha256:d65e121c42aa599f654599f7b37f0bcec25327cd89f35fe2ed0b5981199b3a09 20.97MB / 62.20MB 1.4s
+21:59:23  #5 sha256:377bbf94ed60564f84093f8431f9cfbd5cacd61bf9a0ad556ef77cd3054a91a9 11.98MB / 11.98MB 1.3s done
+21:59:24  #5 sha256:d65e121c42aa599f654599f7b37f0bcec25327cd89f35fe2ed0b5981199b3a09 28.31MB / 62.20MB 1.5s
+21:59:24  #5 sha256:d65e121c42aa599f654599f7b37f0bcec25327cd89f35fe2ed0b5981199b3a09 31.46MB / 62.20MB 1.7s
+21:59:24  #5 sha256:d65e121c42aa599f654599f7b37f0bcec25327cd89f35fe2ed0b5981199b3a09 34.60MB / 62.20MB 2.1s
+21:59:25  #5 sha256:d65e121c42aa599f654599f7b37f0bcec25327cd89f35fe2ed0b5981199b3a09 37.75MB / 62.20MB 2.4s
+21:59:25  #5 extracting sha256:881fc932939efef04ca120ad44bbd2c0917851eb247aa4995428afb1e80ede17 1.9s done
+21:59:25  #5 extracting sha256:377bbf94ed60564f84093f8431f9cfbd5cacd61bf9a0ad556ef77cd3054a91a9
+21:59:25  #5 sha256:d65e121c42aa599f654599f7b37f0bcec25327cd89f35fe2ed0b5981199b3a09 40.89MB / 62.20MB 2.8s
+21:59:25  #5 sha256:d65e121c42aa599f654599f7b37f0bcec25327cd89f35fe2ed0b5981199b3a09 45.09MB / 62.20MB 3.2s
+21:59:25  #5 sha256:d65e121c42aa599f654599f7b37f0bcec25327cd89f35fe2ed0b5981199b3a09 50.33MB / 62.20MB 3.3s
+21:59:26  #5 sha256:d65e121c42aa599f654599f7b37f0bcec25327cd89f35fe2ed0b5981199b3a09 54.28MB / 62.20MB 3.5s
+21:59:26  #5 sha256:d65e121c42aa599f654599f7b37f0bcec25327cd89f35fe2ed0b5981199b3a09 57.67MB / 62.20MB 3.9s
+21:59:26  #5 sha256:d65e121c42aa599f654599f7b37f0bcec25327cd89f35fe2ed0b5981199b3a09 61.87MB / 62.20MB 4.1s
+21:59:26  #5 sha256:d65e121c42aa599f654599f7b37f0bcec25327cd89f35fe2ed0b5981199b3a09 62.20MB / 62.20MB 4.2s done
+21:59:27  #5 extracting sha256:377bbf94ed60564f84093f8431f9cfbd5cacd61bf9a0ad556ef77cd3054a91a9 2.6s done
+21:59:27  #5 DONE 5.6s
+21:59:27  
+21:59:27  #5 [1/7] FROM docker.io/library/eclipse-temurin:25-jre-alpine@sha256:69c2a26e9894016e274c880fa542956d005b3755f84db765145185e87405bd89
+21:59:27  #5 extracting sha256:d65e121c42aa599f654599f7b37f0bcec25327cd89f35fe2ed0b5981199b3a09
+21:59:38  #5 extracting sha256:d65e121c42aa599f654599f7b37f0bcec25327cd89f35fe2ed0b5981199b3a09 10.3s done
+21:59:38  #5 DONE 15.9s
+21:59:38  
+21:59:38  #5 [1/7] FROM docker.io/library/eclipse-temurin:25-jre-alpine@sha256:69c2a26e9894016e274c880fa542956d005b3755f84db765145185e87405bd89
+21:59:38  #5 extracting sha256:06b17c4c4df76a2ac24dd6059608e07d111894e1fba36c30931e6e294e09f809 0.1s done
+21:59:38  #5 DONE 16.0s
+21:59:38  
+21:59:38  #5 [1/7] FROM docker.io/library/eclipse-temurin:25-jre-alpine@sha256:69c2a26e9894016e274c880fa542956d005b3755f84db765145185e87405bd89
+21:59:38  #5 extracting sha256:044db1a1859f68c0bf5300ff7b629becf3ed600d7fa224d803bd7282ba6115c8 0.1s done
+21:59:38  #5 DONE 16.0s
+21:59:38  
+21:59:38  #7 [2/7] WORKDIR /opt/diaries
+21:59:38  #7 DONE 0.1s
+21:59:38  
+21:59:38  #8 [3/7] RUN mkdir -p     /opt/diaries/lib     /opt/diaries/bin     /config
+21:59:38  #8 DONE 0.5s
+21:59:39  
+21:59:39  #9 [4/7] RUN apk add --no-cache curl bash
+21:59:40  #9 1.688 ( 1/12) Installing ncurses-terminfo-base (6.6_p20260516-r0)
+21:59:40  #9 1.702 ( 2/12) Installing libncursesw (6.6_p20260516-r0)
+21:59:40  #9 1.721 ( 3/12) Installing readline (8.3.3-r1)
+21:59:40  #9 1.734 ( 4/12) Installing bash (5.3.9-r1)
+21:59:40  #9 1.763   Executing bash-5.3.9-r1.post-install
+21:59:40  #9 1.771 ( 5/12) Installing c-ares (1.34.9-r0)
+21:59:40  #9 1.782 ( 6/12) Installing libunistring (1.4.2-r0)
+21:59:40  #9 1.820 ( 7/12) Installing libidn2 (2.3.8-r0)
+21:59:40  #9 1.833 ( 8/12) Installing nghttp2-libs (1.70.0-r0)
+21:59:40  #9 1.847 ( 9/12) Installing libpsl (0.21.5-r3)
+21:59:40  #9 1.856 (10/12) Installing zstd-libs (1.6.0-r1)
+21:59:40  #9 1.883 (11/12) Installing libcurl (8.23.0-r0)
+21:59:40  #9 1.905 (12/12) Installing curl (8.23.0-r0)
+21:59:40  #9 1.916 Executing busybox-1.37.0-r31.trigger
+21:59:40  #9 1.927 OK: 32.2 MiB in 56 packages
+21:59:40  #9 DONE 2.0s
+21:59:41  
+21:59:41  #10 [5/7] COPY scripts/files/responder.sh /opt/diaries/bin/responder.sh
+21:59:41  #10 DONE 0.1s
+21:59:41  
+21:59:41  #11 [6/7] RUN chmod +x /opt/diaries/bin/responder.sh
+21:59:41  #11 DONE 0.4s
+21:59:41  
+21:59:41  #12 [7/7] RUN curl -fL     "https://pluto.rsmaxwell.co.uk/archiva/repository/integration/com/rsmaxwell/diaries/diaries-responder/0.0.9-build-92/diaries-responder-0.0.9-build-92-fat.jar"     -o /opt/diaries/lib/diaries-responder.jar
+21:59:41  #12 0.434   % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
+21:59:41  #12 0.434                                  Dload  Upload  Total   Spent   Left   Speed
+21:59:44  #12 0.434 
+21:59:45    0      0   0      0   0      0      0      0                              0
+21:59:45    0      0   0      0   0      0      0      0           00:01              0
+21:59:46    0      0   0      0   0      0      0      0           00:02              0
+21:59:47    0      0   0      0   0      0      0      0           00:03              0
+21:59:48    0      0   0      0   0      0      0      0           00:04              0
+21:59:50    0      0   0      0   0      0      0      0           00:05              0
+21:59:51    0      0   0      0   0      0      0      0           00:06              0
+21:59:51    0      0   0      0   0      0      0      0           00:07              0
+21:59:52    0      0   0      0   0      0      0      0           00:08              0
+21:59:53   18 39.34M  18  7.20M   0      0 804.0k      0   00:50   00:09   00:41  1.43M
+21:59:53   37 39.34M  37 14.78M   0      0  1.45M      0   00:27   00:10   00:17  2.95M
+21:59:53   77 39.34M  77 30.61M   0      0  2.73M      0   00:14   00:11   00:03  6.11M
+21:59:53  100 39.34M 100 39.34M   0      0  3.41M      0   00:11   00:11          6.11M
+21:59:53  100 39.34M 100 39.34M   0      0  3.41M      0   00:11   00:11          6.11M
+21:59:53  100 39.34M 100 39.34M   0      0  3.41M      0   00:11   00:11          6.11M
+21:59:53  #12 DONE 11.9s
+21:59:53  
+21:59:53  #13 exporting to image
+21:59:53  #13 exporting layers
+21:59:56  #13 exporting layers 3.4s done
+21:59:57  #13 exporting manifest sha256:57dcbfd96a6627a193e2f49d63ce3d339a2e071c548696f3b598e7085616f42a 0.0s done
+21:59:57  #13 exporting config sha256:9b918855ec0a02183873d85175c8c544081c0879e305baff1e946f5671e0b8fc 0.0s done
+21:59:57  #13 pushing layers
+21:59:57  #13 ...
+21:59:57  
+21:59:57  #14 [auth] rsmaxwell/diaries-responder:pull,push token for registry-1.docker.io
+21:59:57  #14 DONE 0.0s
+21:59:57  
+21:59:57  #13 exporting to image
+22:00:00  #13 pushing layers 3.3s done
+22:00:00  #13 pushing manifest for docker.io/rsmaxwell/diaries-responder:0.0.9-build-92@sha256:57dcbfd96a6627a193e2f49d63ce3d339a2e071c548696f3b598e7085616f42a
+22:00:02  #13 pushing manifest for docker.io/rsmaxwell/diaries-responder:0.0.9-build-92@sha256:57dcbfd96a6627a193e2f49d63ce3d339a2e071c548696f3b598e7085616f42a 1.7s done
+22:00:04  #13 pushing layers 1.8s done
+22:00:04  #13 pushing manifest for docker.io/rsmaxwell/diaries-responder:integration@sha256:57dcbfd96a6627a193e2f49d63ce3d339a2e071c548696f3b598e7085616f42a
+22:00:12  #13 pushing manifest for docker.io/rsmaxwell/diaries-responder:integration@sha256:57dcbfd96a6627a193e2f49d63ce3d339a2e071c548696f3b598e7085616f42a 8.3s done
+22:00:12  #13 DONE 18.8s
+22:00:12  sh: can't kill pid 369: No such process
+22:00:12  imageinfo:
+22:00:12  IMAGE_REPO="docker.io/rsmaxwell/diaries-responder"
+22:00:12  IMAGE_TAG="0.0.9-build-92"
+22:00:12  IMAGE="docker.io/rsmaxwell/diaries-responder:0.0.9-build-92"
+[Pipeline] }
+[Pipeline] // withCredentials
+[Pipeline] }
+[Pipeline] // dir
+[Pipeline] }
+[Pipeline] // container
+[Pipeline] }
+[Pipeline] // withEnv
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] }
+[Pipeline] // timestamps
+[Pipeline] }
+[Pipeline] // withEnv
+[Pipeline] }
+[Pipeline] // withEnv
+[Pipeline] }
+[Pipeline] // node
+[Pipeline] }
+[Pipeline] // podTemplate
+[Pipeline] End of Pipeline
+Finished: SUCCESS

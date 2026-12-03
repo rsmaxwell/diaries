@@ -1,0 +1,27 @@
+actualProjectionStoresValidImagesAndRejectsMalformedRetainedMetadata()
+com.rsmaxwell.diaries.web.mqtt.MqttReaderAclIntegrationTest
+Regression
+1	5.5 sec	
+Error Details
+org.opentest4j.AssertionFailedError: 
+expected: 1
+ but was: 0
+Stack Trace
+org.opentest4j.AssertionFailedError: 
+expected: 1
+ but was: 0
+	at com.rsmaxwell.diaries.web.mqtt.MqttReaderAclIntegrationTest.actualProjectionStoresValidImagesAndRejectsMalformedRetainedMetadata(MqttReaderAclIntegrationTest.java:190)
+Standard Output
+2026-12-02T21:58:57,254 INFO  [Test worker] t.e.0.22 - Creating container for image: eclipse-mosquitto:2.0.22
+2026-12-02T21:58:57,418 INFO  [Test worker] t.e.0.22 - Container eclipse-mosquitto:2.0.22 is starting: f363d7273222157f4774a8d50f620ce973aa37ab190899b1aef1ab26b774be15
+2026-12-02T21:58:58,376 INFO  [Test worker] t.e.0.22 - Container eclipse-mosquitto:2.0.22 started in PT1.121204025S
+2026-12-02T21:59:23,738 INFO  [diaries-reader-mqtt-lifecycle] c.r.d.w.m.MqttProjectionClient - Connecting diaries-reader MQTT subscriber to tcp://127.0.0.1:32770
+2026-12-02T21:59:24,342 INFO  [diaries-reader-projection] c.r.d.w.p.ProjectionService - Starting retained replay generation 1 (reconnect=false)
+2026-12-02T21:59:24,390 INFO  [diaries-reader-mqtt-lifecycle] c.r.d.w.m.MqttProjectionClient - Subscribed to canonical retained filter diaries/diaries/+
+2026-12-02T21:59:24,403 INFO  [diaries-reader-mqtt-lifecycle] c.r.d.w.m.MqttProjectionClient - Subscribed to canonical retained filter diaries/pages/+
+2026-12-02T21:59:24,403 INFO  [diaries-reader-mqtt-lifecycle] c.r.d.w.m.MqttProjectionClient - Subscribed to canonical retained filter diaries/fragments/+
+2026-12-02T21:59:24,403 INFO  [diaries-reader-mqtt-lifecycle] c.r.d.w.m.MqttProjectionClient - Subscribed to canonical retained filter diaries/marquees/+
+2026-12-02T21:59:24,403 INFO  [diaries-reader-mqtt-lifecycle] c.r.d.w.m.MqttProjectionClient - Subscribed to canonical retained filter diaries/images/+
+2026-12-02T21:59:24,631 INFO  [diaries-reader-projection] c.r.d.w.p.ProjectionService - Published replay generation 1 as snapshot 1 (diaries=0, pages=0, fragments=0, marquees=0, images=0)
+2026-12-02T21:59:25,979 WARN  [MQTT Call: step4-reader-29a81572] c.r.d.w.m.MqttProjectionClient - Rejected retained message on topic diaries/images/61: Cannot construct instance of `com.rsmaxwell.diaries.web.model.ImageItem`, problem: image id must be an integer
+ at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); line: 1, column: 2]

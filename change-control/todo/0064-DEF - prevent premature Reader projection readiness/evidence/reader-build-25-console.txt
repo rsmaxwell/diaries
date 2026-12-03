@@ -1,0 +1,752 @@
+Started by user admin
+Running as admin
+ > git rev-parse --resolve-git-dir /var/jenkins_home/caches/git-093580358e4b128d4deb07c3b398b886/.git # timeout=10
+Setting origin to https://github.com/rsmaxwell/diaries-reader-pipeline.git
+ > git config remote.origin.url https://github.com/rsmaxwell/diaries-reader-pipeline.git # timeout=10
+Fetching origin...
+Fetching upstream changes from origin
+ > git --version # timeout=10
+ > git --version # 'git version 2.47.3'
+ > git config --get remote.origin.url # timeout=10
+ > git fetch --no-tags --force --progress -- origin +refs/heads/*:refs/remotes/origin/* # timeout=10
+Seen branch in repository origin/main
+Seen 1 remote branch
+Obtained Jenkinsfile from 6915fe28eeba713d905830f95b195ae56838893d
+[Pipeline] Start of Pipeline
+[Pipeline] readTrusted
+Obtained KubernetesPod.yaml from 6915fe28eeba713d905830f95b195ae56838893d
+[Pipeline] podTemplate
+[Pipeline] {
+[Pipeline] node
+Created Pod: kubernetes jenkins/diaries-reader-pipeline-main-25-g3185-5wqbl-420td
+[PodInfo] jenkins/diaries-reader-pipeline-main-25-g3185-5wqbl-420td
+	Container [buildkitd] waiting [ContainerCreating] No message
+	Container [docker] waiting [ContainerCreating] No message
+	Container [gradle] waiting [ContainerCreating] No message
+	Container [jnlp] waiting [ContainerCreating] No message
+	Container [tools] waiting [ContainerCreating] No message
+	Pod [Pending][ContainersNotReady] containers with unready status: [tools gradle docker buildkitd jnlp]
+[PodInfo] jenkins/diaries-reader-pipeline-main-25-g3185-5wqbl-420td
+	Pod [Running][ContainersNotReady] containers with unready status: [docker buildkitd]
+Still waiting to schedule task
+Waiting for next available executor on ‘diaries-reader-pipeline-main-25-g3185-5wqbl-420td’
+[PodInfo] jenkins/diaries-reader-pipeline-main-25-g3185-5wqbl-420td
+	Pod [Running][ContainersNotReady] containers with unready status: [docker buildkitd]
+[PodInfo] jenkins/diaries-reader-pipeline-main-25-g3185-5wqbl-420td
+	Pod [Running][ContainersNotReady] containers with unready status: [buildkitd]
+Agent diaries-reader-pipeline-main-25-g3185-5wqbl-420td is provisioned from template diaries-reader-pipeline_main_25-g3185-5wqbl
+---
+apiVersion: "v1"
+kind: "Pod"
+metadata:
+  annotations:
+    kubernetes.jenkins.io/last-refresh: "1796248553555"
+    buildUrl: "http://jenkins-service.jenkins.svc.cluster.local:8080/job/diaries-reader-pipeline/job/main/25/"
+    runUrl: "job/diaries-reader-pipeline/job/main/25/"
+  labels:
+    jenkins: "slave"
+    jenkins/label-digest: "1898a4f8a2174017e4415d2c02bfd441520bf67f"
+    jenkins/label: "diaries-reader-pipeline_main_25-g3185"
+    kubernetes.jenkins.io/controller: "http___jenkins-service_jenkins_svc_cluster_local_8080x"
+  name: "diaries-reader-pipeline-main-25-g3185-5wqbl-420td"
+  namespace: "jenkins"
+spec:
+  containers:
+  - command:
+    - "cat"
+    image: "rsmaxwell/tools:latest"
+    name: "tools"
+    tty: true
+    volumeMounts:
+    - mountPath: "/home/jenkins/agent"
+      name: "workspace-volume"
+      readOnly: false
+  - command:
+    - "cat"
+    env:
+    - name: "DOCKER_HOST"
+      value: "tcp://127.0.0.1:2375"
+    - name: "TESTCONTAINERS_HOST_OVERRIDE"
+      value: "127.0.0.1"
+    image: "rsmaxwell/gradle:latest"
+    name: "gradle"
+    tty: true
+    volumeMounts:
+    - mountPath: "/home/gradle"
+      name: "gradle-data"
+    - mountPath: "/home/jenkins/agent"
+      name: "workspace-volume"
+      readOnly: false
+  - env:
+    - name: "DOCKER_TLS_CERTDIR"
+      value: ""
+    image: "docker:27-dind"
+    name: "docker"
+    readinessProbe:
+      exec:
+        command:
+        - "docker"
+        - "info"
+      failureThreshold: 12
+      initialDelaySeconds: 5
+      periodSeconds: 5
+      timeoutSeconds: 3
+    securityContext:
+      privileged: true
+    volumeMounts:
+    - mountPath: "/var/lib/docker"
+      name: "docker-data"
+    - mountPath: "/home/jenkins/agent"
+      name: "workspace-volume"
+      readOnly: false
+  - args:
+    - "--oci-worker-no-process-sandbox"
+    image: "moby/buildkit:master-rootless"
+    livenessProbe:
+      exec:
+        command:
+        - "buildctl"
+        - "debug"
+        - "workers"
+      initialDelaySeconds: 5
+      periodSeconds: 30
+    name: "buildkitd"
+    readinessProbe:
+      exec:
+        command:
+        - "buildctl"
+        - "debug"
+        - "workers"
+      initialDelaySeconds: 5
+      periodSeconds: 30
+    securityContext:
+      appArmorProfile:
+        type: "Unconfined"
+      runAsGroup: 1000
+      runAsUser: 1000
+      seccompProfile:
+        type: "Unconfined"
+    volumeMounts:
+    - mountPath: "/home/user/.local/share/buildkit"
+      name: "buildkitd"
+    - mountPath: "/home/jenkins/agent"
+      name: "workspace-volume"
+      readOnly: false
+  - env:
+    - name: "JENKINS_SECRET"
+      value: "********"
+    - name: "JENKINS_AGENT_NAME"
+      value: "diaries-reader-pipeline-main-25-g3185-5wqbl-420td"
+    - name: "JENKINS_WEB_SOCKET"
+      value: "true"
+    - name: "REMOTING_OPTS"
+      value: "-noReconnectAfter 1d"
+    - name: "JENKINS_NAME"
+      value: "diaries-reader-pipeline-main-25-g3185-5wqbl-420td"
+    - name: "JENKINS_AGENT_WORKDIR"
+      value: "/home/jenkins/agent"
+    - name: "JENKINS_URL"
+      value: "http://jenkins-service.jenkins.svc.cluster.local:8080/"
+    image: "jenkins/inbound-agent:3355.v388858a_47b_33-3-jdk21"
+    name: "jnlp"
+    resources:
+      requests:
+        memory: "256Mi"
+        cpu: "100m"
+    volumeMounts:
+    - mountPath: "/home/jenkins/agent"
+      name: "workspace-volume"
+      readOnly: false
+  nodeSelector:
+    kubernetes.io/os: "linux"
+  restartPolicy: "Never"
+  volumes:
+  - emptyDir: {}
+    name: "buildkitd"
+  - emptyDir:
+      medium: ""
+    name: "workspace-volume"
+  - emptyDir: {}
+    name: "docker-data"
+  - name: "gradle-data"
+    persistentVolumeClaim:
+      claimName: "gradle-pvc"
+
+Running on diaries-reader-pipeline-main-25-g3185-5wqbl-420td in /home/jenkins/agent/workspace/diaries-reader-pipeline_main
+[Pipeline] {
+[Pipeline] stage
+[Pipeline] { (Declarative: Checkout SCM)
+[Pipeline] checkout
+Selected Git installation does not exist. Using Default
+The recommended git tool is: NONE
+No credentials specified
+Cloning the remote Git repository
+Cloning with configured refspecs honoured and without tags
+Cloning repository https://github.com/rsmaxwell/diaries-reader-pipeline.git
+ > git init /home/jenkins/agent/workspace/diaries-reader-pipeline_main # timeout=10
+Fetching upstream changes from https://github.com/rsmaxwell/diaries-reader-pipeline.git
+ > git --version # timeout=10
+ > git --version # 'git version 2.47.3'
+ > git fetch --no-tags --force --progress -- https://github.com/rsmaxwell/diaries-reader-pipeline.git +refs/heads/*:refs/remotes/origin/* # timeout=10
+ > git config remote.origin.url https://github.com/rsmaxwell/diaries-reader-pipeline.git # timeout=10
+ > git config --add remote.origin.fetch +refs/heads/*:refs/remotes/origin/* # timeout=10
+Avoid second fetch
+Checking out Revision 6915fe28eeba713d905830f95b195ae56838893d (main)
+ > git config core.sparsecheckout # timeout=10
+ > git checkout -f 6915fe28eeba713d905830f95b195ae56838893d # timeout=10
+Commit message: "0063-DEF: Isolate reader Gradle working directory"
+ > git rev-list --no-walk 6915fe28eeba713d905830f95b195ae56838893d # timeout=10
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] withEnv
+[Pipeline] {
+[Pipeline] withEnv
+[Pipeline] {
+[Pipeline] timestamps
+[Pipeline] {
+[Pipeline] stage
+[Pipeline] { (prepare)
+[Pipeline] container
+[Pipeline] {
+[Pipeline] dir
+21:56:22  Running in /home/jenkins/agent/workspace/diaries-reader-pipeline_main/project
+[Pipeline] {
+[Pipeline] echo
+21:56:22  prepare the application (FAMILY=linux, ARCH=amd64)
+[Pipeline] checkout
+21:56:22  The recommended git tool is: NONE
+21:56:22  No credentials specified
+21:56:22  Warning: JENKINS-30600: special launcher org.csanchez.jenkins.plugins.kubernetes.pipeline.ContainerExecDecorator$1@2004db99; decorates RemoteLauncher[hudson.remoting.Channel@3e0c24ac:diaries-reader-pipeline-main-25-g3185-5wqbl-420td] will be ignored (a typical symptom is the Git executable not being run inside a designated container)
+21:56:22  Cloning the remote Git repository
+21:56:22  Cloning repository https://github.com/rsmaxwell/diaries.git
+21:56:22   > git init /home/jenkins/agent/workspace/diaries-reader-pipeline_main/project # timeout=10
+21:56:22  Fetching upstream changes from https://github.com/rsmaxwell/diaries.git
+21:56:22   > git --version # timeout=10
+21:56:22   > git --version # 'git version 2.47.3'
+21:56:22   > git fetch --tags --force --progress -- https://github.com/rsmaxwell/diaries.git +refs/heads/*:refs/remotes/origin/* # timeout=10
+21:56:26  Avoid second fetch
+21:56:26  Checking out Revision cb8f625fa744a27ba84a5bc0b97c1c5714caea90 (refs/remotes/origin/main)
+21:56:26   > git config remote.origin.url https://github.com/rsmaxwell/diaries.git # timeout=10
+21:56:26   > git config --add remote.origin.fetch +refs/heads/*:refs/remotes/origin/* # timeout=10
+21:56:26   > git rev-parse refs/remotes/origin/main^{commit} # timeout=10
+21:56:26   > git config core.sparsecheckout # timeout=10
+21:56:26   > git checkout -f cb8f625fa744a27ba84a5bc0b97c1c5714caea90 # timeout=10
+21:56:27  Commit message: "0058-FEAT: Formally close legacy Editor and Reader identity retirement"
+21:56:27   > git rev-list --no-walk cb8f625fa744a27ba84a5bc0b97c1c5714caea90 # timeout=10
+21:56:27   > git remote # timeout=10
+21:56:27   > git submodule init # timeout=10
+21:56:28   > git submodule sync # timeout=10
+21:56:28   > git config --get remote.origin.url # timeout=10
+21:56:28   > git submodule init # timeout=10
+21:56:28   > git config -f .gitmodules --get-regexp ^submodule\.(.+)\.url # timeout=10
+21:56:28   > git config --get submodule.diaries-responder.url # timeout=10
+21:56:28   > git remote # timeout=10
+21:56:28   > git config --get remote.origin.url # timeout=10
+21:56:28   > git config -f .gitmodules --get submodule.diaries-responder.path # timeout=10
+21:56:28   > git config --get submodule.diaries-editor.url # timeout=10
+21:56:28   > git remote # timeout=10
+21:56:28   > git config --get remote.origin.url # timeout=10
+21:56:28   > git config -f .gitmodules --get submodule.diaries-editor.path # timeout=10
+21:56:28   > git config --get submodule.diaries-reader.url # timeout=10
+21:56:28   > git remote # timeout=10
+21:56:28   > git config --get remote.origin.url # timeout=10
+21:56:28   > git config -f .gitmodules --get submodule.diaries-reader.path # timeout=10
+21:56:28   > git submodule update --init --recursive diaries-responder # timeout=10
+21:56:29   > git submodule update --init --recursive diaries-editor # timeout=10
+[Pipeline] sh
+21:56:30   > git submodule update --init --recursive diaries-reader # timeout=10
+21:56:32  + ./scripts/prepare.sh
+21:56:32  + case "$FAMILY" in
+21:56:32  + case "$ARCHITECTURE" in
+21:56:32  + BUILD_ID=25
+21:56:32  ++ get_exact_release_tag
+21:56:32  ++ local t
+21:56:32  +++ git describe --tags --exact-match --match 'v[0-9]*.[0-9]*.[0-9]*'
+21:56:32  +++ true
+21:56:32  ++ t=
+21:56:32  ++ [[ -n '' ]]
+21:56:32  ++ true
+21:56:32  + RELEASE_TAG=
+21:56:32  + [[ -n '' ]]
+21:56:32  + [[ -n 25 ]]
+21:56:32  ++ derive_base_version
+21:56:32  ++ local latest
+21:56:32  +++ git describe --tags --match 'v[0-9]*.[0-9]*.[0-9]*' --abbrev=0
+21:56:32  ++ latest=v0.0.8
+21:56:32  ++ [[ -n v0.0.8 ]]
+21:56:32  ++ latest=0.0.8
+21:56:32  ++ IFS=.
+21:56:32  ++ read -r major minor patch
+21:56:32  ++ patch=9
+21:56:32  ++ echo 0.0.9
+21:56:32  ++ return 0
+21:56:32  + BASE_VERSION=0.0.9
+21:56:32  + VERSION=0.0.9-build-25
+21:56:32  + REPOSITORY=integration
+21:56:32  + REPOSITORYID=integration
+21:56:32  ++ dirname ./scripts/prepare.sh
+21:56:32  + BASEDIR=./scripts
+21:56:32  ++ cd ./scripts
+21:56:32  ++ pwd
+21:56:32  + SCRIPT_DIR=/home/jenkins/agent/workspace/diaries-reader-pipeline_main/project/scripts
+21:56:32  ++ dirname /home/jenkins/agent/workspace/diaries-reader-pipeline_main/project/scripts
+21:56:32  + PROJECT_DIR=/home/jenkins/agent/workspace/diaries-reader-pipeline_main/project
+21:56:32  + BUILD_DIR=/home/jenkins/agent/workspace/diaries-reader-pipeline_main/project/build
+21:56:32  + mkdir -p /home/jenkins/agent/workspace/diaries-reader-pipeline_main/project/build
+21:56:32  + cd /home/jenkins/agent/workspace/diaries-reader-pipeline_main/project/build
+21:56:32  + cat
+21:56:32  + echo buildinfo:
+21:56:32  buildinfo:
+21:56:32  + cat buildinfo
+21:56:32  VERSION="0.0.9-build-25"
+21:56:32  REPOSITORY="integration"
+21:56:32  ++ date '+%Y-%m-%d %H:%M:%S'
+21:56:32  + TIMESTAMP='2026-12-02 21:56:32'
+21:56:32  + GIT_COMMIT=6915fe28eeba713d905830f95b195ae56838893d
+21:56:32  + GIT_BRANCH=main
+21:56:32  + GIT_URL=https://github.com/rsmaxwell/diaries-reader-pipeline.git
+21:56:32  + tags='$FAMILY,$ARCHITECTURE,$PROJECT,$REPOSITORY,$REPOSITORYID,$VERSION,$BUILD_ID,$TIMESTAMP,$GIT_COMMIT,$GIT_BRANCH,$GIT_URL'
+21:56:32  + export REPOSITORY REPOSITORYID BUILD_ID VERSION TIMESTAMP GIT_COMMIT GIT_BRANCH GIT_URL FAMILY ARCHITECTURE
+21:56:32  + modules=(diaries-common diaries-requestor diaries-responder)
+21:56:32  + for module in "${modules[@]}"
+21:56:32  + MODULE_DIR=/home/jenkins/agent/workspace/diaries-reader-pipeline_main/project/diaries-common
+21:56:32  + SOURCE_DIR=/home/jenkins/agent/workspace/diaries-reader-pipeline_main/project/diaries-common/src
+21:56:32  + TEMPLATES_DIR=/home/jenkins/agent/workspace/diaries-reader-pipeline_main/project/diaries-common/templates
+21:56:32  + MODULE_BUILD_DIR=/home/jenkins/agent/workspace/diaries-reader-pipeline_main/project/diaries-common/build
+21:56:32  + PROJECT=diaries-common
+21:56:32  + GROUPID=com.rsmaxwell.diaries
+21:56:32  + ARTIFACTID=diaries-common
+21:56:32  + PACKAGING=zip
+21:56:32  + ZIPFILE=diaries-common
+21:56:32  + export PROJECT GROUPID ARTIFACTID PACKAGING ZIPFILE
+21:56:32  + echo '=== Preparing module: diaries-common ==='
+21:56:32  === Preparing module: diaries-common ===
+21:56:32  + '[' -d /home/jenkins/agent/workspace/diaries-reader-pipeline_main/project/diaries-common/templates ']'
+21:56:32  + echo 'WARNING: no templates dir for diaries-common: /home/jenkins/agent/workspace/diaries-reader-pipeline_main/project/diaries-common/templates'
+21:56:32  WARNING: no templates dir for diaries-common: /home/jenkins/agent/workspace/diaries-reader-pipeline_main/project/diaries-common/templates
+21:56:32  + mkdir -p /home/jenkins/agent/workspace/diaries-reader-pipeline_main/project/diaries-common/build
+21:56:32  + cd /home/jenkins/agent/workspace/diaries-reader-pipeline_main/project/diaries-common/build
+21:56:32  + cat
+21:56:32  + pwd
+21:56:32  /home/jenkins/agent/workspace/diaries-reader-pipeline_main/project/diaries-common/build
+21:56:32  + ls -al
+21:56:33  total 12
+21:56:33  drwxr-xr-x 2 builder builder 4096 Dec  2 21:56 .
+21:56:33  drwxr-xr-x 3 builder builder 4096 Dec  2 21:56 ..
+21:56:33  -rw-r--r-- 1 builder builder  442 Dec  2 21:56 buildinfo
+21:56:33  + cat buildinfo
+21:56:33  BUILD_ID="25"
+21:56:33  VERSION="0.0.9-build-25"
+21:56:33  REPOSITORY="integration"
+21:56:33  REPOSITORYID="integration"
+21:56:33  REPOSITORY_URL=""
+21:56:33  FAMILY="linux"
+21:56:33  ARCHITECTURE="amd64"
+21:56:33  PROJECT="diaries-common"
+21:56:33  GROUPID="com.rsmaxwell.diaries"
+21:56:33  ARTIFACTID="diaries-common"
+21:56:33  PACKAGING="zip"
+21:56:33  ZIPFILE="diaries-common"
+21:56:33  TIMESTAMP="2026-12-02 21:56:32"
+21:56:33  GIT_COMMIT="6915fe28eeba713d905830f95b195ae56838893d"
+21:56:33  GIT_BRANCH="main"
+21:56:33  GIT_URL="https://github.com/rsmaxwell/diaries-reader-pipeline.git"
+21:56:33  + for module in "${modules[@]}"
+21:56:33  + MODULE_DIR=/home/jenkins/agent/workspace/diaries-reader-pipeline_main/project/diaries-requestor
+21:56:33  + SOURCE_DIR=/home/jenkins/agent/workspace/diaries-reader-pipeline_main/project/diaries-requestor/src
+21:56:33  + TEMPLATES_DIR=/home/jenkins/agent/workspace/diaries-reader-pipeline_main/project/diaries-requestor/templates
+21:56:33  + MODULE_BUILD_DIR=/home/jenkins/agent/workspace/diaries-reader-pipeline_main/project/diaries-requestor/build
+21:56:33  + PROJECT=diaries-requestor
+21:56:33  + GROUPID=com.rsmaxwell.diaries
+21:56:33  + ARTIFACTID=diaries-requestor
+21:56:33  + PACKAGING=zip
+21:56:33  + ZIPFILE=diaries-requestor
+21:56:33  + export PROJECT GROUPID ARTIFACTID PACKAGING ZIPFILE
+21:56:33  + echo '=== Preparing module: diaries-requestor ==='
+21:56:33  === Preparing module: diaries-requestor ===
+21:56:33  + '[' -d /home/jenkins/agent/workspace/diaries-reader-pipeline_main/project/diaries-requestor/templates ']'
+21:56:33  + echo 'WARNING: no templates dir for diaries-requestor: /home/jenkins/agent/workspace/diaries-reader-pipeline_main/project/diaries-requestor/templates'
+21:56:33  WARNING: no templates dir for diaries-requestor: /home/jenkins/agent/workspace/diaries-reader-pipeline_main/project/diaries-requestor/templates
+21:56:33  + mkdir -p /home/jenkins/agent/workspace/diaries-reader-pipeline_main/project/diaries-requestor/build
+21:56:33  + cd /home/jenkins/agent/workspace/diaries-reader-pipeline_main/project/diaries-requestor/build
+21:56:33  + cat
+21:56:33  + pwd
+21:56:33  /home/jenkins/agent/workspace/diaries-reader-pipeline_main/project/diaries-requestor/build
+21:56:33  + ls -al
+21:56:33  total 12
+21:56:33  drwxr-xr-x 2 builder builder 4096 Dec  2 21:56 .
+21:56:33  drwxr-xr-x 3 builder builder 4096 Dec  2 21:56 ..
+21:56:33  -rw-r--r-- 1 builder builder  451 Dec  2 21:56 buildinfo
+21:56:33  + cat buildinfo
+21:56:33  BUILD_ID="25"
+21:56:33  VERSION="0.0.9-build-25"
+21:56:33  REPOSITORY="integration"
+21:56:33  REPOSITORYID="integration"
+21:56:33  REPOSITORY_URL=""
+21:56:33  FAMILY="linux"
+21:56:33  ARCHITECTURE="amd64"
+21:56:33  PROJECT="diaries-requestor"
+21:56:33  GROUPID="com.rsmaxwell.diaries"
+21:56:33  ARTIFACTID="diaries-requestor"
+21:56:33  PACKAGING="zip"
+21:56:33  ZIPFILE="diaries-requestor"
+21:56:33  TIMESTAMP="2026-12-02 21:56:32"
+21:56:33  GIT_COMMIT="6915fe28eeba713d905830f95b195ae56838893d"
+21:56:33  GIT_BRANCH="main"
+21:56:33  GIT_URL="https://github.com/rsmaxwell/diaries-reader-pipeline.git"
+21:56:33  + for module in "${modules[@]}"
+21:56:33  + MODULE_DIR=/home/jenkins/agent/workspace/diaries-reader-pipeline_main/project/diaries-responder
+21:56:33  + SOURCE_DIR=/home/jenkins/agent/workspace/diaries-reader-pipeline_main/project/diaries-responder/src
+21:56:33  + TEMPLATES_DIR=/home/jenkins/agent/workspace/diaries-reader-pipeline_main/project/diaries-responder/templates
+21:56:33  + MODULE_BUILD_DIR=/home/jenkins/agent/workspace/diaries-reader-pipeline_main/project/diaries-responder/build
+21:56:33  + PROJECT=diaries-responder
+21:56:33  + GROUPID=com.rsmaxwell.diaries
+21:56:33  + ARTIFACTID=diaries-responder
+21:56:33  + PACKAGING=zip
+21:56:33  + ZIPFILE=diaries-responder
+21:56:33  + export PROJECT GROUPID ARTIFACTID PACKAGING ZIPFILE
+21:56:33  + echo '=== Preparing module: diaries-responder ==='
+21:56:33  === Preparing module: diaries-responder ===
+21:56:33  + '[' -d /home/jenkins/agent/workspace/diaries-reader-pipeline_main/project/diaries-responder/templates ']'
+21:56:33  + echo 'WARNING: no templates dir for diaries-responder: /home/jenkins/agent/workspace/diaries-reader-pipeline_main/project/diaries-responder/templates'
+21:56:33  WARNING: no templates dir for diaries-responder: /home/jenkins/agent/workspace/diaries-reader-pipeline_main/project/diaries-responder/templates
+21:56:33  + mkdir -p /home/jenkins/agent/workspace/diaries-reader-pipeline_main/project/diaries-responder/build
+21:56:33  + cd /home/jenkins/agent/workspace/diaries-reader-pipeline_main/project/diaries-responder/build
+21:56:33  + cat
+21:56:33  + pwd
+21:56:33  /home/jenkins/agent/workspace/diaries-reader-pipeline_main/project/diaries-responder/build
+21:56:33  + ls -al
+21:56:33  total 12
+21:56:33  drwxr-xr-x 2 builder builder 4096 Dec  2 21:56 .
+21:56:33  drwxr-xr-x 5 builder builder 4096 Dec  2 21:56 ..
+21:56:33  -rw-r--r-- 1 builder builder  451 Dec  2 21:56 buildinfo
+21:56:33  + cat buildinfo
+21:56:33  BUILD_ID="25"
+21:56:33  VERSION="0.0.9-build-25"
+21:56:33  REPOSITORY="integration"
+21:56:33  REPOSITORYID="integration"
+21:56:33  REPOSITORY_URL=""
+21:56:33  FAMILY="linux"
+21:56:33  ARCHITECTURE="amd64"
+21:56:33  PROJECT="diaries-responder"
+21:56:33  GROUPID="com.rsmaxwell.diaries"
+21:56:33  ARTIFACTID="diaries-responder"
+21:56:33  PACKAGING="zip"
+21:56:33  ZIPFILE="diaries-responder"
+21:56:33  TIMESTAMP="2026-12-02 21:56:32"
+21:56:33  GIT_COMMIT="6915fe28eeba713d905830f95b195ae56838893d"
+21:56:33  GIT_BRANCH="main"
+21:56:33  GIT_URL="https://github.com/rsmaxwell/diaries-reader-pipeline.git"
+[Pipeline] }
+[Pipeline] // dir
+[Pipeline] }
+[Pipeline] // container
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (verify)
+[Pipeline] withEnv
+[Pipeline] {
+[Pipeline] container
+[Pipeline] {
+[Pipeline] echo
+21:56:33  verify the disposable Docker service used by Testcontainers
+[Pipeline] sh
+21:56:34  + docker info
+21:56:34  Client:
+21:56:34   Version:    27.5.1
+21:56:34   Context:    default
+21:56:34   Debug Mode: false
+21:56:34   Plugins:
+21:56:34    buildx: Docker Buildx (Docker Inc.)
+21:56:34      Version:  v0.20.1
+21:56:34      Path:     /usr/local/libexec/docker/cli-plugins/docker-buildx
+21:56:34    compose: Docker Compose (Docker Inc.)
+21:56:34      Version:  v2.33.0
+21:56:34      Path:     /usr/local/libexec/docker/cli-plugins/docker-compose
+21:56:34  
+21:56:34  Server:
+21:56:34   Containers: 0
+21:56:34    Running: 0
+21:56:34    Paused: 0
+21:56:34    Stopped: 0
+21:56:34   Images: 0
+21:56:34   Server Version: 27.5.1
+21:56:34   Storage Driver: overlay2
+21:56:34    Backing Filesystem: extfs
+21:56:34    Supports d_type: true
+21:56:34    Using metacopy: false
+21:56:34    Native Overlay Diff: true
+21:56:34    userxattr: false
+21:56:34   Logging Driver: json-file
+21:56:34   Cgroup Driver: cgroupfs
+21:56:34   Cgroup Version: 2
+21:56:34   Plugins:
+21:56:34    Volume: local
+21:56:34    Network: bridge host ipvlan macvlan null overlay
+21:56:34    Log: awslogs fluentd gcplogs gelf journald json-file local splunk syslog
+21:56:34   Swarm: inactive
+21:56:34   Runtimes: io.containerd.runc.v2 runc
+21:56:34   Default Runtime: runc
+21:56:34   Init Binary: docker-init
+21:56:34   containerd version: bcc810d6b9066471b0b6fa75f557a15a1cbf31bb
+21:56:34   runc version: v1.2.4-0-g6c52b3f
+21:56:34   init version: de40ad0
+21:56:34   Security Options:
+21:56:34    apparmor
+21:56:34    seccomp
+21:56:34     Profile: builtin
+21:56:34    cgroupns
+21:56:34   Kernel Version: 6.8.0-138-generic
+21:56:34   Operating System: Alpine Linux v3.21 (containerized)
+21:56:34   OSType: linux
+21:56:34   Architecture: x86_64
+21:56:34   CPUs: 2
+21:56:34   Total Memory: 3.778GiB
+21:56:34   Name: diaries-reader-pipeline-main-25-g3185-5wqbl-420td
+21:56:34   ID: da6243dd-1e3d-4e7a-9755-16faebe71bac
+21:56:34   Docker Root Dir: /var/lib/docker
+21:56:34   Debug Mode: false
+21:56:34   Experimental: false
+21:56:34   Insecure Registries:
+21:56:34    127.0.0.0/8
+21:56:34   Live Restore Enabled: false
+21:56:34   Product License: Community Engine
+21:56:34  
+21:56:34  [DEPRECATION NOTICE]: API is accessible on http://0.0.0.0:2375 without encryption.
+21:56:34           Access to the remote API is equivalent to root access on the host. Refer
+21:56:34           to the 'Docker daemon attack surface' section in the documentation for
+21:56:34           more information: https://docs.docker.com/go/attack-surface/
+21:56:34  In future versions this will be a hard failure preventing the daemon from starting! Learn more at: https://docs.docker.com/go/api-security/
+[Pipeline] }
+[Pipeline] // container
+[Pipeline] container
+[Pipeline] {
+[Pipeline] dir
+21:56:34  Running in /home/jenkins/agent/workspace/diaries-reader-pipeline_main/project
+[Pipeline] {
+[Pipeline] echo
+21:56:34  test diaries-reader and create its versioned fat JAR from the Gradle root
+[Pipeline] sh
+21:56:35  Effective GRADLE_USER_HOME=/home/gradle/.gradle-reader
+21:56:39  To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.6.1/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+21:56:43  Daemon will be stopped at the end of the build 
+21:57:10  > Task :diaries-reader:clean UP-TO-DATE
+21:57:20  
+21:57:20  > Task :diaries-reader:compileJava
+21:57:20  Note: /home/jenkins/agent/workspace/diaries-reader-pipeline_main/project/diaries-reader/src/main/java/com/rsmaxwell/diaries/web/config/ConfigLoader.java uses or overrides a deprecated API.
+21:57:20  Note: Recompile with -Xlint:deprecation for details.
+21:57:21  
+21:57:21  > Task :diaries-reader:generateBuildInfo
+21:57:21  > Task :diaries-reader:processResources
+21:57:21  > Task :diaries-reader:classes
+21:57:37  > Task :diaries-reader:shadowJar
+21:57:45  
+21:57:45  > Task :diaries-reader:compileTestJava
+21:57:45  Note: /home/jenkins/agent/workspace/diaries-reader-pipeline_main/project/diaries-reader/src/test/java/com/rsmaxwell/diaries/web/projection/ProjectionServiceTest.java uses or overrides a deprecated API.
+21:57:45  Note: Recompile with -Xlint:deprecation for details.
+21:57:46  
+21:57:46  > Task :diaries-reader:processTestResources
+21:57:46  > Task :diaries-reader:testClasses
+21:58:19  > Task :diaries-reader:test
+21:59:42  
+21:59:42  MqttReaderAclIntegrationTest > actualProjectionStoresValidImagesAndRejectsMalformedRetainedMetadata() FAILED
+21:59:42      org.opentest4j.AssertionFailedError at MqttReaderAclIntegrationTest.java:190
+22:00:52  
+22:00:52  153 tests completed, 1 failed
+22:00:59  
+22:00:59  > Task :diaries-reader:test FAILED
+22:01:00  
+22:01:00  [Incubating] Problems report is available at: file:///home/jenkins/agent/workspace/diaries-reader-pipeline_main/project/build/reports/problems/problems-report.html
+22:01:00  
+22:01:00  FAILURE: Build failed with an exception.
+22:01:00  
+22:01:00  * What went wrong:
+22:01:00  Execution failed for task ':diaries-reader:test'.
+22:01:00  > There were failing tests. See the report at: file:///home/jenkins/agent/workspace/diaries-reader-pipeline_main/project/diaries-reader/build/reports/tests/test/index.html
+22:01:00  
+22:01:00  * Try:
+22:01:00  > Run with --scan to get full insights from a Build Scan (powered by Develocity).
+22:01:00  
+22:01:00  * Exception is:
+22:01:00  org.gradle.api.tasks.TaskExecutionException: Execution failed for task ':diaries-reader:test'.
+22:01:00  	at org.gradle.api.internal.tasks.execution.ExecuteActionsTaskExecuter.lambda$executeIfValid$1(ExecuteActionsTaskExecuter.java:135)
+22:01:00  	at org.gradle.internal.Try$Failure.ifSuccessfulOrElse(Try.java:288)
+22:01:00  	at org.gradle.api.internal.tasks.execution.ExecuteActionsTaskExecuter.executeIfValid(ExecuteActionsTaskExecuter.java:133)
+22:01:00  	at org.gradle.api.internal.tasks.execution.ExecuteActionsTaskExecuter.execute(ExecuteActionsTaskExecuter.java:121)
+22:01:00  	at org.gradle.api.internal.tasks.execution.ProblemsTaskPathTrackingTaskExecuter.execute(ProblemsTaskPathTrackingTaskExecuter.java:41)
+22:01:00  	at org.gradle.api.internal.tasks.execution.ResolveTaskExecutionModeExecuter.execute(ResolveTaskExecutionModeExecuter.java:51)
+22:01:00  	at org.gradle.api.internal.tasks.execution.FinalizePropertiesTaskExecuter.execute(FinalizePropertiesTaskExecuter.java:46)
+22:01:00  	at org.gradle.api.internal.tasks.execution.SkipTaskWithNoActionsExecuter.execute(SkipTaskWithNoActionsExecuter.java:57)
+22:01:00  	at org.gradle.api.internal.tasks.execution.SkipOnlyIfTaskExecuter.execute(SkipOnlyIfTaskExecuter.java:74)
+22:01:00  	at org.gradle.api.internal.tasks.execution.CatchExceptionTaskExecuter.execute(CatchExceptionTaskExecuter.java:36)
+22:01:00  	at org.gradle.api.internal.tasks.execution.EventFiringTaskExecuter$1.executeTask(EventFiringTaskExecuter.java:77)
+22:01:00  	at org.gradle.api.internal.tasks.execution.EventFiringTaskExecuter$1.call(EventFiringTaskExecuter.java:55)
+22:01:00  	at org.gradle.api.internal.tasks.execution.EventFiringTaskExecuter$1.call(EventFiringTaskExecuter.java:52)
+22:01:00  	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:210)
+22:01:00  	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:205)
+22:01:00  	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:67)
+22:01:00  	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:60)
+22:01:00  	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:167)
+22:01:00  	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:60)
+22:01:00  	at org.gradle.internal.operations.DefaultBuildOperationRunner.call(DefaultBuildOperationRunner.java:54)
+22:01:00  	at org.gradle.api.internal.tasks.execution.EventFiringTaskExecuter.execute(EventFiringTaskExecuter.java:52)
+22:01:00  	at org.gradle.execution.plan.DefaultNodeExecutor.executeLocalTaskNode(DefaultNodeExecutor.java:55)
+22:01:00  	at org.gradle.execution.plan.DefaultNodeExecutor.execute(DefaultNodeExecutor.java:34)
+22:01:00  	at org.gradle.execution.taskgraph.DefaultTaskExecutionGraph$InvokeNodeExecutorsAction.execute(DefaultTaskExecutionGraph.java:355)
+22:01:00  	at org.gradle.execution.taskgraph.DefaultTaskExecutionGraph$InvokeNodeExecutorsAction.execute(DefaultTaskExecutionGraph.java:343)
+22:01:00  	at org.gradle.execution.taskgraph.DefaultTaskExecutionGraph$BuildOperationAwareExecutionAction.lambda$execute$0(DefaultTaskExecutionGraph.java:339)
+22:01:00  	at org.gradle.internal.operations.CurrentBuildOperationRef.with(CurrentBuildOperationRef.java:84)
+22:01:00  	at org.gradle.execution.taskgraph.DefaultTaskExecutionGraph$BuildOperationAwareExecutionAction.execute(DefaultTaskExecutionGraph.java:339)
+22:01:00  	at org.gradle.execution.taskgraph.DefaultTaskExecutionGraph$BuildOperationAwareExecutionAction.execute(DefaultTaskExecutionGraph.java:328)
+22:01:00  	at org.gradle.execution.plan.DefaultPlanExecutor$ExecutorWorker.execute(DefaultPlanExecutor.java:459)
+22:01:00  	at org.gradle.execution.plan.DefaultPlanExecutor$ExecutorWorker.run(DefaultPlanExecutor.java:376)
+22:01:00  	at org.gradle.internal.concurrent.ExecutorPolicy$CatchAndRecordFailures.onExecute(ExecutorPolicy.java:64)
+22:01:00  	at org.gradle.internal.concurrent.AbstractManagedExecutor$1.run(AbstractManagedExecutor.java:47)
+22:01:00  Caused by: org.gradle.api.internal.exceptions.MarkedVerificationException: There were failing tests. See the report at: file:///home/jenkins/agent/workspace/diaries-reader-pipeline_main/project/diaries-reader/build/reports/tests/test/index.html
+22:01:00  	at org.gradle.api.tasks.testing.AbstractTestTask.executeTests(AbstractTestTask.java:615)
+22:01:00  	at org.gradle.api.tasks.testing.Test.executeTests(Test.java:760)
+22:01:00  	at org.gradle.internal.reflect.JavaMethod.invoke(JavaMethod.java:125)
+22:01:00  	at org.gradle.api.internal.project.taskfactory.StandardTaskAction.doExecute(StandardTaskAction.java:58)
+22:01:00  	at org.gradle.api.internal.project.taskfactory.StandardTaskAction.execute(StandardTaskAction.java:51)
+22:01:00  	at org.gradle.api.internal.project.taskfactory.StandardTaskAction.execute(StandardTaskAction.java:29)
+22:01:00  	at org.gradle.api.internal.tasks.execution.TaskExecution$3.run(TaskExecution.java:259)
+22:01:00  	at org.gradle.internal.operations.DefaultBuildOperationRunner$1.execute(DefaultBuildOperationRunner.java:30)
+22:01:00  	at org.gradle.internal.operations.DefaultBuildOperationRunner$1.execute(DefaultBuildOperationRunner.java:27)
+22:01:00  	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:67)
+22:01:00  	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:60)
+22:01:00  	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:167)
+22:01:00  	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:60)
+22:01:00  	at org.gradle.internal.operations.DefaultBuildOperationRunner.run(DefaultBuildOperationRunner.java:48)
+22:01:00  	at org.gradle.api.internal.tasks.execution.TaskExecution.executeAction(TaskExecution.java:244)
+22:01:00  	at org.gradle.api.internal.tasks.execution.TaskExecution.executeActions(TaskExecution.java:227)
+22:01:00  	at org.gradle.api.internal.tasks.execution.TaskExecution.executeWithPreviousOutputFiles(TaskExecution.java:210)
+22:01:00  	at org.gradle.api.internal.tasks.execution.TaskExecution.execute(TaskExecution.java:176)
+22:01:00  	at org.gradle.internal.execution.steps.ExecuteStep.executeInternal(ExecuteStep.java:167)
+22:01:00  	at org.gradle.internal.execution.steps.ExecuteStep.access$000(ExecuteStep.java:47)
+22:01:00  	at org.gradle.internal.execution.steps.ExecuteStep$1.call(ExecuteStep.java:137)
+22:01:00  	at org.gradle.internal.execution.steps.ExecuteStep$1.call(ExecuteStep.java:134)
+22:01:00  	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:210)
+22:01:00  	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:205)
+22:01:00  	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:67)
+22:01:00  	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:60)
+22:01:00  	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:167)
+22:01:00  	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:60)
+22:01:00  	at org.gradle.internal.operations.DefaultBuildOperationRunner.call(DefaultBuildOperationRunner.java:54)
+22:01:00  	at org.gradle.internal.execution.steps.ExecuteStep.execute(ExecuteStep.java:134)
+22:01:00  	at org.gradle.internal.execution.steps.ExecuteStep$Mutable.execute(ExecuteStep.java:80)
+22:01:00  	at org.gradle.internal.execution.steps.CancelExecutionStep.execute(CancelExecutionStep.java:42)
+22:01:00  	at org.gradle.internal.execution.steps.TimeoutStep.executeWithoutTimeout(TimeoutStep.java:75)
+22:01:00  	at org.gradle.internal.execution.steps.TimeoutStep.execute(TimeoutStep.java:55)
+22:01:00  	at org.gradle.internal.execution.steps.PreCreateOutputParentsStep.execute(PreCreateOutputParentsStep.java:51)
+22:01:00  	at org.gradle.internal.execution.steps.PreCreateOutputParentsStep.execute(PreCreateOutputParentsStep.java:29)
+22:01:00  	at org.gradle.internal.execution.steps.RemovePreviousOutputsStep.executeMutable(RemovePreviousOutputsStep.java:67)
+22:01:00  	at org.gradle.internal.execution.steps.RemovePreviousOutputsStep.executeMutable(RemovePreviousOutputsStep.java:39)
+22:01:00  	at org.gradle.internal.execution.steps.MutableStep.execute(MutableStep.java:26)
+22:01:00  	at org.gradle.internal.execution.steps.BroadcastChangingOutputsStep.execute(BroadcastChangingOutputsStep.java:42)
+22:01:00  	at org.gradle.internal.execution.steps.BroadcastChangingOutputsStep.execute(BroadcastChangingOutputsStep.java:24)
+22:01:00  	at org.gradle.internal.execution.steps.CaptureOutputsAfterExecutionStep.execute(CaptureOutputsAfterExecutionStep.java:69)
+22:01:00  	at org.gradle.internal.execution.steps.CaptureOutputsAfterExecutionStep.execute(CaptureOutputsAfterExecutionStep.java:46)
+22:01:00  	at org.gradle.internal.execution.steps.ResolveInputChangesStep.executeMutable(ResolveInputChangesStep.java:39)
+22:01:00  	at org.gradle.internal.execution.steps.ResolveInputChangesStep.executeMutable(ResolveInputChangesStep.java:28)
+22:01:00  	at org.gradle.internal.execution.steps.MutableStep.execute(MutableStep.java:26)
+22:01:00  	at org.gradle.internal.execution.steps.BuildCacheStep.executeWithoutCache(BuildCacheStep.java:189)
+22:01:00  	at org.gradle.internal.execution.steps.BuildCacheStep.lambda$execute$1(BuildCacheStep.java:76)
+22:01:00  	at org.gradle.internal.Either$Right.fold(Either.java:176)
+22:01:00  	at org.gradle.internal.execution.caching.CachingState.fold(CachingState.java:62)
+22:01:00  	at org.gradle.internal.execution.steps.BuildCacheStep.execute(BuildCacheStep.java:74)
+22:01:00  	at org.gradle.internal.execution.steps.BuildCacheStep.execute(BuildCacheStep.java:49)
+22:01:00  	at org.gradle.internal.execution.steps.StoreExecutionStateStep.executeMutable(StoreExecutionStateStep.java:46)
+22:01:00  	at org.gradle.internal.execution.steps.StoreExecutionStateStep.executeMutable(StoreExecutionStateStep.java:35)
+22:01:00  	at org.gradle.internal.execution.steps.MutableStep.execute(MutableStep.java:26)
+22:01:00  	at org.gradle.internal.execution.steps.SkipUpToDateStep.executeBecause(SkipUpToDateStep.java:75)
+22:01:00  	at org.gradle.internal.execution.steps.SkipUpToDateStep.lambda$execute$2(SkipUpToDateStep.java:53)
+22:01:00  	at org.gradle.internal.execution.steps.SkipUpToDateStep.execute(SkipUpToDateStep.java:53)
+22:01:00  	at org.gradle.internal.execution.steps.SkipUpToDateStep.execute(SkipUpToDateStep.java:35)
+22:01:00  	at org.gradle.internal.execution.steps.legacy.MarkSnapshottingInputsFinishedStep.execute(MarkSnapshottingInputsFinishedStep.java:37)
+22:01:00  	at org.gradle.internal.execution.steps.legacy.MarkSnapshottingInputsFinishedStep.execute(MarkSnapshottingInputsFinishedStep.java:27)
+22:01:00  	at org.gradle.internal.execution.steps.ResolveMutableCachingStateStep.executeDelegate(ResolveMutableCachingStateStep.java:70)
+22:01:00  	at org.gradle.internal.execution.steps.ResolveMutableCachingStateStep.executeDelegate(ResolveMutableCachingStateStep.java:32)
+22:01:00  	at org.gradle.internal.execution.steps.AbstractResolveCachingStateStep.execute(AbstractResolveCachingStateStep.java:69)
+22:01:00  	at org.gradle.internal.execution.steps.AbstractResolveCachingStateStep.execute(AbstractResolveCachingStateStep.java:37)
+22:01:00  	at org.gradle.internal.execution.steps.ResolveChangesStep.executeMutable(ResolveChangesStep.java:63)
+22:01:00  	at org.gradle.internal.execution.steps.ResolveChangesStep.executeMutable(ResolveChangesStep.java:34)
+22:01:00  	at org.gradle.internal.execution.steps.MutableStep.execute(MutableStep.java:26)
+22:01:00  	at org.gradle.internal.execution.steps.ValidateStep$Mutable.executeDelegate(ValidateStep.java:79)
+22:01:00  	at org.gradle.internal.execution.steps.ValidateStep$Mutable.executeDelegate(ValidateStep.java:65)
+22:01:00  	at org.gradle.internal.execution.steps.ValidateStep.execute(ValidateStep.java:105)
+22:01:00  	at org.gradle.internal.execution.steps.ValidateStep$Mutable.execute(ValidateStep.java:65)
+22:01:00  	at org.gradle.internal.execution.steps.CaptureMutableStateBeforeExecutionStep.executeMutable(CaptureMutableStateBeforeExecutionStep.java:86)
+22:01:00  	at org.gradle.internal.execution.steps.CaptureMutableStateBeforeExecutionStep.execute(CaptureMutableStateBeforeExecutionStep.java:65)
+22:01:00  	at org.gradle.internal.execution.steps.CaptureMutableStateBeforeExecutionStep.execute(CaptureMutableStateBeforeExecutionStep.java:45)
+22:01:00  	at org.gradle.internal.execution.steps.SkipEmptyMutableWorkStep.executeWithNonEmptySources(SkipEmptyMutableWorkStep.java:210)
+22:01:00  	at org.gradle.internal.execution.steps.SkipEmptyMutableWorkStep.executeMutable(SkipEmptyMutableWorkStep.java:90)
+22:01:00  	at org.gradle.internal.execution.steps.SkipEmptyMutableWorkStep.executeMutable(SkipEmptyMutableWorkStep.java:53)
+22:01:00  	at org.gradle.internal.execution.steps.MutableStep.execute(MutableStep.java:26)
+22:01:00  	at org.gradle.internal.execution.steps.legacy.MarkSnapshottingInputsStartedStep.execute(MarkSnapshottingInputsStartedStep.java:38)
+22:01:00  	at org.gradle.internal.execution.steps.LoadPreviousExecutionStateStep.executeMutable(LoadPreviousExecutionStateStep.java:36)
+22:01:00  	at org.gradle.internal.execution.steps.LoadPreviousExecutionStateStep.executeMutable(LoadPreviousExecutionStateStep.java:23)
+22:01:00  	at org.gradle.internal.execution.steps.MutableStep.execute(MutableStep.java:26)
+22:01:00  	at org.gradle.internal.execution.steps.HandleStaleOutputsStep.executeMutable(HandleStaleOutputsStep.java:77)
+22:01:00  	at org.gradle.internal.execution.steps.HandleStaleOutputsStep.executeMutable(HandleStaleOutputsStep.java:43)
+22:01:00  	at org.gradle.internal.execution.steps.MutableStep.execute(MutableStep.java:26)
+22:01:00  	at org.gradle.internal.execution.steps.AssignMutableWorkspaceStep.lambda$executeMutable$0(AssignMutableWorkspaceStep.java:34)
+22:01:00  	at org.gradle.api.internal.tasks.execution.TaskExecution$4.withWorkspace(TaskExecution.java:305)
+22:01:00  	at org.gradle.internal.execution.steps.AssignMutableWorkspaceStep.executeMutable(AssignMutableWorkspaceStep.java:30)
+22:01:00  	at org.gradle.internal.execution.steps.AssignMutableWorkspaceStep.executeMutable(AssignMutableWorkspaceStep.java:21)
+22:01:00  	at org.gradle.internal.execution.steps.MutableStep.execute(MutableStep.java:26)
+22:01:00  	at org.gradle.internal.execution.steps.ChoosePipelineStep.execute(ChoosePipelineStep.java:40)
+22:01:00  	at org.gradle.internal.execution.steps.ChoosePipelineStep.execute(ChoosePipelineStep.java:23)
+22:01:00  	at org.gradle.internal.execution.steps.ExecuteWorkBuildOperationFiringStep.lambda$execute$2(ExecuteWorkBuildOperationFiringStep.java:67)
+22:01:00  	at org.gradle.internal.execution.steps.ExecuteWorkBuildOperationFiringStep.execute(ExecuteWorkBuildOperationFiringStep.java:67)
+22:01:00  	at org.gradle.internal.execution.steps.ExecuteWorkBuildOperationFiringStep.execute(ExecuteWorkBuildOperationFiringStep.java:39)
+22:01:00  	at org.gradle.internal.execution.steps.IdentityCacheStep.execute(IdentityCacheStep.java:46)
+22:01:00  	at org.gradle.internal.execution.steps.IdentityCacheStep.execute(IdentityCacheStep.java:34)
+22:01:00  	at org.gradle.internal.execution.steps.IdentifyStep.execute(IdentifyStep.java:56)
+22:01:00  	at org.gradle.internal.execution.steps.IdentifyStep.execute(IdentifyStep.java:38)
+22:01:00  	at org.gradle.internal.execution.impl.DefaultExecutionEngine$1.execute(DefaultExecutionEngine.java:68)
+22:01:00  	at org.gradle.api.internal.tasks.execution.ExecuteActionsTaskExecuter.executeIfValid(ExecuteActionsTaskExecuter.java:132)
+22:01:00  	... 30 more
+22:01:00  
+22:01:00  
+22:01:00  BUILD FAILED in 4m 24s
+22:01:00  8 actionable tasks: 7 executed, 1 up-to-date
+[Pipeline] }
+[Pipeline] // dir
+[Pipeline] }
+[Pipeline] // container
+Post stage
+[Pipeline] junit
+22:01:04  Recording test results
+22:01:09  [Checks API] No suitable checks publisher found.
+[Pipeline] archiveArtifacts
+22:01:10  Archiving artifacts
+[Pipeline] }
+[Pipeline] // withEnv
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (container smoke)
+Stage "container smoke" skipped due to earlier failure(s)
+[Pipeline] getContext
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (image)
+Stage "image" skipped due to earlier failure(s)
+[Pipeline] getContext
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] }
+[Pipeline] // timestamps
+[Pipeline] }
+[Pipeline] // withEnv
+[Pipeline] }
+[Pipeline] // withEnv
+[Pipeline] }
+[Pipeline] // node
+[Pipeline] }
+[Pipeline] // podTemplate
+[Pipeline] End of Pipeline
+ERROR: script returned exit code 1
+Finished: FAILURE

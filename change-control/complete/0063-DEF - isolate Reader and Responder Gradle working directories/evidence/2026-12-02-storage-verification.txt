@@ -1,0 +1,45 @@
+richard@pluto:~$ echo "=== Gradle PVC ==="
+kubectl -n jenkins get pvc gradle-pvc
+
+echo "=== Gradle helper ==="
+kubectl -n jenkins get deployment gradle-helper
+
+echo "=== Gradle directories and permissions ==="
+docker exec kind-control-plane bash -c '
+    set -e
+    cd /mnt/gradle-data
+
+    for d in .gradle .gradle-reader .gradle-responder
+    do
+        echo "=== $d ==="
+        stat -c "%A %a %u:%g %n" "$d"
+        stat -c "%A %a %u:%g %n" "$d/gradle.properties"
+        du -sh "$d"
+    done
+
+    echo "=== Available storage ==="
+    df -h .
+'
+=== Gradle PVC ===
+NAME         STATUS   VOLUME      CAPACITY   ACCESS MODES   STORAGECLASS    AGE
+gradle-pvc   Bound    gradle-pv   1Gi        RWX            local-storage   292d
+=== Gradle helper ===
+NAME            READY   UP-TO-DATE   AVAILABLE   AGE
+gradle-helper   0/0     0            0           292d
+=== Gradle directories and permissions ===
+=== .gradle ===
+drwxr-xr-x 755 1000:1000 .gradle
+-rw------- 600 1000:1000 .gradle/gradle.properties
+1.4G    .gradle
+=== .gradle-reader ===
+drwx------ 700 1000:1000 .gradle-reader
+-rw------- 600 1000:1000 .gradle-reader/gradle.properties
+8.0K    .gradle-reader
+=== .gradle-responder ===
+drwx------ 700 1000:1000 .gradle-responder
+-rw------- 600 1000:1000 .gradle-responder/gradle.properties
+8.0K    .gradle-responder
+=== Available storage ===
+Filesystem      Size  Used Avail Use% Mounted on
+overlay          67G   44G   21G  69% /
+richard@pluto:~$
