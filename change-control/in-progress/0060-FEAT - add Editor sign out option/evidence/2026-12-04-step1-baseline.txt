@@ -1,0 +1,76 @@
+=== 0060 Step 1 source baseline ===
+2026-12-04T17:47:06+00:00
+
+=== Prerequisite feature closures ===
+change-control/complete/0056-FEAT - rename Editor and Reader deployment identities
+change-control/complete/0057-FEAT - rename Editor and Reader source repositories
+change-control/complete/0058-FEAT - retire legacy Editor and Reader identities
+change-control/complete/0059-FEAT - align Editor marquee visibility with Reader
+
+=== Parent repository ===
+## main...origin/main
+?? "change-control/in-progress/0060-FEAT - add Editor sign out option/evidence/"
+5bd1365 0060-FEAT: Move Editor sign-out feature into in-progress
+
+[submodule "diaries-responder"]
+	path = diaries-responder
+	url = ../diaries-responder.git
+
+[submodule "diaries-editor"]
+	path = diaries-editor
+	url = ../diaries-editor.git
+
+[submodule "diaries-reader"]
+	path = diaries-reader
+	url = ../diaries-reader.git
+ 000372edfe6750fc122ff29a4cb3f9cc86baf841 diaries-editor (heads/main)
+ d3ac67eed548c0b7c09c45e63b25d0c6e5745a75 diaries-reader (heads/main)
+ 0a1b6d7ff1a43a7ea3d396bc72e421b576fa52ab diaries-responder (heads/main)
+
+=== diaries-editor ===
+## main...origin/main
+000372e 0059-FEAT: Align Editor marquee visibility with Reader
+
+=== diaries-reader ===
+## main...origin/main
+d3ac67e 0059 Reader alignment
+
+=== diaries-responder ===
+## main...origin/main
+0a1b6d7 0064-DEF - publish and maintain retained Reader projection manifest
+
+=== Editor authentication and session source files ===
+src/app/auth.guard.ts
+src/app/fragment/fragment-lock.service.ts
+src/app/fragment/image-fragment-authoring-errors.spec.ts
+src/app/fragment/image-fragment-authoring-errors.ts
+src/app/fragment/image-fragment-authoring.spec.ts
+src/app/fragment/image-fragment-authoring.ts
+src/app/fragment/text-panel/text-panel.component.html
+src/app/fragment/text-panel/text-panel.component.scss
+src/app/fragment/text-panel/text-panel.component.spec.ts
+src/app/fragment/text-panel/text-panel.component.ts
+src/app/headers/fullheader/fullheader.component.html
+src/app/headers/fullheader/fullheader.component.scss
+src/app/headers/fullheader/fullheader.component.spec.ts
+src/app/headers/fullheader/fullheader.component.ts
+src/app/model/refresh.token.ts
+src/app/model/signin.ts
+src/app/user/signin/signin.component.html
+src/app/user/signin/signin.component.scss
+src/app/user/signin/signin.component.spec.ts
+src/app/user/signin/signin.component.ts
+src/app/user/token/accessTokenService.ts
+src/app/user/token/refreshTokenService.ts
+src/app/user/token/tokenService.ts
+src/app/user/tokenRequestor.ts
+
+=== Responder authentication source files ===
+src/main/java/com/rsmaxwell/diaries/responder/handlers/RefreshToken.java
+src/main/java/com/rsmaxwell/diaries/responder/handlers/Signin.java
+src/main/java/com/rsmaxwell/diaries/responder/response/RefreshTokenReply.java
+src/main/java/com/rsmaxwell/diaries/responder/response/SigninReply.java
+src/main/java/com/rsmaxwell/diaries/responder/utilities/Authorization.java
+src/test/java/com/rsmaxwell/diaries/responder/config/ImageAuthoringConfigTest.java
+src/test/java/com/rsmaxwell/diaries/responder/handlers/AuthenticationHandlerTest.java
+src/test/java/com/rsmaxwell/diaries/responder/utilities/AuthorizationTest.java

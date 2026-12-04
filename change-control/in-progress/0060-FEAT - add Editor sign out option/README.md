@@ -39,6 +39,11 @@ During 0056 local published-smoke browser acceptance, the user needed to sign ou
 ## In scope
 Editor UI, authentication/session lifecycle, refresh handling, navigation, active edit/lock cleanup and focused regression tests; Responder changes only if genuinely necessary for secure sign-out and specifically reviewed.
 
+### Small Reader navigation correction (added 2026-12-04)
+The user reported two identical clickable **Calendar** labels at the top right of the Reader. The 2026-12-04 17:47 source bundle confirms that `diaries-reader/src/main/resources/templates/layouts/base.peb` renders both `yearsUrl` and `diariesUrl` as **Calendar**. The current `WebServer.commonModel()` sets both URLs to the Reader root. Remove only the redundant second link, keeping the calendar-year navigation, **About**, and **Edit diaries**.
+
+This is an explicitly agreed, narrowly scoped Reader presentation correction within 0060. Keep the Reader submodule change separate from Editor and parent change-control commits. Do not change Reader routes, calendar semantics or legacy URL compatibility.
+
 ## Out of scope
 Edge password-manager behaviour; user registration; redesign of sign-in; Reader sign-out; 0056–0058 identity renames; wholesale authentication replacement.
 
@@ -50,6 +55,7 @@ Edge password-manager behaviour; user registration; redesign of sign-in; Reader 
 - [ ] Protected routes require fresh authentication; a new sign-in works with appropriate navigation.
 - [ ] Two-tab and duplicated-tab/session scenarios do not leak locks or unexpectedly sign out unrelated sessions.
 - [ ] Local browser acceptance checks pass under `local-published-smoke`, using the existing Windows wrapper scripts.
+- [ ] Reader primary navigation contains exactly one **Calendar** link to the calendar-year index on the Reader home/year/month pages; **About** and **Edit diaries** remain functional.
 - [ ] Git revisions, tests, production state (if deployed), rollback and browser evidence are filed within this feature directory.
 - [ ] User explicitly accepts the feature before formal closure.
 
