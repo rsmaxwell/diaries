@@ -4,7 +4,7 @@
 Feature (new user-visible capability, not a proven regression)
 
 ## Status
-In progress — **queued/planning only; implementation not started**.
+In progress — Step 1 OPEN (commenced 2026-12-04); implementation not started.
 
 ## Priority
 Medium. Implement after **0056-FEAT is formally closed**; coordinate with 0057/0058 naming work, but do not couple sign-out to deployment/repository renames.
@@ -18,14 +18,14 @@ Add an obvious **Sign out** action to the Diaries Editor, accessible from its no
 ## Motivation
 During 0056 local published-smoke browser acceptance, the user needed to sign out to exercise password saving and discovered that the Editor has no readily accessible sign-out action. Having to close the tab or manipulate browser storage is unsuitable.
 
-## Source observations (uploaded 2026-11-30 09:44 bundle; re-verify at implementation)
-- `diaries-client/src/app/user/signin/signin.component.ts` sets access and refresh tokens, user/session identity and starts the periodic `TokenRequestor` refresh on sign-in.
-- `diaries-client/src/app/user/token/tokenService.ts` stores tokens in `sessionStorage` and exposes `clearToken()`.
-- `diaries-client/src/app/user/token/accessTokenService.ts` restores identity/session metadata and coordinates duplicated-tab lock-session handling.
-- `diaries-client/src/app/user/tokenRequestor.ts` provides `stop()` for periodic refresh.
-- `diaries-client/src/app/auth.guard.ts` redirects an unauthenticated user to `/signin`.
-- `diaries-client/src/app/headers/fullheader/fullheader.component.html` has a currently nonfunctional-looking menu button; UI entry point should be agreed in Step 1, not presumed.
-- `diaries-client/src/app/fragment/fragment-lock.service.ts` supports unlock RPCs; active fragment editing must be handled before authentication is cleared.
+## Historical source observations (2026-11-30 bundle; paths updated to current repository name; re-verify during Step 1)
+- `diaries-editor/src/app/user/signin/signin.component.ts` sets access and refresh tokens, user/session identity and starts the periodic `TokenRequestor` refresh on sign-in.
+- `diaries-editor/src/app/user/token/tokenService.ts` stores tokens in `sessionStorage` and exposes `clearToken()`.
+- `diaries-editor/src/app/user/token/accessTokenService.ts` restores identity/session metadata and coordinates duplicated-tab lock-session handling.
+- `diaries-editor/src/app/user/tokenRequestor.ts` provides `stop()` for periodic refresh.
+- `diaries-editor/src/app/auth.guard.ts` redirects an unauthenticated user to `/signin`.
+- `diaries-editor/src/app/headers/fullheader/fullheader.component.html` has a currently nonfunctional-looking menu button; UI entry point should be agreed in Step 1, not presumed.
+- `diaries-editor/src/app/fragment/fragment-lock.service.ts` supports unlock RPCs; active fragment editing must be handled before authentication is cleared.
 
 ## Intended behaviour
 - Visible, keyboard-accessible **Sign out** command in the authenticated Editor (prefer the established application menu/header if suitable).

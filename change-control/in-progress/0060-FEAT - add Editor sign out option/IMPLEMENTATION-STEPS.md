@@ -1,6 +1,6 @@
 # 0060-FEAT — Implementation steps
 
-**Status:** Queued — no steps CLOSED. Begin after 0056 formal closure, to avoid mixing auth changes with the active deployment rename.
+**Status:** In progress — Step 1 OPEN (2026-12-04); Steps 2 and 3 pending.
 
 ## Step 1 — Current baseline and sign-out contract — OPEN
 - Verify 0056 closure and check Windows parent checkout/`.gitmodules`/submodule commits/status; compare with current uploaded sources and any mango checkout before running repository tools.
