@@ -6,7 +6,7 @@ Feature
 
 ## Status
 
-In progress — **queued/planning only; implementation not started**. **Do not implement until 0055, 0056, 0057 and 0058 are all formally CLOSED.**
+In progress — Step 1 closed on 2026-12-03; Step 2 implementation prepared, verification pending.
 
 ## Priority
 

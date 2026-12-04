@@ -1,8 +1,8 @@
 # 0059-FEAT — Implementation steps
 
-**Status:** Queued — planning only. No steps CLOSED. **Blocked until 0055–0058 are formally CLOSED.**
+**Status:** Step 1 CLOSED (2026-12-03, user approved); Step 2 OPEN; Step 3 pending.
 
-## Step 1 — Prerequisite gate, current baseline and design — OPEN (BLOCKED)
+## Step 1 — Prerequisite gate, current baseline and design — CLOSED (2026-12-03)
 
 - Verify formal closure of 0055, 0056, 0057 and 0058; record the relevant closure commits.
 - Check the Windows Diaries parent checkout, `.gitmodules`, `git submodule status`, independent submodule revisions and uncommitted changes; inspect current Reader and Editor source after naming features.
@@ -11,7 +11,7 @@
 
 **Gate:** Dependency closure verified, current baseline recorded and Editor-specific interaction contract agreed.
 
-## Step 2 — Coherent Editor implementation — OPEN (BLOCKED)
+## Step 2 — Coherent Editor implementation — OPEN (verification pending)
 
 - Replace Editor highlight/focus toggle with Show all/Show current and implement the Reader-equivalent display of other marquees.
 - Keep visibility mode independent from current selection, navigation, drag/resize, edit locks and MQTT/RPC operations; avoid unnecessary Reader/Responder changes.
@@ -19,7 +19,7 @@
 
 **Gate:** Complete, reviewable functional increment and relevant unit/build tests passing.
 
-## Step 3 — Consolidated regression, deployment and acceptance — OPEN (BLOCKED)
+## Step 3 — Consolidated regression, deployment and acceptance — OPEN (pending Step 2)
 
 - Run consolidated Editor regression/integration/browser checks and Reader visual/interaction comparison, including zoom/pan, marquee editing/locking and navigation.
 - Verify local published-smoke with current named images and services; deploy through the established Playbooks process if authorised.

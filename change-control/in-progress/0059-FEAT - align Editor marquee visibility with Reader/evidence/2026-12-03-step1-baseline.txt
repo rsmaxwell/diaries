@@ -1,0 +1,71 @@
+
+Richard@RICHARD-PC /cygdrive/c/Users/Richard/git/github.com/rsmaxwell/diaries-application/diaries
+$ cd /cygdrive/c/Users/Richard/git/github.com/rsmaxwell/diaries-application/diaries || exit 1
+
+bash 'change-control/in-progress/0059-FEAT - align Editor marquee visibility with Reader/tools/0059-step1-baseline.sh'
+=== 0059 Step 1 baseline (Windows Cygwin) ===
+Working directory: /cygdrive/c/Users/Richard/git/github.com/rsmaxwell/diaries-application/diaries
+Bash: 5.2.21(1)-release
+
+=== Parent checkout / revision ===
+## main...origin/main
+?? "change-control/in-progress/0059-FEAT - align Editor marquee visibility with Reader/reports/2026-12-03-step1-source-review.md"
+?? "change-control/in-progress/0059-FEAT - align Editor marquee visibility with Reader/tools/"
+88cf3eb06937547cb08eb715dfcd31266cc3c8bb
+2026-12-03T21:44:46+00:00 88cf3eb Move 0059-FEAT into in-progress
+
+=== .gitmodules ===
+
+[submodule "diaries-responder"]
+        path = diaries-responder
+        url = ../diaries-responder.git
+
+[submodule "diaries-editor"]
+        path = diaries-editor
+        url = ../diaries-editor.git
+
+[submodule "diaries-reader"]
+        path = diaries-reader
+        url = ../diaries-reader.git
+
+=== Pinned / checked out submodule revisions ===
+ d9046b902f4d92d15cd4ac12bcc5ffedef1d3aa8 diaries-editor (heads/main)
+ 42c865b3354088ef0e4074020cfe9eac8aeb939b diaries-reader (heads/main)
+ 0a1b6d7ff1a43a7ea3d396bc72e421b576fa52ab diaries-responder (heads/main)
+
+=== Independent submodule HEADs and working tree status ===
+
+--- diaries-editor ---
+## main...origin/main
+d9046b902f4d92d15cd4ac12bcc5ffedef1d3aa8
+2026-12-02T14:08:18+00:00 d9046b9 0058-FEAT: Retire legacy Editor identities and prevent stale runtime configuration
+
+--- diaries-reader ---
+## main...origin/main
+42c865b3354088ef0e4074020cfe9eac8aeb939b
+2026-12-03T20:31:36+00:00 42c865b 0064-DEF - require retained manifest for Reader projection readiness
+
+--- diaries-responder ---
+## main...origin/main
+0a1b6d7ff1a43a7ea3d396bc72e421b576fa52ab
+2026-12-03T20:28:27+00:00 0a1b6d7 0064-DEF - publish and maintain retained Reader projection manifest
+
+=== Prerequisite formal closure folders ===
+change-control/complete/0055-FEAT - migrate Editor and Reader public URLs
+change-control/complete/0056-FEAT - rename Editor and Reader deployment identities
+change-control/complete/0057-FEAT - rename Editor and Reader source repositories
+change-control/complete/0058-FEAT - retire legacy Editor and Reader identities
+
+=== Prerequisite closure commit candidates (parent history) ===
+338fdbe 2026-11-29T20:58:54+00:00 0055-FEAT Formally close Editor and Reader URL migration
+db63969 2026-11-30T12:00:44+00:00 0056-FEAT: formally close feature
+8290f70 2026-12-01T09:20:13+00:00 0057-FEAT: formally close completed repository renaming
+cb8f625 2026-12-02T19:10:01+00:00 0058-FEAT: Formally close legacy Editor and Reader identity retirement
+
+=== Current feature record ===
+change-control/in-progress/0059-FEAT - align Editor marquee visibility with Reader
+
+=== End of read-only baseline ===
+
+Richard@RICHARD-PC /cygdrive/c/Users/Richard/git/github.com/rsmaxwell/diaries-application/diaries
+$
