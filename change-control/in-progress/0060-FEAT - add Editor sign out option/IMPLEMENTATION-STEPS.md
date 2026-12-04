@@ -1,6 +1,6 @@
 # 0060-FEAT — Implementation steps
 
-**Status:** In progress — Step 1 OPEN (2026-12-04); Steps 2 and 3 pending.
+**Status:** In progress — Steps 1 and 2 COMPLETE (2026-12-04); Step 3 IN PROGRESS.
 
 ## Step 1 — Current baseline and sign-out contract — COMPLETE
 - Verify 0056 closure and check Windows parent checkout/`.gitmodules`/submodule commits/status; compare with current uploaded sources and any mango checkout before running repository tools.
@@ -11,7 +11,7 @@
 
 **Gate:** Current revisions and lifecycle analysed; precise UI and session/locking contract agreed.
 
-## Step 2 — Complete implementation — IN PROGRESS
+## Step 2 — Complete implementation — COMPLETE
 - Add accessible Sign out control and centralised session teardown, including refresh cancellation/late reply protection, credentials/identity clearing, route transition and edit/lock cleanup.
 - Add focused tests for signed-in/out state, refresh races, route protection, unsaved editing, locks and independent tab behaviour.
 - Keep changes in one coherent functional increment, using existing services rather than parallel auth implementations.
@@ -19,7 +19,7 @@
 
 **Gate:** Source reviewed and unit/build tests pass, including race and editing edge cases.
 
-## Step 3 — Consolidated regression and acceptance — OPEN
+## Step 3 — Consolidated regression and acceptance — IN PROGRESS
 - Use existing Windows `local-docker-build` and/or `local-published-smoke` wrappers to validate Compose and integrated functionality; do not bypass required environment files.
 - Browser test from authenticated Editor with and without an active edit: sign out; confirm credentials removed, sign-in displayed, protected route blocked, subsequent sign-in succeeds and another independent tab/session behaves correctly.
 - Reader browser test at home, year, and month views: exactly one top-right **Calendar** link, linking to the year index, and no change to **About**, **Edit diaries** or historic calendar navigation.
