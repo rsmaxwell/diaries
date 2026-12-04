@@ -6,7 +6,7 @@ Feature
 
 ## Status
 
-In progress — Step 1 closed on 2026-12-03; Step 2 implementation prepared, verification pending.
+CLOSED — 2026-12-04 (formal closure approved by user).
 
 ## Priority
 
@@ -55,15 +55,32 @@ The uploaded 2026-11-29 source bundle shows the Reader's `month-reader.peb` with
 
 ## Acceptance criteria
 
-- [ ] All 0055–0058 feature directories are formally CLOSED before implementation begins.
-- [ ] Editor control uses **Show all / Show current** with the intended state, accessible name and consistent Reader semantics.
-- [ ] Other marquees on the same page appear with the agreed subdued treatment in **Show all** and are handled correctly in **Show current**; selected marquee remains clear.
-- [ ] Switching the display mode does not select, deselect, edit or lock a marquee, navigate, or issue unwanted RPCs.
-- [ ] Selecting another marquee and editing the current one still work; drag/resize, locks, zoom/pan and state refresh regressions pass.
-- [ ] Zero/one/many marquee cases and no-selected-marquee cases are covered; no stale overlays on page changes.
-- [ ] Relevant Angular unit/build and consolidated integration/browser checks pass, including Reader consistency and unchanged production routes.
-- [ ] Source revisions, test results, deployment state, rollback references and user acceptance are retained under this feature.
+- [x] All 0055–0058 feature directories are formally CLOSED before implementation begins.
+- [x] Editor control uses **Show all / Show current** with the intended state, accessible name and consistent Reader semantics.
+- [x] Other marquees on the same page appear with the agreed subdued treatment in **Show all** and are handled correctly in **Show current**; selected marquee remains clear.
+- [x] Switching the display mode does not select, deselect, edit or lock a marquee, navigate, or issue unwanted RPCs.
+- [x] Selecting another marquee and editing the current one still work; drag/resize, locks, zoom/pan and state refresh regressions pass.
+- [x] Zero/one/many marquee cases and no-selected-marquee cases are covered; no stale overlays on page changes.
+- [x] Relevant Angular unit/build and consolidated integration/browser checks pass, including Reader consistency and unchanged production routes.
+- [x] Source revisions, test results, deployment state, rollback references and user acceptance are retained under this feature.
 
 ## Verification and evidence
 
 Maintain implementation notes in `reports/`, logs and receipts in `evidence/`, one-off tools in `tools/` and tests in `tests/` as needed. Use the current source and selected revision at implementation time. Mark steps CLOSED only on accepted evidence; move to `change-control/complete/` only after explicit formal closure approval. Run any closure tooling from outside the moved directory and close Windows Explorer windows holding it.
+
+## Formal closure
+
+- Closure date: 2026-12-04.
+- Formal closure explicitly approved by the user.
+- All implementation and acceptance activities completed.
+- Supplementary Reader no-selection correction implemented
+  and accepted.
+- Production Editor: 0.0.9-build-92.
+- Production Reader: 0.0.9-build-28.
+- Production Responder: 0.0.9-build-93 (unchanged).
+- Production browser acceptance: 4/4 passed.
+- No outstanding acceptance failures.
+
+See [Final acceptance report](reports/2026-12-04-final-acceptance.md)
+for revisions, verification evidence, deployment details,
+rollback references and observations outside feature scope.
