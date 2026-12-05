@@ -4,7 +4,7 @@
 Defect
 
 ## Status
-In progress — Steps 1–4 complete; production deployment and agreed acceptance passed on 2026-12-05; awaiting explicit formal closure approval. Design decisions D01–D20 approved on 2026-12-05.
+Complete - formally closed on 2026-12-05.
 
 ## Priority
 Medium — recurring severe exception during temporary MQTT client shutdown; no operational failure observed in the December acceptance run.

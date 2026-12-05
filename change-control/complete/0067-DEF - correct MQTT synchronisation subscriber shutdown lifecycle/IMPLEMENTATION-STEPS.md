@@ -38,3 +38,10 @@ Prepare separate attributable commits and coordinated deployment/rollback plan. 
 **Acceptance:** Approved deployment and closure, correct repository pins and permanent evidence retained.
 
 **Outcome:** Production deployment approved and completed 2026-12-05. Responder build 95 healthy; manifest publication, temporary client cleanup (25/108 ms), permanent RPC and getVersion status 200 verified; all four production browser checks passed. Playbooks ccc4d28 published. See `reports/step-5-production-acceptance.md`. User agreed to transfer private evidence backup verification and build housekeeping to 0074 without deleting originals. Await explicit formal closure approval.
+
+## Formal closure - COMPLETE (2026-12-05)
+
+Formal closure approved by Richard on 2026-12-05.
+Production acceptance passed with Responder build 95.
+Outstanding private evidence backup verification and build housekeeping transferred to 0074.
+Original build evidence retained pending independent backup verification.
