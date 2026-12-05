@@ -7,17 +7,21 @@ After 0064 and 0066 close, move the defect into in-progress. Verify parent/submo
 
 **Outcome:** R01 reproduced the original exception; R03 passed 52/52; R04 exposed a separate startup loop; R05–R09 passed their respective functional/containment checks. D01–D10 approved 2026-12-05. See `reports/step-1-investigation.md`.
 
-## Step 2 — Regression and correction design — IN PROGRESS
+## Step 2 — Regression and correction design — COMPLETE (2026-12-05)
 Create a focused regression/harness that detects asynchronous Paho sender exceptions, incomplete termination and timeout/hang behaviour (not merely a successful main thread return). Exercise normal, large replay, connection loss, disconnect timeout and partially connected paths. Evaluate bounded graceful disconnect, safe forced fallback and compatible upstream fixes; review impact on shared MQTT consumers before changing dependencies. No log suppression or arbitrary delay as the sole remedy.
 
 Design the approved separate executor ownership and cleanup helper, including constructor/connect failure, disconnect bounds, independent cleanup of both clients, original/suppressed exceptions, interrupt preservation and fatal startup propagation. Specify actual Responder exit/shutdown-hook tests, Docker restart/recovery tests and Reader manifest versus RPC readiness tests. The 3-second executor wait allowance does not bound the preceding disconnection call. Retain Paho 1.2.5; no library fork or dependency upgrade in 0067.
 
 **Acceptance:** Red evidence or explicitly documented intermittent reproduction; narrow reviewed correction with bounded lifecycle and no readiness contract regression.
 
-## Step 3 — Implement and validate — OPEN
+**Outcome:** D11–D20 approved 2026-12-05. Detailed lifecycle design, timing allowances, readiness contract and regression matrix recorded in `reports/step-2-design.md`. Step 1 reproduction supplies red evidence; permanent implementation tests remain outstanding.
+
+## Step 3 — Implement and validate — IN PROGRESS
 Implement approved correction in the appropriate repository. Preserve replay drain/barrier and manifest publication contract, explicit failure handling and permanent MQTT client isolation. Run focused tests and repeated real-broker scenarios with measured cleanup and startup times. Verify retained state and temporary client thread/resource termination, including failure paths. Record exact run counts and failures, not just a claim that the race is gone.
 
-**Acceptance:** Regression passes and no observed shutdown exceptions/leaks within agreed matrix; bounded cleanup and no material startup degradation.
+Implement and test the approved helper and orchestration; follow the U/S/I matrix in `reports/step-2-design.md`. Actual process and deployment tests A01–A09 may span Steps 3–4; do not equate diagnostic JVM results with application acceptance.
+
+**Acceptance:** Regression passes and no observed unexpected shutdown exceptions/leaks within agreed matrix; bounded cleanup and no material startup degradation.
 
 ## Step 4 — Full regression and local acceptance — OPEN
 Run relevant full Responder and Reader suites, and MQTT RPC consumer tests if dependency changed. Use existing local Docker wrappers; verify cold startup, independent Reader and Responder restarts, manifest replacement and Reader 503-to-200 recovery, per-family counts, retained payloads and Editor RPC health. Compare with 0064/0066 evidence; record warnings, skipped tests, revisions and image identities. Use disposable fixtures for destructive testing.

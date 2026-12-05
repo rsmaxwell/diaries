@@ -4,7 +4,7 @@
 Defect
 
 ## Status
-In progress — Step 1 complete; Step 2 started on 2026-12-05. Design decisions D01–D10 approved on 2026-12-05.
+In progress — Steps 1 and 2 complete; Step 3 started on 2026-12-05. Design decisions D01–D20 approved on 2026-12-05.
 
 ## Priority
 Medium — recurring severe exception during temporary MQTT client shutdown; no operational failure observed in the December acceptance run.
@@ -45,7 +45,7 @@ See `IMPLEMENTATION-STEPS.md`.
 - [ ] Review dependency impact, separate commits, production deployment/rollback and evidence; obtain explicit closure approval.
 
 ## Validation and Git references
-Step 1 investigation and diagnostic evidence: `reports/step-1-investigation.md`. Approved design decisions and remaining integration requirements: `reports/step-1-investigation.md`. No application correction implemented or production rollout authorised.
+Step 1 investigation and diagnostic evidence: `reports/step-1-investigation.md`. Approved design decisions and remaining integration requirements: `reports/step-1-investigation.md`. Detailed correction design and regression matrix: `reports/step-2-design.md`. No application correction implemented or production rollout authorised.
 
 ## Deployment and rollback
 Use existing local wrappers and approved coordinated deployment workflow. Preserve known-good image/config versions; verify compatibility of any dependency change. Roll back if startup hangs, readiness fails, retained reconciliation diverges or RPC health fails. No schema rollback anticipated.
