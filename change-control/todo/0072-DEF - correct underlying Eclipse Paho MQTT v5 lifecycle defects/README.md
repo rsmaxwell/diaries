@@ -20,6 +20,10 @@ ClientComms across v1.2.5, master and develop at the time
 of investigation. MQTT v3 contains related lifecycle changes,
 but these are not automatically safe or applicable to v5.
 
+## Additional finding from 0067 implementation
+
+The MQTT v5 1.2.5 `MqttAsyncClient.subscribe(MqttSubscription[], Object, MqttActionListener, IMqttMessageListener, MqttProperties)` overload threw `IndexOutOfBoundsException` during Reader manifest probing (lines 1276/1205). Bytecode inspection found an unconditional `getSubscriptionIdentifiers().get(0)` before the subsequent conditional; the supplied properties had an empty identifier list. The probe switched to a client-wide callback and plain subscription. Investigate this separately within 0072, including absent/empty/valid subscription identifiers and callback delivery. No Paho dependency or ACL change is implied. See 0067 evidence index and projection run 20261205-132311-799.
+
 ## Objective
 
 Investigate and correct the underlying MQTT v5 worker lifecycle

@@ -30,6 +30,12 @@ Proposed private GitHub repository: `https://github.com/rsmaxwell/change-control
 - Verify routine change-control commits do not trigger Diaries application builds. Preserve existing application build/deployment behaviour and submodule pins.
 - Establish one authoritative working copy and remote, with an agreed cutover and rollback procedure. Remove the old tracked directory from the current Diaries tree only after successful migration verification and explicit cutover approval; leave a concise pointer to the new location if appropriate.
 
+## Additional evidence migration requirements (0067)
+
+- Explicitly inventory and migrate private untracked/Git-ignored 0067 evidence, including all 268 original files and integrity manifests. History extraction alone cannot recover these files. Verify SHA-256 after migration and fresh private clone; do not publish raw evidence through the public Diaries repository.
+- Confirm Windows backup collection and mars/off-site backup coverage of the new authoritative working copy, including ignored evidence where applicable; verify actual file content, not only production dataset manifest identity.
+- Review historical build artifacts by owning change-control item; retain valuable evidence privately, exclude credentials and generated binaries, and remove only explicitly approved artifacts after verification. Preserve unrelated runtime state.
+
 ## Dependencies and scheduling
 
 Complete 0067 before starting the migration. Keep 0074 in todo until then. Preserve 0072, 0073 and the remaining backlog. Prefer completing this migration before resuming the other backlog items. Coordinate with any work that changes source-bundle or backup scripts.
