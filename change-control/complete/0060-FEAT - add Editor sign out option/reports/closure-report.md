@@ -2,7 +2,7 @@
 
 Prepared: 2026-12-05
 
-Status: Awaiting formal closure approval.
+Status: CLOSED (2026-12-05).
 
 ## Implemented scope
 
@@ -139,3 +139,23 @@ functionally accepted, subject to explicit user approval
 of closure and the documented evidence limitations.
 
 No further implementation work is proposed within 0060.
+
+## Formal closure approval
+
+Approved: 2026-12-05
+
+The user explicitly stated:
+
+> I approve the formal closure of 0060-FEAT, including the
+> documented implementation and evidence limitations.
+
+All three implementation steps are complete.
+All functional acceptance gates have passed.
+Production deployment has been verified.
+
+The documented implementation limitations remain assigned
+to follow-on features 0069, 0070 and 0071.
+
+The documented evidence limitations have been accepted.
+
+Final disposition: COMPLETE.
