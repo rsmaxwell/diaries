@@ -1,6 +1,6 @@
 # 0060-FEAT — Implementation steps
 
-**Status:** In progress — Steps 1 and 2 COMPLETE (2026-12-04); Step 3 IN PROGRESS.
+**Status:** All three implementation steps COMPLETE (2026-12-05); awaiting formal closure approval.
 
 ## Step 1 — Current baseline and sign-out contract — COMPLETE
 - Verify 0056 closure and check Windows parent checkout/`.gitmodules`/submodule commits/status; compare with current uploaded sources and any mango checkout before running repository tools.
@@ -19,7 +19,7 @@
 
 **Gate:** Source reviewed and unit/build tests pass, including race and editing edge cases.
 
-## Step 3 — Consolidated regression and acceptance — IN PROGRESS
+## Step 3 — Consolidated regression and acceptance — COMPLETE
 - Use existing Windows `local-docker-build` and/or `local-published-smoke` wrappers to validate Compose and integrated functionality; do not bypass required environment files.
 - Browser test from authenticated Editor with and without an active edit: sign out; confirm credentials removed, sign-in displayed, protected route blocked, subsequent sign-in succeeds and another independent tab/session behaves correctly.
 - Reader browser test at home, year, and month views: exactly one top-right **Calendar** link, linking to the year index, and no change to **About**, **Edit diaries** or historic calendar navigation.
