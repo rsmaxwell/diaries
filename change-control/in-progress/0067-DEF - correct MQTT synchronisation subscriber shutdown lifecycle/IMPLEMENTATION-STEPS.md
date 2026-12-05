@@ -25,12 +25,14 @@ Implement and test the approved helper and orchestration; follow the U/S/I matri
 
 **Outcome:** Implementation-level acceptance passed: 38 focused tests, 50/50 real-broker replay cycles, 10/10 full corrected startups, adverse-condition containment and actual early fatal Responder exit. Parent d31d575 pins Responder c652c97. See `reports/step-3-implementation.md` and `reports/EVIDENCE-INDEX.md`. Full application acceptance and private evidence backup/cleanup remain outstanding.
 
-## Step 4 — Full regression and local acceptance — IN PROGRESS
+## Step 4 — Local acceptance — COMPLETE (reduced scope, 2026-12-05)
 Run relevant full Responder and Reader suites, and MQTT RPC consumer tests if dependency changed. Use existing local Docker wrappers; verify cold startup, independent Reader and Responder restarts, manifest replacement and Reader 503-to-200 recovery, per-family counts, retained payloads and Editor RPC health. Compare with 0064/0066 evidence; record warnings, skipped tests, revisions and image identities. Use disposable fixtures for destructive testing.
 
 **Acceptance:** All required local checks pass, no unexplained failures, risk and residual limitations documented.
 
-## Step 5 — Deployment and closure — OPEN
+**Outcome:** User confirmed all four local browser checks passed on 2026-12-05. The agreed reduced scope relies on Step 3 diagnostics and normal browser smoke acceptance; the additional full suites, restart and fault scenarios were not undertaken in Step 4. See `reports/step-4-local-acceptance.md`. Original broader criteria remain open where not demonstrated.
+
+## Step 5 — Deployment and closure — IN PROGRESS (preparation only)
 Prepare separate attributable commits and coordinated deployment/rollback plan. Obtain approval before production rollout; verify startup logs, reconciliation, manifest, Reader readiness and RPC health without synthetic production writes. Record final evidence and Git references; obtain explicit formal closure approval. Run closure scripts outside the directory being moved and close Explorer windows displaying it.
 
 **Acceptance:** Approved deployment and closure, correct repository pins and permanent evidence retained.

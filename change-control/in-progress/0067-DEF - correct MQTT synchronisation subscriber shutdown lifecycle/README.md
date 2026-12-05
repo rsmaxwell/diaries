@@ -4,7 +4,7 @@
 Defect
 
 ## Status
-In progress — Steps 1–3 complete; Step 4 local acceptance in progress from 2026-12-05. Design decisions D01–D20 approved on 2026-12-05.
+In progress — Steps 1–3 complete; reduced Step 4 browser acceptance passed on 2026-12-05; Step 5 deployment preparation in progress. Design decisions D01–D20 approved on 2026-12-05.
 
 ## Priority
 Medium — recurring severe exception during temporary MQTT client shutdown; no operational failure observed in the December acceptance run.
@@ -45,10 +45,10 @@ See `IMPLEMENTATION-STEPS.md`.
 - [ ] Review dependency impact, separate commits, production deployment/rollback and evidence; obtain explicit closure approval.
 
 ## Validation and Git references
-Step 1 investigation and diagnostic evidence: `reports/step-1-investigation.md`. Approved design decisions and remaining integration requirements: `reports/step-1-investigation.md`. Detailed correction design and regression matrix: `reports/step-2-design.md`. Implementation report: `reports/step-3-implementation.md`. Evidence index: `reports/EVIDENCE-INDEX.md`. Corrected Responder c652c97e7dd6f226b5bc84bba3d744e01636a1d7 pinned by parent d31d575. Production rollout not authorised.
+Step 1 investigation and diagnostic evidence: `reports/step-1-investigation.md`. Approved design decisions and remaining integration requirements: `reports/step-1-investigation.md`. Detailed correction design and regression matrix: `reports/step-2-design.md`. Implementation report: `reports/step-3-implementation.md`. Evidence index: `reports/EVIDENCE-INDEX.md`. Corrected Responder c652c97e7dd6f226b5bc84bba3d744e01636a1d7 pinned by parent d31d575. Local browser acceptance: `reports/step-4-local-acceptance.md`. Production rollout not authorised.
 
 ## Deployment and rollback
 Use existing local wrappers and approved coordinated deployment workflow. Preserve known-good image/config versions; verify compatibility of any dependency change. Roll back if startup hangs, readiness fails, retained reconciliation diverges or RPC health fails. No schema rollback anticipated.
 
 ## Completion summary
-Implementation-level acceptance passed on 2026-12-05. Full local acceptance, production deployment, independent private evidence backup verification and formal closure remain pending.
+Implementation-level acceptance and reduced local browser acceptance (4/4) passed on 2026-12-05. Extended regression and restart/fault scenarios were not repeated; see `reports/step-4-local-acceptance.md` for the scope decision and residual risks. Production deployment approval, independent private evidence backup verification and formal closure remain pending.
