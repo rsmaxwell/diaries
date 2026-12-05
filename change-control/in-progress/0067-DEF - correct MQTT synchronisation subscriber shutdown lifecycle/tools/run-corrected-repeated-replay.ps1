@@ -58,4 +58,4 @@ $cleanup | Group-Object { $_.Client -replace '^projection-(sub|pub|manifest)-.*$
     $stats=$_.Group.CleanupMs | Measure-Object -Minimum -Maximum -Average
     [pscustomobject]@{ ClientType=$_.Name; Count=$_.Count; MinMs=$stats.Minimum; MeanMs=[math]::Round($stats.Average,2); MaxMs=$stats.Maximum; Over250ms=@($_.Group | Where-Object CleanupMs -gt 250).Count }
 } | Format-Table -AutoSize
-Write-Host 'Repeated replay verification PASS (50/50)' 
+Write-Host 'Repeated replay verification PASS (50/50)'
