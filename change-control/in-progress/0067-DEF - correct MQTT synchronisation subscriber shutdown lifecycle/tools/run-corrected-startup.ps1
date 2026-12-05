@@ -1,6 +1,7 @@
 param([ValidateRange(1,100)][int]$Runs=1,
       [ValidateRange(1,999)][int]$FirstRun=1,
-      [ValidateRange(30,600)][int]$StartupTimeoutSeconds=120)
+      [ValidateRange(30,600)][int]$StartupTimeoutSeconds=120,
+      [ValidatePattern('^[0-9a-fA-F]{7,40}$')][string]$ExpectedParentRevision='dabe7ea')
 $ErrorActionPreference='Stop'
 $root=(Resolve-Path (Join-Path $PSScriptRoot '..\..\..\..')).Path
 Set-Location -LiteralPath $root -ErrorAction Stop
@@ -40,7 +41,10 @@ function Millis($Text,$Start,$End) {
     if ($d -lt 0) { $d+=86400000 }
     return $d
 }
-if ((GitText @('rev-parse','HEAD')) -notlike '19c80ab*') { throw 'Unexpected parent revision' }
+# Resolve the explicitly approved parent checkpoint, rather than accepting arbitrary descendants.
+$expectedParent=GitText @('rev-parse','--verify',($ExpectedParentRevision+'^{commit}'))
+$actualParent=GitText @('rev-parse','HEAD')
+if ($actualParent -ne $expectedParent) { throw "Unexpected parent revision: expected $expectedParent; actual $actualParent" }
 if ((GitText @('branch','--show-current')) -ne 'main' -or (GitText @('-C','diaries-responder','branch','--show-current')) -ne 'main') { throw 'Unexpected branch' }
 $revision=GitText @('-C','diaries-responder','rev-parse','HEAD')
 if ($revision -ne 'c652c97e7dd6f226b5bc84bba3d744e01636a1d7') { throw 'Not the agreed corrected Responder checkpoint.' }
