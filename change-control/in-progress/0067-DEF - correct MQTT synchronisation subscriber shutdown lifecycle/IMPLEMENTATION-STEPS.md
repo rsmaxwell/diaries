@@ -1,12 +1,16 @@
 # Implementation steps
 
-## Step 1 — Baseline and independent reproduction — IN PROGRESS
-After 0064 and 0066 close, move the defect into in-progress. Verify parent/submodule revisions, pins, branch and status; preserve local work. Review historical commit 50ae8b4 and original rationale, Paho 1.2.5 source and dependency resolution. Inspect disconnectForcibly, close, sender stop and ClientState resource disposal. Use disposable broker and synthetic retained fixtures, including production-sized trees and repeated startup/restart cycles. Capture logs, thread/resource state and timings; agree a bounded cleanup budget and reproduction matrix. Verify historical and current symptoms are equivalent rather than assuming identical causes.
+## Step 1 — Baseline and independent reproduction — COMPLETE (2026-12-05)
+After 0064 and 0066 close, move the defect into in-progress. Verify parent/submodule revisions, pins, branch and status; preserve local work. Review historical commit 50ae8b4 and original rationale, Paho 1.2.5 source and dependency resolution. Inspect disconnectForcibly, close, sender stop and ClientState resource disposal. Use existing local development broker for read-only production-sized replay and disposable JVM probes; reserve isolated synthetic fixtures for destructive tests. Capture logs, thread/resource state and timings; agree a bounded cleanup budget and reproduction matrix. Verify historical and current symptoms are equivalent rather than assuming identical causes.
 
 **Acceptance:** Documented baseline, evidence-supported causal hypothesis and agreed regression plan; distinguish intermittent reproduction from deterministic failure.
 
-## Step 2 — Regression and correction design — OPEN
+**Outcome:** R01 reproduced the original exception; R03 passed 52/52; R04 exposed a separate startup loop; R05–R09 passed their respective functional/containment checks. D01–D10 approved 2026-12-05. See `reports/step-1-investigation.md`.
+
+## Step 2 — Regression and correction design — IN PROGRESS
 Create a focused regression/harness that detects asynchronous Paho sender exceptions, incomplete termination and timeout/hang behaviour (not merely a successful main thread return). Exercise normal, large replay, connection loss, disconnect timeout and partially connected paths. Evaluate bounded graceful disconnect, safe forced fallback and compatible upstream fixes; review impact on shared MQTT consumers before changing dependencies. No log suppression or arbitrary delay as the sole remedy.
+
+Design the approved separate executor ownership and cleanup helper, including constructor/connect failure, disconnect bounds, independent cleanup of both clients, original/suppressed exceptions, interrupt preservation and fatal startup propagation. Specify actual Responder exit/shutdown-hook tests, Docker restart/recovery tests and Reader manifest versus RPC readiness tests. The 3-second executor wait allowance does not bound the preceding disconnection call. Retain Paho 1.2.5; no library fork or dependency upgrade in 0067.
 
 **Acceptance:** Red evidence or explicitly documented intermittent reproduction; narrow reviewed correction with bounded lifecycle and no readiness contract regression.
 

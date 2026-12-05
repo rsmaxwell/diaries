@@ -1,0 +1,5 @@
+# 0067 baseline harness
+
+Windows PowerShell 5.1; run from repository root. Stop manual Responder first; keep development DB/MQTT healthy. Uses the existing run-responder.bat each iteration and checks the effective local configuration first. No synthetic topic changes. Baseline expects 10661 topics and original Responder commit 0a1b6d7. Logs are stored under build/development-infrastructure (not feature directory); review before sharing because logs can contain diary content.
+
+Run one trial with -Runs 1 -FirstRun 3, then seven further runs with -Runs 7 -FirstRun 4. Each run forcibly terminates only its own launcher process tree after startup and observation; this is not testing graceful application exit. Do not interrupt the harness unless necessary; check for a leftover Responder before restarting. A failed readiness/diagnostic/cleanup check stops the sequence; observed exceptions are recorded even if startup succeeded. Thread dump is sampled, not proof of exact termination time. Script has not been executed on Windows by its author.

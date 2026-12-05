@@ -4,7 +4,7 @@
 Defect
 
 ## Status
-In progress — Step 1 started on 2026-12-05.
+In progress — Step 1 complete; Step 2 started on 2026-12-05. Design decisions D01–D10 approved on 2026-12-05.
 
 ## Priority
 Medium — recurring severe exception during temporary MQTT client shutdown; no operational failure observed in the December acceptance run.
@@ -31,13 +31,13 @@ Temporary snapshot subscriber resources and threads are released safely after re
 - No schema migration, UI changes, broad framework upgrade or unrelated infrastructure/pipeline changes anticipated. Coordinate with deferred 0065 only if actual dependencies warrant it.
 
 ## Reproduction
-Use an isolated checkout or disposable integration harness with real Mosquitto, synthetic retained trees and bounded repeated runs, including production-sized replay (at least the observed 10,669 retained application topics or representative equivalent). Capture full Paho stack traces, client identifiers, thread termination, readiness timings and retained state. Compare pre-0064 baseline and accepted post-0064 implementation as useful. Do not restart production solely to reproduce. Record reproduction frequency and distinguish absence of a race in finite runs from proof of correction.
+Step 1 used the existing local development broker with read-only replay of 10,661 retained application topics, non-retained drain markers and disposable diagnostic JVMs. Reserve synthetic fixtures and isolated infrastructure for destructive tests. Capture full Paho stack traces, client identifiers, thread termination, readiness timings and retained state. Compare pre-0064 baseline and accepted post-0064 implementation as useful. Do not restart production solely to reproduce. Record reproduction frequency and distinguish absence of a race in finite runs from proof of correction.
 
 ## Implementation steps
 See `IMPLEMENTATION-STEPS.md`.
 
 ## Acceptance criteria
-- [ ] Confirm causal lifecycle mechanism or document remaining uncertainty with a reproducible failing regression and evidence-based correction.
+- [x] Confirm causal lifecycle mechanism or document remaining uncertainty with a reproducible failing regression and evidence-based correction.
 - [ ] No observed pendingFlows exception or other shutdown failure across a documented repeated real-broker test matrix; verify temporary client threads/resources are released.
 - [ ] Bounded cleanup under normal and adverse conditions, without reintroducing large-tree startup hangs; agree timing budget from measured baseline before implementing.
 - [ ] Retained reconciliation, canonical payloads and membership, manifest invalidation/publication ordering, Reader readiness and permanent RPC health remain correct.
@@ -45,7 +45,7 @@ See `IMPLEMENTATION-STEPS.md`.
 - [ ] Review dependency impact, separate commits, production deployment/rollback and evidence; obtain explicit closure approval.
 
 ## Validation and Git references
-Historical evidence only; no fix implemented, no new test execution or production changes authorised by this record.
+Step 1 investigation and diagnostic evidence: `reports/step-1-investigation.md`. Approved design decisions and remaining integration requirements: `reports/step-1-investigation.md`. No application correction implemented or production rollout authorised.
 
 ## Deployment and rollback
 Use existing local wrappers and approved coordinated deployment workflow. Preserve known-good image/config versions; verify compatibility of any dependency change. Roll back if startup hangs, readiness fails, retained reconciliation diverges or RPC health fails. No schema rollback anticipated.
