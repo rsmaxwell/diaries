@@ -14,16 +14,18 @@ Design the approved separate executor ownership and cleanup helper, including co
 
 **Acceptance:** Red evidence or explicitly documented intermittent reproduction; narrow reviewed correction with bounded lifecycle and no readiness contract regression.
 
-**Outcome:** D11–D20 approved 2026-12-05. Detailed lifecycle design, timing allowances, readiness contract and regression matrix recorded in `reports/step-2-design.md`. Step 1 reproduction supplies red evidence; permanent implementation tests remain outstanding.
+**Outcome:** D11–D20 approved 2026-12-05. Detailed lifecycle design, timing allowances, readiness contract and regression matrix recorded in `reports/step-2-design.md`. Step 1 reproduction supplies red evidence; permanent implementation tests were subsequently implemented and validated in Step 3.
 
-## Step 3 — Implement and validate — IN PROGRESS
+## Step 3 — Implement and validate — COMPLETE (2026-12-05)
 Implement approved correction in the appropriate repository. Preserve replay drain/barrier and manifest publication contract, explicit failure handling and permanent MQTT client isolation. Run focused tests and repeated real-broker scenarios with measured cleanup and startup times. Verify retained state and temporary client thread/resource termination, including failure paths. Record exact run counts and failures, not just a claim that the race is gone.
 
 Implement and test the approved helper and orchestration; follow the U/S/I matrix in `reports/step-2-design.md`. Actual process and deployment tests A01–A09 may span Steps 3–4; do not equate diagnostic JVM results with application acceptance.
 
 **Acceptance:** Regression passes and no observed unexpected shutdown exceptions/leaks within agreed matrix; bounded cleanup and no material startup degradation.
 
-## Step 4 — Full regression and local acceptance — OPEN
+**Outcome:** Implementation-level acceptance passed: 38 focused tests, 50/50 real-broker replay cycles, 10/10 full corrected startups, adverse-condition containment and actual early fatal Responder exit. Parent d31d575 pins Responder c652c97. See `reports/step-3-implementation.md` and `reports/EVIDENCE-INDEX.md`. Full application acceptance and private evidence backup/cleanup remain outstanding.
+
+## Step 4 — Full regression and local acceptance — IN PROGRESS
 Run relevant full Responder and Reader suites, and MQTT RPC consumer tests if dependency changed. Use existing local Docker wrappers; verify cold startup, independent Reader and Responder restarts, manifest replacement and Reader 503-to-200 recovery, per-family counts, retained payloads and Editor RPC health. Compare with 0064/0066 evidence; record warnings, skipped tests, revisions and image identities. Use disposable fixtures for destructive testing.
 
 **Acceptance:** All required local checks pass, no unexplained failures, risk and residual limitations documented.

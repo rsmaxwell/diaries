@@ -4,7 +4,7 @@
 Defect
 
 ## Status
-In progress — Steps 1 and 2 complete; Step 3 started on 2026-12-05. Design decisions D01–D20 approved on 2026-12-05.
+In progress — Steps 1–3 complete; Step 4 local acceptance in progress from 2026-12-05. Design decisions D01–D20 approved on 2026-12-05.
 
 ## Priority
 Medium — recurring severe exception during temporary MQTT client shutdown; no operational failure observed in the December acceptance run.
@@ -38,17 +38,17 @@ See `IMPLEMENTATION-STEPS.md`.
 
 ## Acceptance criteria
 - [x] Confirm causal lifecycle mechanism or document remaining uncertainty with a reproducible failing regression and evidence-based correction.
-- [ ] No observed pendingFlows exception or other shutdown failure across a documented repeated real-broker test matrix; verify temporary client threads/resources are released.
-- [ ] Bounded cleanup under normal and adverse conditions, without reintroducing large-tree startup hangs; agree timing budget from measured baseline before implementing.
+- [x] No observed pendingFlows exception or other shutdown failure across a documented repeated real-broker test matrix; verify temporary client threads/resources are released.
+- [x] Bounded cleanup under normal and adverse conditions, without reintroducing large-tree startup hangs; agree timing budget from measured baseline before implementing.
 - [ ] Retained reconciliation, canonical payloads and membership, manifest invalidation/publication ordering, Reader readiness and permanent RPC health remain correct.
 - [ ] Focused and full relevant regression suites pass; skipped cases explicitly dispositioned; independent Reader/Responder restart and local Docker acceptance pass.
 - [ ] Review dependency impact, separate commits, production deployment/rollback and evidence; obtain explicit closure approval.
 
 ## Validation and Git references
-Step 1 investigation and diagnostic evidence: `reports/step-1-investigation.md`. Approved design decisions and remaining integration requirements: `reports/step-1-investigation.md`. Detailed correction design and regression matrix: `reports/step-2-design.md`. No application correction implemented or production rollout authorised.
+Step 1 investigation and diagnostic evidence: `reports/step-1-investigation.md`. Approved design decisions and remaining integration requirements: `reports/step-1-investigation.md`. Detailed correction design and regression matrix: `reports/step-2-design.md`. Implementation report: `reports/step-3-implementation.md`. Evidence index: `reports/EVIDENCE-INDEX.md`. Corrected Responder c652c97e7dd6f226b5bc84bba3d744e01636a1d7 pinned by parent d31d575. Production rollout not authorised.
 
 ## Deployment and rollback
 Use existing local wrappers and approved coordinated deployment workflow. Preserve known-good image/config versions; verify compatibility of any dependency change. Roll back if startup hangs, readiness fails, retained reconciliation diverges or RPC health fails. No schema rollback anticipated.
 
 ## Completion summary
-Pending.
+Implementation-level acceptance passed on 2026-12-05. Full local acceptance, production deployment, independent private evidence backup verification and formal closure remain pending.
