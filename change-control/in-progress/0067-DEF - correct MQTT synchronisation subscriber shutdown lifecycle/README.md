@@ -4,7 +4,7 @@
 Defect
 
 ## Status
-Todo — deferred until 0064 and 0066 are closed.
+In progress — Step 1 started on 2026-12-05.
 
 ## Priority
 Medium — recurring severe exception during temporary MQTT client shutdown; no operational failure observed in the December acceptance run.

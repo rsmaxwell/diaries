@@ -1,6 +1,6 @@
 # Implementation steps
 
-## Step 1 — Baseline and independent reproduction — OPEN
+## Step 1 — Baseline and independent reproduction — IN PROGRESS
 After 0064 and 0066 close, move the defect into in-progress. Verify parent/submodule revisions, pins, branch and status; preserve local work. Review historical commit 50ae8b4 and original rationale, Paho 1.2.5 source and dependency resolution. Inspect disconnectForcibly, close, sender stop and ClientState resource disposal. Use disposable broker and synthetic retained fixtures, including production-sized trees and repeated startup/restart cycles. Capture logs, thread/resource state and timings; agree a bounded cleanup budget and reproduction matrix. Verify historical and current symptoms are equivalent rather than assuming identical causes.
 
 **Acceptance:** Documented baseline, evidence-supported causal hypothesis and agreed regression plan; distinguish intermittent reproduction from deterministic failure.
