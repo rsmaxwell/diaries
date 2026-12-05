@@ -32,7 +32,9 @@ Run relevant full Responder and Reader suites, and MQTT RPC consumer tests if de
 
 **Outcome:** User confirmed all four local browser checks passed on 2026-12-05. The agreed reduced scope relies on Step 3 diagnostics and normal browser smoke acceptance; the additional full suites, restart and fault scenarios were not undertaken in Step 4. See `reports/step-4-local-acceptance.md`. Original broader criteria remain open where not demonstrated.
 
-## Step 5 — Deployment and closure — IN PROGRESS (preparation only)
+## Step 5 — Deployment and closure — IN PROGRESS (deployment and acceptance complete; closure approval pending)
 Prepare separate attributable commits and coordinated deployment/rollback plan. Obtain approval before production rollout; verify startup logs, reconciliation, manifest, Reader readiness and RPC health without synthetic production writes. Record final evidence and Git references; obtain explicit formal closure approval. Run closure scripts outside the directory being moved and close Explorer windows displaying it.
 
 **Acceptance:** Approved deployment and closure, correct repository pins and permanent evidence retained.
+
+**Outcome:** Production deployment approved and completed 2026-12-05. Responder build 95 healthy; manifest publication, temporary client cleanup (25/108 ms), permanent RPC and getVersion status 200 verified; all four production browser checks passed. Playbooks ccc4d28 published. See `reports/step-5-production-acceptance.md`. User agreed to transfer private evidence backup verification and build housekeeping to 0074 without deleting originals. Await explicit formal closure approval.

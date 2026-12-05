@@ -36,6 +36,10 @@ Proposed private GitHub repository: `https://github.com/rsmaxwell/change-control
 - Confirm Windows backup collection and mars/off-site backup coverage of the new authoritative working copy, including ignored evidence where applicable; verify actual file content, not only production dataset manifest identity.
 - Review historical build artifacts by owning change-control item; retain valuable evidence privately, exclude credentials and generated binaries, and remove only explicitly approved artifacts after verification. Preserve unrelated runtime state.
 
+## Explicit 0067 closure handover (2026-12-05)
+
+User agreed to transfer independent backup verification of the 268 original evidence files, removal of redundant 0067 build artifacts after verification, private evidence migration and historical build review to 0074. Manual mars snapshot `20261205-195630Z` is COMPLETE, but Windows evidence content and off-site replication remain unverified. Preserve the original build artifacts and ignored evidence through closure; verify SHA-256 against actual independent local/off-site copies and obtain explicit approval before removing originals. See 0067 `reports/step-5-production-acceptance.md` (in the completed record after closure).
+
 ## Dependencies and scheduling
 
 Complete 0067 before starting the migration. Keep 0074 in todo until then. Preserve 0072, 0073 and the remaining backlog. Prefer completing this migration before resuming the other backlog items. Coordinate with any work that changes source-bundle or backup scripts.
