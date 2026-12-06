@@ -1,9 +1,0 @@
-# Initial investigation — 2026-12-03
-
-Source: `diaries-sources-20261202-210110.zip`, Reader source paths below; corroborate against live checkout before implementation.
-
-- `src/test/java/com/rsmaxwell/diaries/web/mqtt/MqttReaderAclIntegrationTest.java:179–198`: publishes image 60 and `{}` for 61, constructs `ProjectionService` with 100 ms quiet period and 4 s replay timeout, waits up to 5 s for ready then asserts image count, image identity and invalid count. Line 190 is the image count assertion.
-- `src/main/java/com/rsmaxwell/diaries/web/mqtt/MqttProjectionClient.java:108–132`: begins replay, enables callbacks, subscribes and validates SUBACK, then calls `subscriptionsAcknowledged()`. Lines 175–198 decode and submit events or record invalid messages.
-- `src/main/java/com/rsmaxwell/diaries/web/projection/ProjectionService.java:100–145,238–278`: acknowledgement schedules quiet completion; staged valid events reschedule it; timer queues `completeReplay`, which swaps staging into active and marks READY after checking epoch and acknowledgement. Inspect whether a previously queued quiet callback can survive rescheduling, and how invalid events affect settling. Neither issue is yet proven causal.
-
-Observed: published snapshot with zero images precedes malformed image callback by 1.348 s. This establishes premature readiness relative to at least one retained message, not whether valid image 60 was subsequently delivered or lost. CPU/memory contention during concurrent jobs is a hypothesis, not measured evidence. MQTT subscription acknowledgement and a quiet interval do not inherently prove all retained messages have been received/processed. Investigate feasible completion semantics and distinguish broker delivery, callback backlog, executor backlog, timer ordering and test assumptions. Do not simply lengthen timers or weaken assertions. No production symptom confirmed. No implementation undertaken in this record.
