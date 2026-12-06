@@ -1,6 +1,6 @@
 # Diaries Windows validation tooling
 
-This directory contains supported validation and diagnostic entry points. Completed-feature-only verification harnesses are preserved with the corresponding records under `change-control/complete/`; they are not normal live commands.
+This directory contains supported validation and diagnostic entry points. Completed-feature-only verification harnesses are preserved with the corresponding records under `C:/Users/Richard/change-control/complete/` (independent of this Git repository); they are not normal live commands.
 
 ## Live script anti-accumulation guard
 
@@ -89,11 +89,11 @@ test-image-catalogue.ps1
 smoke-image-catalogue.cjs
 ```
 
-These commands use disposable fixtures and have their own backup/evidence arguments. `test-image-catalogue.ps1` is also the supported full client/responder/web regression gate: it provisions disposable PostgreSQL plus MQTT/TCP/WebSocket fixtures, enables the responder's opt-in database/MQTT/browser integration tests, runs the Java suites/builds and Angular suite/production build, and rejects failed or skipped tests. Its broker fixture is the permanent `image-catalogue-test-mosquitto.conf`; it must not depend on historical completed-feature evidence. The fixture is functional/test-only, loopback-published and deliberately accepts anonymous clients because the browser integration fixture has no broker credentials; production Mosquitto authentication/ACL configuration remains separate. They are not required merely to verify script-directory cleanup.
+These commands use disposable fixtures and have their own backup/evidence arguments. `test-image-catalogue.ps1` is also the supported full client/responder/web regression gate: it provisions disposable PostgreSQL plus MQTT/TCP/WebSocket fixtures, enables the responder's opt-in database/MQTT/browser integration tests, runs the Java suites/builds and Angular suite/production build, and rejects failed or skipped tests. Its broker fixture is the permanent `image-catalogue-test-mosquitto.conf`; it must not depend on historical completed-feature evidence. The fixture is functional/test-only, loopback-published and deliberately accepts anonymous clients because the browser integration fixture has no broker credentials; production Mosquitto authentication/ACL configuration remains separate. They are not required merely to verify script-directory cleanup. The migration resources for these runners and `smoke-imagefragment-reader.cjs` are in `migrations/`; see its README.
 
 ## Production image inspection helpers
 
-`prepare-image-production-bundle.ps1` and `inspect-image-production.py` are read/inspection-oriented production evidence helpers. They are not normal start/stop/backup/restore commands.
+`inspect-image-production.py` is a read-only production inspection helper, not a normal start/stop/backup/restore command. The historical 0024 production-bundle preparation script is retired from the live tree; its original version is preserved in the independent completed 0024 record and Git history.
 
 ## Historical tooling
 

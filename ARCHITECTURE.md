@@ -432,7 +432,7 @@ columns or records are deleted during this cleanup.
 
 ## Annual reading flow — hybrid Diary-year ownership (0029 approved target)
 
-Annual editorial Fragments are **not** Page Fragments. See the authoritative [hybrid Fragment ownership model](#approved-hybrid-fragment-ownership-model--0029-target-2026-11-25-pending-implementation) above. The three placements determine both ownership and presentation: `DATED` belongs to a Page; `PREAMBLE` and `EPILOGUE` belong to a calendar year independently of physical Diaries and have no Page or Marquee. All types remain TEXT or IMAGE; image captions live in the catalogue. The feature's migration and acceptance details are recorded under `change-control/in-progress/0029-FEAT - complete Image lifecycle and remove legacy fragment marquee coupling/`.
+Annual editorial Fragments are **not** Page Fragments. See the authoritative [hybrid Fragment ownership model](#approved-hybrid-fragment-ownership-model--0029-target-2026-11-25-pending-implementation) above. The three placements determine both ownership and presentation: `DATED` belongs to a Page; `PREAMBLE` and `EPILOGUE` belong to a calendar year independently of physical Diaries and have no Page or Marquee. All types remain TEXT or IMAGE; image captions live in the catalogue. The feature's migration and acceptance details are recorded under `C:/Users/Richard/change-control/complete/0029-FEAT - complete Image lifecycle and remove legacy fragment marquee coupling/`.
 
 ---
 

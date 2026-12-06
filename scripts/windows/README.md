@@ -182,4 +182,4 @@ Run the recurrence guard with:
 python scripts/windows/validation/verify-live-script-policy.py
 ```
 
-Completed-feature migration and evidence-capture tooling is not kept in this live script tree. Historical tooling is preserved with the corresponding completed change-control evidence under `change-control/complete/`. The rules above are the supported operating contract.
+Completed-feature migration and evidence-capture tooling is not kept in this live script tree. Historical tooling is preserved with the corresponding completed change-control evidence under `C:/Users/Richard/change-control/complete/` (independent of this Git repository). The rules above are the supported operating contract.

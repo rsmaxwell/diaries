@@ -99,7 +99,7 @@ The production client MQTT ACL must include read access to `diaries/images/+`; F
 
 ## 0051 production release and related features
 
-Production feature activation was reported on **21 November 2026** with client `0.0.9-build-79`, responder `0.0.9-build-85` and public reader `0.0.9-build-9`. PostgreSQL has nullable `fragment.image_link_url` and all five containers passed post-deployment health checks. The owner subsequently confirmed the IMAGE link/optional-Marquee functional checks passed; the full Step 4 review and formal closure decision live in `change-control/in-progress/0051-FEAT - extend IMAGE fragments with links and optional marquees/evidence/Step 4/`.
+Production feature activation was reported on **21 November 2026** with client `0.0.9-build-79`, responder `0.0.9-build-85` and public reader `0.0.9-build-9`. PostgreSQL has nullable `fragment.image_link_url` and all five containers passed post-deployment health checks. The owner subsequently confirmed the IMAGE link/optional-Marquee functional checks passed; the full Step 4 review and formal closure decision live in `C:/Users/Richard/change-control/complete/0051-FEAT - extend IMAGE fragments with links and optional marquees/evidence/Step 4/`.
 
 0028 remains the independent, separately approved migration of legacy inline images. Its versioned reviewer must capture exact link decisions and optional Marquee identity/Page/geometry without automatically approving historical drafts. 0029's later destructive constraint and relationship cleanup **must retain valid IMAGE Marquees and links**. The 0052 Whitley Park media-location defect is a separate content correction, not a reason to change the IMAGE data contract.
 

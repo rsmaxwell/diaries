@@ -106,12 +106,12 @@ async function applyFixtureSchema() {
   if (!pageId || !type) throw Error('Backup must already contain the 0022 Page/type Fragment schema');
   const hasImage = (await sql("SELECT to_regclass('public.image') IS NOT NULL")) === 't';
   if (!hasImage) {
-    const schema = path.join(root, 'change-control/complete/0024-FEAT - introduce reusable persistent Image catalogue/migration/schema.sql');
+    const schema = path.join(root, 'scripts/windows/validation/migrations/image-catalogue/schema.sql');
     await docker('cp', schema, db + ':/tmp/0024-schema.sql');
     await docker('exec', db, 'psql', '-X', '-U', 'diaries', '-d', 'step13', '-v', 'ON_ERROR_STOP=1', '-f', '/tmp/0024-schema.sql');
   }
   const hasImageId = (await sql("SELECT count(*) FROM information_schema.columns WHERE table_schema='public' AND table_name='fragment' AND column_name='image_id'")) === '1';
-  const migration = path.join(root, 'change-control/complete/0025-FEAT - add responder ImageFragment persistence and RPC/migration');
+  const migration = path.join(root, 'scripts/windows/validation/migrations/image-fragment');
   if (!hasImageId) {
     await docker('cp', migration, db + ':/tmp/0025');
     write('schema-action.txt', 'Applied 0025 migration to restored disposable database.\n');

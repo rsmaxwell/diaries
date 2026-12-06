@@ -11,8 +11,8 @@ $backup = (Get-Item -LiteralPath $BackupFile).FullName
 if (!(Test-Path -LiteralPath $backup -PathType Leaf)) { throw 'BackupFile must be a regular file.' }
 if (Test-Path -LiteralPath $EvidenceDirectory) { throw 'Choose a new evidence directory.' }
 $evidence = (New-Item -ItemType Directory -Path $EvidenceDirectory).FullName
-$migration = Join-Path $repository 'change-control/complete/0024-FEAT - introduce reusable persistent Image catalogue/migration'
-$imageFragmentMigration = Join-Path $repository 'change-control/complete/0025-FEAT - add responder ImageFragment persistence and RPC/migration'
+$migration = Join-Path $repository 'scripts/windows/validation/migrations/image-catalogue'
+$imageFragmentMigration = Join-Path $repository 'scripts/windows/validation/migrations/image-fragment'
 $runId = [guid]::NewGuid().ToString('N').Substring(0,12)
 $sqlContainer = "diaries-0024-phase9-$runId-sql-test"
 $dbContainer = "diaries-0024-phase9-$runId-db-test"
