@@ -46,6 +46,10 @@ metadata-extractor = "2.21.0"
 twelvemonkeys = "3.14.0"
 
 mqtt-paho = "1.2.5"
+# 0072-DEF: rsmaxwell build of the Paho fork (upstream master + lifecycle fixes, PR #1108),
+# from Archiva integration. Remove when upstream releases the fixes.
+paho-fork = "1.2.6-build-9"
+
 mqtt-rpc = "0.0.9"
 
 owasp-html-sanitizer = "20260313.1"
@@ -118,6 +122,8 @@ mqtt-rpc-requestor = { module = "com.rsmaxwell.mqtt.rpc:mqtt-rpc-requestor", ver
 mqtt-rpc-responder = { module = "com.rsmaxwell.mqtt.rpc:mqtt-rpc-responder", version.ref = "mqtt-rpc" }
 
 org-eclipse-paho-mqttv5-client = { module = "org.eclipse.paho:org.eclipse.paho.mqttv5.client", version.ref = "mqtt-paho" }
+com-rsmaxwell-paho-mqttv5-client = { module = "com.rsmaxwell.paho:org.eclipse.paho.mqttv5.client", version.ref = "paho-fork" }
+
 owasp-html-sanitizer = { module = "com.googlecode.owasp-java-html-sanitizer:owasp-java-html-sanitizer", version.ref = "owasp-html-sanitizer" }
 
 pebble = { module = "io.pebbletemplates:pebble", version.ref = "pebble" }
