@@ -29,8 +29,7 @@ $FilesKey = 'DIARIES_FILES_DIR'
 $StagingName = '.image-staging'
 $DirectResponderMain = 'com.rsmaxwell.diaries.responder.Responder'
 $PotentialDirectWriterMains = @(
-    'com.rsmaxwell.diaries.responder.migration.migration0024.Migration0024ImageCatalogue',
-    'com.rsmaxwell.diaries.responder.migration.migration0022.Migration0022Inventory'
+    'com.rsmaxwell.diaries.responder.migration.migration0024.Migration0024ImageCatalogue'
 )
 
 function Read-DotEnvFile {
