@@ -4,6 +4,14 @@ This document records the durable developer and operator contract established by
 
 ## Data model and retained state
 
+> **0093-CHG (2026-12-23): one fragment kind.** The TEXT/IMAGE/MARQUEE fragment type no longer exists: the
+> `fragment.type` column, the entity field, the retained `type` field and `addImageFragment` are removed. Every
+> fragment may independently have text, a catalogue Image, an image-click link (only together with an Image) and,
+> for DATED fragments, a same-Page Marquee. `addFragment` creates every DATED fragment (Marquee geometry and
+> `imageId`/`imageLinkUrl` optional); `addAnnualFragment` has no type. References below to TEXT, IMAGE or MARQUEE
+> Fragments describe the earlier design and now mean "a fragment with/without an Image or Marquee".
+
+
 Both Fragment types share the same Page ownership, date, sequence, transcription, version and lock model.
 
 ```text
