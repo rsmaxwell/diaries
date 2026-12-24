@@ -26,7 +26,7 @@ Static image/file server ---------------+
 Retained Diary/Page/Fragment/Marquee/Image lookup topics
    |
    v
-Java diaries-web
+Java diaries-reader
    |
    | server-rendered GET/HEAD only
    v
@@ -35,9 +35,9 @@ Public reader browser
 
 ## Main components
 
-### 1. `diaries-client`
+### 1. `diaries-editor`
 
-The Angular/TypeScript client is responsible for the user interface.
+The Angular/TypeScript editor is responsible for the user interface.
 
 It displays diaries, fragments, marquees, images, selection state, editing state, and so on. It communicates with the responder through MQTT, rather than direct HTTP API calls.
 
@@ -120,17 +120,17 @@ The client may prevent obvious invalid actions, but the responder must still enf
 
 ---
 
-### 4. `diaries-web`
+### 4. `diaries-reader`
 
-`diaries-web` is a sibling Java process and read-only projection. It does not
-replace `diaries-client`. It subscribes to the responder's canonical retained
+`diaries-reader` is a sibling Java process and read-only projection. It does not
+replace `diaries-editor`. It subscribes to the responder's canonical retained
 Diary, Page, Fragment, Marquee and Image lookup topics, rebuilds an in-memory model on
 startup/reconnect, and atomically serves immutable generations as HTML.
 
 It has no database connection, JPA model, MQTT publish/RPC path, authentication
 editor flow, file mutation or content-changing HTTP route. Scans continue to be
 served by the existing responder/static route. Editors continue to use
-`diaries-client`; only `diaries-responder` changes durable/canonical state.
+`diaries-editor`; only `diaries-responder` changes durable/canonical state.
 
 ---
 
