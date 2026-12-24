@@ -1,3 +1,21 @@
+# 0097-CHG: LF in the repository and in working copies, whatever core.autocrlf is set to.
+* text=auto eol=lf
+
+# Windows command scripts need CRLF.
+*.bat text eol=crlf
+*.cmd text eol=crlf
+
+# Binary files.
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.webp binary
+*.ico binary
+*.jar binary
+*.dump binary
+
+# Kept from the earlier file (now also covered by the rules above).
 #
 # https://help.github.com/articles/dealing-with-line-endings/
 #
