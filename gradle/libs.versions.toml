@@ -40,7 +40,6 @@ libphonenumber-carrier = "2.35"
 libphonenumber-geocoder = "3.35"
 
 log4j = "2.24.3"
-lombok = "1.18.46"
 
 metadata-extractor = "2.21.0"
 twelvemonkeys = "3.14.0"
@@ -112,8 +111,6 @@ libphonenumber = { module = "com.googlecode.libphonenumber:libphonenumber", vers
 log4j-api = { module = "org.apache.logging.log4j:log4j-api", version.ref = "log4j" }
 log4j-core = { module = "org.apache.logging.log4j:log4j-core", version.ref = "log4j" }
 log4j-slf4j2-impl = { module = "org.apache.logging.log4j:log4j-slf4j2-impl", version.ref = "log4j" }
-
-lombok = { module = "org.projectlombok:lombok", version.ref = "lombok" }
 
 metadata-extractor = { module = "com.drewnoakes:metadata-extractor", version.ref = "metadata-extractor" }
 
