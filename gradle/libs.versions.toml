@@ -7,6 +7,8 @@ chunk-templates = "3.6.2_1"
 commons-cli = "1.11.0"
 commons-validator = "1.10.1"
 
+flyway = "13.12.2"
+
 geocoder = "3.25"
 guava = "32.1.2-jre"
 h2 = "2.3.230"
@@ -73,6 +75,10 @@ chunk-templates = { module = "org.apache.servicemix.bundles:org.apache.servicemi
 
 commons-cli = { module = "commons-cli:commons-cli", version.ref = "commons-cli" }
 commons-validator = { module = "commons-validator:commons-validator", version.ref = "commons-validator" }
+
+# 0107-FEAT: Flyway owns the Responder schema (open-source modules, Apache-2.0).
+flyway-core = { module = "org.flywaydb:flyway-core", version.ref = "flyway" }
+flyway-database-postgresql = { module = "org.flywaydb:flyway-database-postgresql", version.ref = "flyway" }
 
 geocoder = { module = "com.googlecode.libphonenumber:geocoder", version.ref = "libphonenumber-geocoder" }
 guava = { module = "com.google.guava:guava", version.ref = "guava" }
