@@ -47,7 +47,7 @@ Physical selection never changes the application contract: uploaded/catalogued o
 
 ## Direct Windows responder configuration
 
-`diaries-responder\scripts\windows\run-responder.bat` and `diaries-responder\scripts\windows\migration0024ImageCatalogue.bat` call:
+`diaries-responder\scripts\windows\run-responder.bat` calls:
 
 ```text
 scripts\windows\development-infrastructure\prepare-responder-config.bat
@@ -61,7 +61,7 @@ That helper:
 4. reads the developer-owned responder JSON;
 5. writes ignored `build\development-infrastructure\responder.effective.json` with only `diaries.files` changed to the effective selector.
 
-This keeps direct development, Docker launch tooling and reconciliation on the same effective storage decision.
+This keeps direct development and Docker launch tooling on the same effective storage decision.
 
 ## Identify the effective pair before destructive work
 

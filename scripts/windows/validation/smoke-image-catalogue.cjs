@@ -270,29 +270,14 @@ async function main() {
   assert.equal(absentDelete.status.code, 409);
   responses.push({ operation: 'deleteFile', name: 'smoke-absent.png', ...absentDelete });
   write('rpc-responses.json', responses);
-  // Quiesce every test writer. The CLI also holds the production catalogue/file locks.
+  // Quiesce every test writer before the responder restarts.
   await page.goto('about:blank'); await webPage.goto('about:blank'); await rpcClient.endAsync();
-  console.log('Running reviewed reconciliation, repeat apply, then responder restart.');
-  async function reconcile(name, mode = 'dry-run', plan) {
-    const args = ['exec', responder, 'java',
-      '-cp', '/fixture/responder.jar', 'com.rsmaxwell.diaries.responder.migration.migration0024.Migration0024ImageCatalogue', '--config', '/fixture/responder.json', '--output', '/fixture/evidence/' + name, '--mode', mode];
-    if (plan) args.push('--plan', '/fixture/evidence/' + plan + '/0024-create-plan.json');
-    write(name + '.log', await docker(...args));
-    return JSON.parse(fs.readFileSync(path.join(evidence, name, '0024-summary.json')));
-  }
-  const dry = await reconcile('reconciliation-dry-run');
-  assert(dry.counts.CREATE_MISSING > 0); assert(dry.counts.DATABASE_ROW_MISSING_FILE > 0); assert(dry.counts.UNREADABLE > 0); assert(dry.counts.UNSUPPORTED > 0);
-  assert.equal(dry.counts.CASE_COLLISION, 2);
-  const apply = await reconcile('reconciliation-apply', 'apply', 'reconciliation-dry-run');
-  assert.equal(apply.insertedRows, dry.counts.CREATE_MISSING);
-  const repeat = await reconcile('reconciliation-repeat-apply', 'apply', 'reconciliation-dry-run');
-  assert.equal(repeat.insertedRows, 0);
-  const post = await reconcile('reconciliation-post-dry-run'); assert(!post.counts.CREATE_MISSING);
+  console.log('Restarting the responder (0106-CHG: the 0024 reconciliation tool is retired).');
   let restartTime = new Date().toISOString();
   await docker('restart', responder);
   await waitFor('responder restarted', async () => (await fetch(summary.responderUrl + '/diaries/' + selected.diary_name + '/' + pageFilename)).ok);
   await responderReady(restartTime);
-  const final = await snapshot('04-after-reconciliation-restart'); sameChronology(initial, final);
+  const final = await snapshot('04-after-restart'); sameChronology(initial, final);
   assert.deepEqual(final.files, protectedAfter.files);
   const imageTopics = Object.keys(final.retained).filter(topic => /^diaries\/images\/\d+$/.test(topic));
   assert.equal(imageTopics.length, final.images.length);
@@ -308,12 +293,10 @@ async function main() {
   await page.getByRole('button', { name: 'List files', exact: true }).click();
   await waitFor('PNG thumbnail after restart', () => page.locator('img[alt="smoke-octet.png"]').evaluateAll(imgs => imgs.some(img => img.complete && img.naturalWidth > 0)));
   await page.screenshot({ path: path.join(evidence, 'client-post-restart-list.png'), fullPage: true });
-  checks.push('Reconciliation reports missing/corrupt/generic/pre-existing files, reviewed apply and repeat apply are idempotent');
-  checks.push('Two responder restarts reproduce database Images and retained state; chronology and all file hashes unchanged by guards/reconciliation/restarts');
+  checks.push('Two responder restarts reproduce database Images and retained state; chronology and all file hashes unchanged by guards/restarts');
   checks.push('Client and web MARQUEE behavior preserved; web HTML identical and client PNG preview works after restart');
   assert.deepEqual(manifest(source), sourceManifest);
   summary.counts = { beforeImages: initial.images.length, uploadedImages: protectedAfter.images.length, finalImages: final.images.length, finalImageTopics: imageTopics.length, beforeFiles: initial.files.length, afterFiles: final.files.length };
-  summary.reconciliation = { dry: dry.counts, insertedRows: apply.insertedRows, repeatInsertedRows: repeat.insertedRows, post: post.counts };
   summary.status = 'PASSED';
 }
 main().catch(error => { summary.status = 'FAILED'; summary.failure = error.stack; process.exitCode = 1; console.error(error); }).finally(async () => {

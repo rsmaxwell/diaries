@@ -29,7 +29,8 @@ $FilesKey = 'DIARIES_FILES_DIR'
 $StagingName = '.image-staging'
 $DirectResponderMain = 'com.rsmaxwell.diaries.responder.Responder'
 $PotentialDirectWriterMains = @(
-    'com.rsmaxwell.diaries.responder.migration.migration0024.Migration0024ImageCatalogue'
+    # Java maintenance programs that write directly to the database; none since 0106-CHG
+    # retired Migration0024ImageCatalogue. Keep the check for future tools.
 )
 
 function Read-DotEnvFile {

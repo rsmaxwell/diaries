@@ -63,8 +63,8 @@ def main() -> int:
           "staging is inspected before quiescence and re-inspected after all writers stop")
     check("Get-CimInstance Win32_Process" in text and "com.rsmaxwell.diaries.responder.Responder" in text,
           "direct-development responder writer state is identified")
-    check("PotentialDirectWriterMains" in text and "Migration0024ImageCatalogue" in text,
-          "known migration/maintenance Java writers cause conservative refusal")
+    check("PotentialDirectWriterMains" in text and "foreach ($main in $PotentialDirectWriterMains)" in text,
+          "the maintenance Java writer check is kept (list empty since 0106-CHG)")
     check("Stop-DockerResponder" in text and "Stop-Process" in text and "Wait-ForWriterStop" in text,
           "Docker and direct responders are stopped and writer quiescence is re-proved")
     check("diaries-db" in text and "The selected $ModeName diaries-db service is not running" in text,

@@ -22,7 +22,6 @@ def text(rel):
 helper_bat = text("scripts/windows/development-infrastructure/prepare-responder-config.bat")
 helper_ps1 = text("scripts/windows/development-infrastructure/prepare-responder-config.ps1")
 run_bat = text("diaries-responder/scripts/windows/run-responder.bat")
-migration_bat = text("diaries-responder/scripts/windows/migration0024ImageCatalogue.bat")
 start_bat = text("scripts/windows/development-infrastructure/start.bat")
 status_bat = text("scripts/windows/development-infrastructure/status.bat")
 runtime_bat = text("scripts/windows/validation/verify-direct-development-files-runtime.bat")
@@ -55,10 +54,6 @@ require("password" not in "\n".join(line.lower() for line in helper_bat.splitlin
 shared_helper = "scripts\\windows\\development-infrastructure\\prepare-responder-config.bat"
 require(shared_helper.lower() in run_bat.lower(),
         "run-responder.bat uses the shared effective-config helper")
-require(shared_helper.lower() in migration_bat.lower(),
-        "migration0024ImageCatalogue.bat uses the same helper")
-require("-PmigrationConfig=%CONFIG%" in migration_bat,
-        "Image reconciliation passes the generated effective config to Gradle")
 require("DIARIES_EFFECTIVE_RESPONDER_CONFIG" in run_bat and
         'call "%LAUNCHER%" --config "%CONFIG_FILE%"' in run_bat,
         "direct responder runs with the generated effective config")
