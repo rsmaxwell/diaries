@@ -66,30 +66,9 @@ The direct-development runtime check is also non-destructive; it generates the i
 scripts\windows\validation\verify-direct-development-files-runtime.bat
 ```
 
-## ImageFragment reader regression
+## Retired image regression runners
 
-The permanent helper regressions are feature-neutral and can be run without Docker:
-
-```text
-node --test scripts/windows/validation/imagefragment-retained-snapshot.test.cjs
-node --test scripts/windows/validation/imagefragment-image-http.test.cjs
-node --test scripts/windows/validation/imagefragment-proxy-routing.test.cjs
-```
-
-`smoke-imagefragment-reader.cjs` is the disposable cross-component ImageFragment reader runner. `verify-imagefragment-reader.ps1` is its Windows wrapper: it runs the three helper suites, builds the current responder/web candidates, starts only disposable PostgreSQL/Mosquitto/responder/web fixtures, and writes evidence to a new caller-supplied directory.
-
-Because that full runner deliberately creates and deletes fixture Images and Fragments, it is not part of routine storage-tooling cleanup verification. Use it when ImageFragment reader behaviour itself needs end-to-end verification.
-
-## Image catalogue regression
-
-The existing catalogue validation remains available through:
-
-```text
-test-image-catalogue.ps1
-smoke-image-catalogue.cjs
-```
-
-These commands use disposable fixtures and have their own backup/evidence arguments. `test-image-catalogue.ps1` is also the supported full client/responder/web regression gate: it provisions disposable PostgreSQL plus MQTT/TCP/WebSocket fixtures, enables the responder's opt-in database/MQTT/browser integration tests, runs the Java suites/builds and Angular suite/production build, and rejects failed or skipped tests. Its broker fixture is the permanent `image-catalogue-test-mosquitto.conf`; it must not depend on historical completed-feature evidence. The fixture is functional/test-only, loopback-published and deliberately accepts anonymous clients because the browser integration fixture has no broker credentials; production Mosquitto authentication/ACL configuration remains separate. They are not required merely to verify script-directory cleanup. The migration resources for these runners and `smoke-imagefragment-reader.cjs` are in `migrations/`; see its README.
+The full cross-component runners that used to sit here (`test-image-catalogue.ps1`, `smoke-image-catalogue.cjs`, `smoke-imagefragment-reader.cjs` and its wrapper `verify-imagefragment-reader.ps1`), with the files only they used (the `imagefragment-*.cjs` helpers and their `node --test` suites, `image-catalogue-test-mosquitto.conf` and the `migrations/` SQL fixtures), were retired by 0108-CHG. Since 0107 the Responder refuses a database without Flyway history, so the runners could no longer start it, and the Responder's database and MQTT integration tests now provision their own PostgreSQL and Mosquitto with Testcontainers and run in every `gradlew test` and Jenkins build. The last versions are preserved in the 0108 change record and Git history.
 
 ## Production image inspection helpers
 
