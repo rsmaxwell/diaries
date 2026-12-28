@@ -89,7 +89,7 @@ services:
       test:
         [
           "CMD-SHELL",
-          "loglevel=ERROR java -cp /opt/diaries/diaries-responder.jar com.rsmaxwell.diaries.responder.health.ResponderHealthCheck --config /config/responder.json",
+          "loglevel=ERROR java -Dloader.main=com.rsmaxwell.diaries.responder.health.ResponderHealthCheck -cp /opt/diaries/diaries-responder.jar org.springframework.boot.loader.launch.PropertiesLauncher --config /config/responder.json",
         ]
       interval: 10s
       timeout: 5s

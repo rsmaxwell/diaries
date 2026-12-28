@@ -53,11 +53,13 @@ if ($ModeName -eq 'development-infrastructure') {
         '--env-file', (Join-Path $project 'config\environments\local.env'),
         '-f', (Join-Path $project "compose.$ModeName.yaml"))
     # The two images keep the JAR in different places; java ignores the classpath entry that does not exist.
+    # 0111-FEAT: the JAR is a Spring Boot JAR, so other mains start through its PropertiesLauncher.
     $classpath = '/opt/diaries/diaries-responder.jar:/opt/diaries/lib/diaries-responder.jar'
     foreach ($command in $commands) {
         Invoke-Step -Label $command -Action {
             & docker @compose run --rm --no-deps -T --entrypoint java diaries-responder `
-                -cp $classpath com.rsmaxwell.diaries.responder.MigrateDatabase --config /config/responder.json $command
+                -Dloader.main=com.rsmaxwell.diaries.responder.MigrateDatabase -cp $classpath `
+                org.springframework.boot.loader.launch.PropertiesLauncher --config /config/responder.json $command
         }
     }
 }

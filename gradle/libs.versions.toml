@@ -55,13 +55,15 @@ pebble = "4.1.2"
 
 postgresql = "42.7.13"
 
-slf4j = "2.1.0-alpha1"
+slf4j = "2.0.20"
 
-spring-boot = "3.3.2"
+# 0111-FEAT: Spring Boot (non-web) for the Responder; artifacts declared explicitly, the Boot BOM is not imported.
+spring-boot = "4.2.1"
 spring-framework = "6.1.11"
 
 [plugins]
 shadow = { id = "com.gradleup.shadow", version.ref = "shadow" }
+spring-boot = { id = "org.springframework.boot", version.ref = "spring-boot" }
 ben-manes-versions = { id = "com.github.ben-manes.versions", version.ref = "ben-manes-versions" }
 
 [libraries]
@@ -126,6 +128,8 @@ owasp-html-sanitizer = { module = "com.googlecode.owasp-java-html-sanitizer:owas
 pebble = { module = "io.pebbletemplates:pebble", version.ref = "pebble" }
 
 postgresql = { module = "org.postgresql:postgresql", version.ref = "postgresql" }
+spring-boot-starter = { module = "org.springframework.boot:spring-boot-starter", version.ref = "spring-boot" }
+spring-boot-starter-log4j2 = { module = "org.springframework.boot:spring-boot-starter-log4j2", version.ref = "spring-boot" }
 
 slf4j-api = { module = "org.slf4j:slf4j-api", version.ref = "slf4j" }
 
