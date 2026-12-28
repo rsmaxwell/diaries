@@ -65,7 +65,7 @@ This keeps direct development and Docker launch tooling on the same effective st
 
 ## Identify the effective pair before destructive work
 
-The supported start, backup, restore and responder-preparation scripts call the common validation/reporting helpers. Read the printed **Database data**, **Files selector**, and resolved Files-root/NAS information before running upload, delete, rename, apply-mode reconciliation, reset or restore operations.
+The supported start, backup, restore and responder-preparation scripts call the common validation/reporting helpers. Read the printed **Database data**, **Files selector**, and resolved Files-root/NAS information before running upload, delete, rename, apply-mode reconciliation or restore operations.
 
 For an explicit diagnostic from a command shell, load the intended mode environment and `local.env`, then call:
 
@@ -164,6 +164,12 @@ restore-dataset.bat postflight YYYYMMDD-HHmmssZ
 Postflight keeps normal writers stopped while it rechecks the restored database/Image count, exact live Files inventory and Image-catalogue/physical reconciliation. It then runs a controlled responder startup probe, requires MQTT RPC health and `synchronise: ok` retained replay, reads representative MARQUEE and IMAGE retained payloads, and fetches the representative Image through `/files` with a matching SHA-256. The probe is stopped before the exact prior writer-running state is restored. Any failure records `step7-postflight-failed`, stops all known responders and leaves `rollback` executable. Success records `restore-complete` and closes automatic rollback while retaining the complete safety backup and pre-restore Files rollback sibling as evidence.
 
 The older `restore-db-from-*.bat` commands remain **database-only** restore tools. Their sidecar pairing check cannot prove current Files bytes are the matching snapshot, so they must not be confused with complete-dataset restore.
+
+### Runtime database account after a restore (0109)
+
+Backups are taken with `--no-privileges` and every restore drops and re-creates the database, so afterwards the Responder's runtime account (`users[0]`, normally `diaries_runtime`) has no rights. All local restore paths (`restore-db-from-binary.bat`, `restore-db-from-sql.bat` in each mode, and complete-dataset `apply`/`rollback`) therefore run `common\apply-runtime-database-account.ps1` straight after the restore. It runs the Responder's `MigrateDatabase accounts` and then `migrate` (the `afterMigrate` callback grants the rights and any pending migrations are applied) as the migration account `admin`: with Gradle and the effective direct configuration in development-infrastructure mode, or in a one-off container of the mode's `diaries-responder` service in the Docker modes (the image must be from 0109 onwards). If it fails, the restore script says so and prints the command to run again once the cause is fixed.
+
+The former `development-infrastructure\reset-db.bat` (delete the PostgreSQL data directory for an empty database) was retired by 0109-CHG: no test uses the development database any more (the Responder tests use disposable Testcontainers databases), and a freshly initialised cluster has neither the schema nor the runtime account. To start again, restore a backup; for a genuinely new empty database run `MigrateDatabase accounts` and `migrate` against it.
 
 ## Re-sharing and rollback warning
 

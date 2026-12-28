@@ -318,6 +318,22 @@ if errorlevel 1 (
 
 
 rem ----------------------------------------------------------------------------
+rem 0109-CHG: grant the Responder runtime account its rights again. The dump has no
+rem privileges and the database was re-created (MigrateDatabase accounts + migrate).
+rem ----------------------------------------------------------------------------
+
+powershell -NoProfile -ExecutionPolicy Bypass -File "%PROJECT_DIR%\scripts\windows\common\apply-runtime-database-account.ps1" -ModeName "local-published-smoke" -ProjectDir "%PROJECT_DIR%"
+if errorlevel 1 (
+    echo. >&2
+    echo ERROR: The database was restored, but the runtime account rights could not be granted. >&2
+    echo The Responder cannot use this database until they are. Fix the cause, then run: >&2
+    echo powershell -NoProfile -ExecutionPolicy Bypass -File "%PROJECT_DIR%\scripts\windows\common\apply-runtime-database-account.ps1" -ModeName "local-published-smoke" -ProjectDir "%PROJECT_DIR%" >&2
+    set "EXIT_CODE=1"
+    goto :cleanup
+)
+
+
+rem ----------------------------------------------------------------------------
 rem Report successful completion.
 rem ----------------------------------------------------------------------------
 

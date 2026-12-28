@@ -442,6 +442,8 @@ function Invoke-DatabaseRestoreFromCompleteBackup {
         $State.status = 'step6-restoring-database'; Write-RestoreState -State $State -WorkDir $StateDir
         [void](Invoke-Docker -Arguments @('exec',$ContainerId,'pg_restore','--exit-on-error','--no-owner','--no-privileges','--username',$env:DIARIES_DB_USERNAME,'--dbname',$env:DIARIES_DB_NAME,$containerPath))
         $Progress.restoreComplete = $true; Write-RestoreState -State $State -WorkDir $StateDir
+        # 0109-CHG: the dump has no privileges and the database was re-created; grant the runtime account its rights.
+        & (Join-Path $script:ProjectPath 'scripts\windows\common\apply-runtime-database-account.ps1') -ModeName $ModeName -ProjectDir $script:ProjectPath
     }
     finally { try { [void](Invoke-Docker -Arguments @('exec',$ContainerId,'rm','-f',$containerPath) -AllowFailure) } catch { } }
 }
