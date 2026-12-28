@@ -26,7 +26,7 @@ diaries/
   diaries-editor/           submodule (Angular; built with npm, not Gradle)
   diaries-responder/        submodule and Gradle subproject
   diaries-reader/           submodule and Gradle subproject
-  build.gradle, settings.gradle, gradlew, gradlew.bat, gradle/, versions.properties
+  build.gradle, settings.gradle, gradlew, gradlew.bat, gradle/ (versions in gradle/libs.versions.toml)
   compose.development-infrastructure.yaml
   compose.local-docker-build.yaml
   compose.local-published-smoke.yaml
