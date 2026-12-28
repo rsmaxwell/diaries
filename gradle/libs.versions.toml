@@ -13,16 +13,13 @@ geocoder = "3.25"
 guava = "32.1.2-jre"
 h2 = "2.3.230"
 
-hibernate-core = "8.0.0.Beta1"
-hibernate-entitymanager = "6.0.0.Alpha7"
-hibernate-jpamodelgen = "7.0.0.Beta1"
+hibernate-core = "7.4.18.Final"
 
 jackson = "2.22.1"
 javalin = "7.2.3"
 
 jakarta-annotation = "3.0.0"
 jakarta-ee = "11.0.0"
-jakarta-persistence = "3.2.0-B02"
 jakarta-rs = "4.0.0"
 jakarta-transaction = "2.0.1"
 
@@ -86,8 +83,6 @@ guava = { module = "com.google.guava:guava", version.ref = "guava" }
 h2 = { module = "com.h2database:h2", version.ref = "h2" }
 
 hibernate-core = { module = "org.hibernate.orm:hibernate-core", version.ref = "hibernate-core" }
-hibernate-entitymanager = { module = "org.hibernate.orm:hibernate-entitymanager", version.ref = "hibernate-entitymanager" }
-hibernate-jpamodelgen = { module = "org.hibernate.orm:hibernate-jpamodelgen", version.ref = "hibernate-jpamodelgen" }
 
 io = { module = "io.jsonwebtoken:jjwt", version.ref = "jjwt-legacy" }
 
@@ -96,7 +91,6 @@ javalin = { module = "io.javalin:javalin", version.ref = "javalin" }
 
 jakarta-annotation-api = { module = "jakarta.annotation:jakarta.annotation-api", version.ref = "jakarta-annotation" }
 jakarta-jakartaee-api = { module = "jakarta.platform:jakarta.jakartaee-api", version.ref = "jakarta-ee" }
-jakarta-persistence-api = { module = "jakarta.persistence:jakarta.persistence-api", version.ref = "jakarta-persistence" }
 jakarta-rs-api = { module = "jakarta.ws.rs:jakarta.ws.rs-api", version.ref = "jakarta-rs" }
 jakarta-transaction-api = { module = "jakarta.transaction:jakarta.transaction-api", version.ref = "jakarta-transaction" }
 
